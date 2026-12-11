@@ -58,3 +58,14 @@ color-science references that informed our interoperable formats and clean-room 
 
 ## 5. Python Runtime Dependencies
 - **NumPy** (BSD-3-Clause), **SciPy** (BSD-3-Clause), **Pillow** (HPND/MIT-CMU), **Matplotlib** (PSF-based), and optional **tifffile** (BSD-3-Clause).
+
+## 6. Open-Access Verification Photography (CC BY 4.0)
+The V3 full-resolution (45.7 MP) night neon 1:1 crop verification figures in `docs/images/` are rendered from the following open-access original photographs from Wikimedia Commons:
+- **`File:Veggie Galaxy at night October 2026.jpg`** (`8256×5504`, Nikon Z 8, ISO 500, 1/20 s, f/3.2, 50 mm)  
+  Author: `4300streetcar` (<https://commons.wikimedia.org/wiki/User:4300streetcar>)  
+  Source: <https://commons.wikimedia.org/wiki/File:Veggie_Galaxy_at_night_October_2026.jpg>  
+  License: **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0>)
+- **`File:Tainan street traffic at night May 2025.jpg`** (`8234×5490`, Nikon Z 8, ISO 500, 1/80 s, f/1.8, 50 mm)  
+  Author: `4300streetcar` (<https://commons.wikimedia.org/wiki/User:4300streetcar>)  
+  Source: <https://commons.wikimedia.org/wiki/File:Tainan_street_traffic_at_night_May_2025.jpg>  
+  License: **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0>)
