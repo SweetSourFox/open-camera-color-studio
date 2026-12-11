@@ -67,6 +67,12 @@ SHA256SUMS.txt
 !presets/spectral-film-v3/presets-cinema/*.NP3
 !presets/spectral-film-v3/presets-scanner/*.cube
 !presets/spectral-film-v3/presets-scanner/*.NP3
+!presets/spectral-film-v4/presets/*.cube
+!presets/spectral-film-v4/presets/*.NP3
+!presets/spectral-film-v4/presets-cinema/*.cube
+!presets/spectral-film-v4/presets-cinema/*.NP3
+!presets/spectral-film-v4/presets-scanner/*.cube
+!presets/spectral-film-v4/presets-scanner/*.NP3
 
 # Python & IDE / OS artifacts
 __pycache__/
