@@ -1,0 +1,68 @@
+{
+  "classes": {
+    "fine_t": {
+      "filename": "ZF_GRAIN_FINE_T.BIN",
+      "bytes": 27588,
+      "sha256": "f8db9f640e4c132f5226048265b3236949aecb913d1b21bf5c851c80c7849c21",
+      "stocks_covered": [
+        "kodak_portra_400",
+        "kodak_vision3_250d"
+      ],
+      "maps_crc32": "0x95b6169b",
+      "header_crc32": "0xfb4d94b2",
+      "map0_rms": 26.0,
+      "map1_rms": 42.0,
+      "arm64_verification": {
+        "arm64_grain_rc": 0,
+        "arm64_midgray_output_rms": 5.19,
+        "arm64_midgray_mean_shift": -0.0323,
+        "cbcr_max_abs_delta": 0
+      }
+    },
+    "cinema_500t": {
+      "filename": "ZF_GRAIN_CINEMA_500T.BIN",
+      "bytes": 27588,
+      "sha256": "f716da0d901a81aeb2e56d8a5225a216c7f73426344c528206f6569a860828dc",
+      "stocks_covered": [
+        "kodak_vision3_500t",
+        "cinestill_800t"
+      ],
+      "maps_crc32": "0x56a7fa8d",
+      "header_crc32": "0x5c27da1c",
+      "map0_rms": 34.0,
+      "map1_rms": 56.01,
+      "arm64_verification": {
+        "arm64_grain_rc": 0,
+        "arm64_midgray_output_rms": 6.756,
+        "arm64_midgray_mean_shift": 0.1015,
+        "cbcr_max_abs_delta": 0
+      }
+    },
+    "coarse_c41": {
+      "filename": "ZF_GRAIN_COARSE_C41.BIN",
+      "bytes": 27588,
+      "sha256": "5795a9bf96078d05681eaada5d267050f3ce2fe68fde0c8b5eede63af926fc3e",
+      "stocks_covered": [
+        "orwo_nc500",
+        "harman_phoenix_ii",
+        "kodak_gold_200"
+      ],
+      "maps_crc32": "0x52a11055",
+      "header_crc32": "0xe85d89ad",
+      "map0_rms": 44.93,
+      "map1_rms": 73.99,
+      "arm64_verification": {
+        "arm64_grain_rc": 0,
+        "arm64_midgray_output_rms": 8.89,
+        "arm64_midgray_mean_shift": -0.1314,
+        "cbcr_max_abs_delta": 0
+      }
+    }
+  },
+  "ordering_verified": true,
+  "arm64_rms_sequence_fine_cinema_coarse": [
+    5.19,
+    6.756,
+    8.89
+  ]
+}

@@ -61,6 +61,12 @@ SHA256SUMS.txt
 # Explicitly track clean-room MIT prebuilt film simulation presets
 !presets/cinestill-800t/presets/*.cube
 !presets/cinestill-800t/presets/*.NP3
+!presets/spectral-film-v3/presets/*.cube
+!presets/spectral-film-v3/presets/*.NP3
+!presets/spectral-film-v3/presets-cinema/*.cube
+!presets/spectral-film-v3/presets-cinema/*.NP3
+!presets/spectral-film-v3/presets-scanner/*.cube
+!presets/spectral-film-v3/presets-scanner/*.NP3
 
 # Python & IDE / OS artifacts
 __pycache__/

@@ -1,0 +1,210 @@
+{
+  "spectral_upsampling_identity_dE00": {
+    "count": 2000,
+    "mean": 0.004673095450362067,
+    "median": 0.00013241804219950607,
+    "p95": 0.006257701424226814,
+    "p99": 0.059357338617819465,
+    "max": 1.112123495124655
+  },
+  "stocks": {
+    "cs800t_night": {
+      "v1_np3_dE00_all_med": 2.3745089291628316,
+      "v2_np3_dE00_all_med": 3.704322463574206,
+      "v3_np3_dE00_all_med": 3.358509917480787,
+      "v3_np3_dE00_skin_med": 2.276071841787973,
+      "v2_hue_ring_max_dE00": 5.455,
+      "v3_hue_ring_max_dE00": 7.503,
+      "v2_midLab": [
+        64.31,
+        -0.02,
+        -3.15
+      ],
+      "v3_midLab": [
+        63.43,
+        -0.07,
+        -2.9
+      ],
+      "v2_contrastL": 74.75,
+      "v3_contrastL": 70.91,
+      "v2_red_delta_hue_deg": 17.42,
+      "v3_red_delta_hue_deg": 5.61
+    },
+    "cs800t_day": {
+      "v1_np3_dE00_all_med": 2.4250406761172076,
+      "v2_np3_dE00_all_med": 3.756699166312794,
+      "v3_np3_dE00_all_med": 2.8911464497600154,
+      "v3_np3_dE00_skin_med": 2.381059353767263,
+      "v2_hue_ring_max_dE00": 5.233,
+      "v3_hue_ring_max_dE00": 6.287,
+      "v2_midLab": [
+        65.71,
+        -3.11,
+        -13.88
+      ],
+      "v3_midLab": [
+        65.85,
+        -3.08,
+        -16.56
+      ],
+      "v2_contrastL": 70.77,
+      "v3_contrastL": 66.94,
+      "v2_red_delta_hue_deg": 4.94,
+      "v3_red_delta_hue_deg": 6.68
+    },
+    "vision3_500t_night": {
+      "v1_np3_dE00_all_med": 2.7930159607666067,
+      "v2_np3_dE00_all_med": 3.6941253390917015,
+      "v3_np3_dE00_all_med": 2.9828304097770393,
+      "v3_np3_dE00_skin_med": 1.7093883785688129,
+      "v2_hue_ring_max_dE00": 3.947,
+      "v3_hue_ring_max_dE00": 4.865,
+      "v2_midLab": [
+        70.51,
+        -0.81,
+        -2.56
+      ],
+      "v3_midLab": [
+        69.56,
+        -0.88,
+        -2.33
+      ],
+      "v2_contrastL": 62.87,
+      "v3_contrastL": 59.33,
+      "v2_red_delta_hue_deg": 17.8,
+      "v3_red_delta_hue_deg": 20.6
+    },
+    "vision3_500t_day": {
+      "v1_np3_dE00_all_med": 2.720478031108243,
+      "v2_np3_dE00_all_med": 3.5258039774066647,
+      "v3_np3_dE00_all_med": 2.9593169257818355,
+      "v3_np3_dE00_skin_med": 2.198626119919626,
+      "v2_hue_ring_max_dE00": 3.968,
+      "v3_hue_ring_max_dE00": 5.232,
+      "v2_midLab": [
+        71.33,
+        -3.48,
+        -10.58
+      ],
+      "v3_midLab": [
+        71.32,
+        -3.53,
+        -13.36
+      ],
+      "v2_contrastL": 60.49,
+      "v3_contrastL": 57.0,
+      "v2_red_delta_hue_deg": 7.4,
+      "v3_red_delta_hue_deg": 10.0
+    },
+    "vision3_250d": {
+      "v1_np3_dE00_all_med": 2.314598409275968,
+      "v2_np3_dE00_all_med": 2.922097288867082,
+      "v3_np3_dE00_all_med": 2.902933489788427,
+      "v3_np3_dE00_skin_med": 2.3867493538846167,
+      "v2_hue_ring_max_dE00": 4.231,
+      "v3_hue_ring_max_dE00": 5.149,
+      "v2_midLab": [
+        69.45,
+        -0.7,
+        -0.5
+      ],
+      "v3_midLab": [
+        68.6,
+        -0.68,
+        -0.15
+      ],
+      "v2_contrastL": 65.03,
+      "v3_contrastL": 61.05,
+      "v2_red_delta_hue_deg": 10.62,
+      "v3_red_delta_hue_deg": 12.3
+    },
+    "kodak_gold_200": {
+      "v1_np3_dE00_all_med": 2.2567310722561116,
+      "v2_np3_dE00_all_med": 2.897139780543508,
+      "v3_np3_dE00_all_med": 2.8036900791174997,
+      "v3_np3_dE00_skin_med": 1.7854173091348253,
+      "v2_hue_ring_max_dE00": 4.046,
+      "v3_hue_ring_max_dE00": 4.798,
+      "v2_midLab": [
+        66.35,
+        -1.33,
+        3.74
+      ],
+      "v3_midLab": [
+        66.14,
+        -3.16,
+        2.35
+      ],
+      "v2_contrastL": 65.32,
+      "v3_contrastL": 61.55,
+      "v2_red_delta_hue_deg": 3.67,
+      "v3_red_delta_hue_deg": 3.78
+    },
+    "kodak_portra_400": {
+      "v1_np3_dE00_all_med": 2.693916718711905,
+      "v2_np3_dE00_all_med": 3.5102636823603586,
+      "v3_np3_dE00_all_med": 3.105651292708414,
+      "v3_np3_dE00_skin_med": 1.8503416816979377,
+      "v2_hue_ring_max_dE00": 4.085,
+      "v3_hue_ring_max_dE00": 5.008,
+      "v2_midLab": [
+        72.01,
+        -0.63,
+        0.99
+      ],
+      "v3_midLab": [
+        71.41,
+        -1.94,
+        0.09
+      ],
+      "v2_contrastL": 57.07,
+      "v3_contrastL": 54.21,
+      "v2_red_delta_hue_deg": 2.25,
+      "v3_red_delta_hue_deg": 3.58
+    },
+    "orwo_nc500": {
+      "v1_np3_dE00_all_med": 2.8825361907971274,
+      "v2_np3_dE00_all_med": 3.206671744293444,
+      "v3_np3_dE00_all_med": 3.096867199818999,
+      "v3_np3_dE00_skin_med": 1.4344779638120755,
+      "v2_hue_ring_max_dE00": 2.775,
+      "v3_hue_ring_max_dE00": 2.928,
+      "v2_midLab": [
+        70.16,
+        -2.47,
+        1.85
+      ],
+      "v3_midLab": [
+        67.35,
+        -3.35,
+        1.5
+      ],
+      "v2_contrastL": 60.41,
+      "v3_contrastL": 60.1,
+      "v2_red_delta_hue_deg": 7.23,
+      "v3_red_delta_hue_deg": 9.02
+    },
+    "harman_phoenix_ii": {
+      "v1_np3_dE00_all_med": 3.174903900795573,
+      "v2_np3_dE00_all_med": 3.965283589581685,
+      "v3_np3_dE00_all_med": 3.7354325381308042,
+      "v3_np3_dE00_skin_med": 3.3551987837971304,
+      "v2_hue_ring_max_dE00": 5.715,
+      "v3_hue_ring_max_dE00": 6.169,
+      "v2_midLab": [
+        58.2,
+        0.32,
+        3.92
+      ],
+      "v3_midLab": [
+        53.36,
+        0.54,
+        3.52
+      ],
+      "v2_contrastL": 75.81,
+      "v3_contrastL": 76.89,
+      "v2_red_delta_hue_deg": 8.18,
+      "v3_red_delta_hue_deg": 8.23
+    }
+  }
+}
