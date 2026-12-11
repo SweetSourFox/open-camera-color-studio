@@ -1,19 +1,38 @@
 # Open Camera Color Studio
 
-**English** | [简体中文](README.zh-CN.md) · [Changelog (`v2.0.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
+**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.0.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-brightgreen.svg)](CHANGELOG.md)
-[![Spectral Film Suite](https://img.shields.io/badge/Spectral_Film_V3-7_Stocks_%2F_15_Presets-orange.svg)](presets/spectral-film-v3/)
-[![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-Zero_Firmware_Mod-purple.svg)](presets/spectral-film-v3/presets/)
+[![Release](https://img.shields.io/badge/Release-v3.0.0-brightgreen.svg)](CHANGELOG.md)
+[![Spectral Film V4](https://img.shields.io/badge/Spectral_Film_V4-38--Band_Datasheets_%2F_15_Presets-orange.svg)](presets/spectral-film-v4/)
+[![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-Zero_Firmware_Mod-purple.svg)](presets/spectral-film-v4/presets/)
 
-**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V3 36-Band Physical Spectral Film Replication Suite (7 Stocks / 15 Presets), Clean-Room Dual-Channel Spectral Red Halation Reference (`z8_halation_v3.h`), and Empirical Grain Synthesizer**
+**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V4 38-Band Official Manufacturer Datasheet Film Suite (7 Stocks / 15 Presets), Clean-Room Dual-Channel Spectral Red Halation Reference (`z8_halation_v3.h`), and Empirical Grain Synthesizer**
 
 > **Zero Firmware Modification Required for Stock Cameras** — Copy any `.NP3` (`0310`) file directly onto an SD/CFexpress card (`NIKON/CUSTOMPC/`) for stock Nikon EXPEED 7 cameras (`Z6III`, `Z8 C3.00+`, `Z9 C5.10+`, `Zf C2.00+`, `Z50II`, `Z5II`, `ZR`) and **Nikon NX Studio 1.7.0+**, or load any `33³ .cube` 3D LUT into DaVinci Resolve, Lightroom, Capture One, or any mirrorless camera LUT monitor.
 
 ---
 
-## Visual Showcase & Physical Verification (`v2.0.0`)
+## Visual Showcase & Physical Verification (`v3.0.0`)
+
+### 0. What's New in V4 (`v3.0.0`): Published Manufacturer Datasheet Audit & 38-Band Engine (`presets/spectral-film-v4/`)
+Every self-scan-derived preset was cross-checked and upgraded from V3 synthetic Gaussians (`380–730 nm`) to **exact tabulated official manufacturer datasheets on a 38-band `380–750 nm` optical grid** plus realistic multi-coated lens UV filtration (`T_LENS_UV`, `415 nm`):
+
+- **Kodak `H-1-5219t`, `H-1-5207t`, `E-7022` (Gold 200), `E-4050` (Portra 400), `H-1-2383t` Print**: Fixed V3 `2383` print red sensitivity (`650 nm → 693.7 nm`, `R² = 0.072 → 1.0`) and green spike (`FWHM 50 → 10 nm`), `5219` Cyan dye (`655 → 684.7 nm`), `Gold 200` razor-narrow `FWHM 32/31 nm` sensitivities (`R² = 0.699 → 1.0`), `Portra 400` `Dspan_B = 2.18` latitude & matched `[0.545, 0.553]` skin-tone gamma, and `5207` `stops → log10(H)` H&D unit fix.
+- **InovisCoat `WOLFEN NC500` PDF & HARMAN `Phoenix II 200`**: Directly digitized Status M C-41 characteristic curves (`Dmin [0.327, 0.566, 0.986]`, `Dspan ~ 1.30`) and recalibrated `Phoenix II` contrast/latitude to match its smoother C-41 datasheet behavior.
+- **Optical Lens UV-Cut (`415 nm`)**: Blocks Jakob–Hanika's `380–405 nm` quadratic reflectance bounce on extreme neon reds, eliminating false magenta cast around bright red tubes (`[1.0, 0.10, 0.05] → [0.858, 0.000, 0.014]` pure crimson).
+
+| Official Published Datasheet Curves (Solid) vs V3 Gaussians (Dashed) |
+| :---: |
+| ![V4 Datasheet Curves Proof](docs/images/v4-datasheet-curves-proof.png) |
+| **V3 vs V4 ColorChecker24 & Neutrals Split Swatches Across All 7 Film Stocks** |
+| ![V3 vs V4 ColorChecker Compare](docs/images/v3-vs-v4-colorchecker-compare.png) |
+| **45.7 MP ARM64 SOOC 1:1 Night Neon Crops: V3 vs V4 (`CS800T` Crimson Neon & `Phoenix II`)** |
+| ![V3 vs V4 Fullres Night Neon Compare](docs/images/v3-vs-v4-fullres-neon-compare.jpg) |
+| **45.7 MP ARM64 SOOC Daylight Public Z8 NEFs: V3 vs V4 (`Gold 200`, `Phoenix II`, `Portra 400`, `250D`, `ORWO NC500`)** |
+| ![V3 vs V4 Daylight Stocks Compare](docs/images/v3-vs-v4-daylight-stocks-compare.jpg) |
+
+---
 
 ### 1. Real 45.7 MP Nikon Z 8 Night Neon — 1:1 Native-Pixel ARM64 SOOC Proofs
 Rendered natively in AArch64 (`qemu-aarch64`) on CC BY 4.0 full-resolution Nikon Z 8 night photographs (`8256×5504` *Veggie Galaxy* & `8234×5490` *Tainan Street Traffic*, photo credit: `4300streetcar`). Compare raw NV16 baseline, V1 firmware halation, V3 CS800T Night, V3 Vision3 500T (Remjet intact — zero halation), and V3 Harman Phoenix II:
@@ -59,6 +78,24 @@ Each preset models Wyman–Sloan–Shirley CIE 1931 CMFs, Jakob–Hanika nonnega
 
 ---
 
+## V4 Tabulated-Datasheet Film Catalog (`presets/spectral-film-v4/`) — 7 Stocks / 15 Presets
+
+All 15 V4 `33³ .cube` LUTs and 15 matched OKLab-regularized `.NP3` (`0310`) profiles are prebuilt, verified for strict embedded `cube.c` compatibility, and stored under `presets/spectral-film-v4/` (legacy V3 presets remain preserved in `presets/spectral-film-v3/`):
+
+| Preset ID | Datasheet / Readout Path | Target WB | Halation V3 | Grain Class (Empirical `fc`) | `.NP3` Median ΔE00 (All / Skin) | Curve Flips |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `CS800T_Night_V4` | `H-1-5219t` C-41 + `2383` Print | `3200K–3800K` | Profile 0 (`Lvl 2`) | `CINEMA_500T` (`0.117`) | `4.02 / 3.33` | `1` |
+| `CS800T_Day_V4` | `H-1-5219t` C-41 + `2383` Print | `5000K–5500K` | Profile 0 (`Lvl 1`) | `CINEMA_500T` (`0.117`) | `4.02 / 4.04` | `1` |
+| `Vision3_500T_Night_V4` | `H-1-5219t` ECN-2 + `2383` Print | `3200K–3600K` | OFF *(Remjet)* | `CINEMA_500T` (`0.125`) | `3.80 / 3.61` | `1` |
+| `Vision3_500T_Day_V4` | `H-1-5219t` ECN-2 + `2383` Print | `5000K–5500K` | OFF *(Remjet)* | `CINEMA_500T` (`0.125`) | `4.07 / 3.09` | `2` |
+| `Vision3_250D_5207_V4` | `H-1-5207t` ECN-2 + `2383` Print | `5200K–5500K` | OFF *(Remjet)* | `FINE_T` (`0.140`) | `3.56 / 3.25` | `3` |
+| `Kodak_Gold_200_V4` | `E-7022` Status M + RGB LED Scan | `5500K–6000K` | OFF | `COARSE_C41` (`0.105`) | `3.59 / 2.58` | `2` |
+| `Kodak_Portra_400_V4` | `E-4050` Status M + RGB LED Scan | `Auto / 5200K–5600K` | OFF | `FINE_T` (`0.131`) | `3.36 / 2.44` | `0` |
+| `ORWO_NC500_V4` | InovisCoat PDF Status M + LED Scan | `5200K–5800K` | OFF | `COARSE_C41` (`0.090`) | `3.78 / 2.70` | `1` |
+| `Harman_Phoenix_II_V4` | HARMAN Tech Info + LED Scan | `5000K–5500K` | Profile 1 Amber (`Lvl 2`) | `COARSE_C41` (`0.084`) | `2.87 / 2.32` | `2` |
+| *Cinema Shoulder (3)* (`presets-cinema/`) | `2383` Cinema Toe | Matches stock | Matches stock | Matches stock | `3.32 – 3.87` | `1` |
+| *Virtual LED Scan (3)* (`presets-scanner/`) | RGB LED (`455/525/630 nm`) | Matches stock | Matches stock | Matches stock | `2.60 – 3.05` | `0` |
+
 ## V3 Spectral Film Catalog (`presets/spectral-film-v3/`) — 7 Stocks / 15 Presets
 
 All 15 `33³ .cube` LUTs and 15 matched OKLab-regularized `.NP3` (`0310`) profiles are prebuilt, verified for strict embedded `cube.c` compatibility, and stored under `presets/spectral-film-v3/`:
@@ -86,13 +123,13 @@ All 15 `33³ .cube` LUTs and 15 matched OKLab-regularized `.NP3` (`0310`) profil
 ### 1. Load Ready-to-Use Presets on Stock Cameras or Any NLE
 ```bash
 # Example A: Stock Nikon EXPEED 7 body (Z8/Zf/Z6III/Z9/Z50II/Z5II/ZR) or Nikon NX Studio
-# Copy any V3 .NP3 profile directly to your SD/CFexpress card:
-cp presets/spectral-film-v3/presets/CS800T_Night_V3.NP3 /path/to/CARD/NIKON/CUSTOMPC/
-cp presets/spectral-film-v3/presets/Kodak_Portra_400_V3.NP3 /path/to/CARD/NIKON/CUSTOMPC/
+# Copy any V4 .NP3 profile directly to your SD/CFexpress card:
+cp presets/spectral-film-v4/presets/CS800T_Night_V4.NP3 /path/to/CARD/NIKON/CUSTOMPC/
+cp presets/spectral-film-v4/presets/Kodak_Portra_400_V4.NP3 /path/to/CARD/NIKON/CUSTOMPC/
 
 # Example B: Resolve / Lightroom / Camera Monitor / Fenestra-Z8
-# Load presets/spectral-film-v3/presets/Vision3_500T_Night_V3_33.cube
-# Or Cinema Shoulder: presets/spectral-film-v3/presets-cinema/CS800T_Night_V3_Cinema_33.cube
+# Load presets/spectral-film-v4/presets/Vision3_500T_Night_V4_33.cube
+# Or Cinema Shoulder: presets/spectral-film-v4/presets-cinema/CS800T_Night_V4_Cinema_33.cube
 ```
 
 ### 2. Launch the 100% Offline 6-Tab Web Darkroom GUI
@@ -113,8 +150,8 @@ python3 calibrator/calibrate_lut.py \
   --source target_camera_chart.tif --target reference_look_chart.tif \
   --preset nikon-expeed7-np3 --out-cube out/MyLook_33.cube --out-np3 out/MyLook.NP3 --np3-name "MyLook"
 
-# Regenerate all 15 V3 Spectral Film .cube & .NP3 presets from scratch
-python3 presets/spectral-film-v3/build_v3_spectral_presets.py --out-root presets/spectral-film-v3
+# Regenerate all 15 V4 Datasheet-Calibrated Spectral Film .cube & .NP3 presets from scratch
+python3 presets/spectral-film-v4/build_v4_spectral_presets.py --out-root presets/spectral-film-v4
 ```
 
 ### 4. Compile Clean-Room V3 Spectral Red Halation C Reference (`z8-firmware/halation-v3/`)
@@ -124,9 +161,9 @@ clang-21 -O2 -Wall -Wextra -Werror z8_halation_v3.c -o /tmp/z8_halation_v3_host
 /tmp/z8_halation_v3_host in.y in.uv out.y out.uv 8256 5504 0 2   # profile=0 (CS800T), level=2
 ```
 
-### 5. Run Full Automated Verification Suite (`28` Tests, Zero Proprietary Inputs Needed)
+### 5. Run Full Automated Verification Suite (`31` Tests, Zero Proprietary Inputs Needed)
 ```bash
-PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider calibrator/tests/ presets/cinestill-800t/ presets/spectral-film-v3/
+PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider calibrator/tests/ presets/cinestill-800t/ presets/spectral-film-v3/ presets/spectral-film-v4/
 ```
 
 ---
@@ -148,7 +185,7 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider calibrator/tests/ preset
 open-camera-color-studio/
 ├── README.md                                # English Homepage
 ├── README.zh-CN.md                          # Simplified Chinese Documentation
-├── CHANGELOG.md                             # Version history (v1.0.0 -> v2.0.0)
+├── CHANGELOG.md                             # Version history (v1.0.0 -> v3.0.0)
 ├── LICENSE                                  # 100% Pure MIT License
 ├── THIRD_PARTY_NOTICES.md                   # Open-source & CC BY 4.0 attributions
 ├── calibrator/                              # Camera-agnostic 3D LUT & Universal .NP3 (0310) Studio
@@ -156,12 +193,11 @@ open-camera-color-studio/
 │   └── tests/                               # 17 automated pytest verification cases
 ├── presets/
 │   ├── cinestill-800t/                      # V1 Clean-room MIT CineStill 800T Open Preset (8 tests)
-│   └── spectral-film-v3/                    # V3 36-band Spectral Film Suite (7 Stocks / 15 Presets, 3 tests)
-│       ├── spectral_film_engine_v3.py
-│       ├── build_v3_spectral_presets.py
-│       ├── test_spectral_v3_repo.py
-│       ├── presets/, presets-cinema/, presets-scanner/
-│       └── grain/                           # Measured 7-stock 1D Wiener NPS JSON telemetry
+│   ├── spectral-film-v3/                    # V3 36-band Spectral Film Suite (7 Stocks / 15 Presets, 3 tests)
+│   └── spectral-film-v4/                    # V4 38-band Official Datasheet Suite (7 Stocks / 15 Presets, 3 tests)
+│       ├── datasheet_curves.py, spectral_film_engine_v4.py, build_v4_spectral_presets.py
+│       ├── datasheet_audit_v3_vs_v4.json, test_spectral_v4_repo.py
+│       └── presets/, presets-cinema/, presets-scanner/
 ├── z8-firmware/                             # Clean-room MIT companion C/Python tools ONLY
 │   ├── halation-v3/                         # Zero-FP, <=512 KiB z8_halation_v3.h / CLI / AArch64 runner
 │   └── tools/                               # Empirical NPS ZFG1 builder, card verifier & attribution audit

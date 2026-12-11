@@ -2,6 +2,18 @@
 
 All notable releases of **Open Camera Color Studio** (100% Pure MIT) are documented in this file.
 
+## [`v3.0.0`] - 2026-12-12
+
+### Added
+- **V4 Published-Datasheet 38-Band (`380–750 nm`) Spectral Film Suite (`presets/spectral-film-v4/`) — 7 Stocks / 15 Presets + Audit (`datasheet_audit_v3_vs_v4.json`)**:
+  - Upgraded from V3 analytic Gaussians to **exact tabulated official manufacturer curves** (`datasheet_curves.py`, PCHIP-interpolated Status M/A H&D + tabulated `log_sensitivity` + differential CMY dyes + `d_min_sd`):
+    - **Kodak Vision3 500T 5219 (`H-1-5219t`)**, **CineStill 800T** (`5219` C-41 CD-4 cross-process transform), **Kodak Vision3 250D 5207 (`H-1-5207t`, fixed `stops → log10(H)`)**, **Kodak Gold 200 (`E-7022`)** (`FWHM 32.1/30.6 nm` R/G sensitivity + `0.0125 OD` C-41 dye fit to `d_ref_sd`), **Kodak Portra 400 (`E-4050`)** (`Dspan_B = 2.18` latitude + `0.0136 OD` C-41 dye fit), and **Kodak Vision Color Print 2383 (`H-1-2383t`)** (`693.7/549.4/468.2 nm` sensitivity, `gamma 4.45/3.89/4.40`).
+    - **ORWO Wolfen NC500**: Digitized directly from InovisCoat GmbH official `Data_sheet_Wolfen_NC500.pdf` Status M C-41 curves (`Dmin [0.327, 0.566, 0.986]`, `Dspan ~ 1.30`, `125 µm` grey triacetate base).
+    - **Harman Phoenix II 200**: Recalibrated contrast/latitude to match Harman's smoother Phoenix II C-41 datasheet profile + unmasked pale-purple base.
+  - **Optical Taking-Lens UV Filtration (`T_LENS_UV`, 415 nm)**: Eliminates Jakob–Hanika's `380–405 nm` quadratic reflectance bounce on extreme saturated red neon (`[1.0, 0.10, 0.05] → [0.858, 0.000, 0.014]` pure crimson without magenta cast).
+  - **15 Prebuilt `33³ .cube` + OKLab `.NP3 (0310)` Presets**: `0–3` curve flips, `2.60–4.07` median ΔE00 (`2.32–4.04` skin), `embedded_cube_c_compatible = true`.
+  - **Clean-Room Self-Tests (`presets/spectral-film-v4/test_spectral_v4_repo.py`)** + curated bilingual visual proof sheets (`docs/images/v4-*`, `v3-vs-v4-*`).
+
 ## [`v2.0.0`] - 2026-12-12
 
 ### Added

@@ -23,14 +23,18 @@ color-science references that informed our interoperable formats and clean-room 
   Referenced for version tag identification across legacy `.NCP` (`0100`), `.NP2` (`0210`),
   legacy EXPEED 6 `.NP3` (`0300`), and EXPEED 7 Flexible Color `.NP3` (`0310`).
 
-## 2. Film Sensitometry Datasheets & Open-Source References (CineStill 800T Preset)
+## 2. Film Sensitometry Datasheets & Open-Source References (V1 & V4 Tabulated Engine)
 - **`JanLohse/spectral_film_lut`** (MIT License, Copyright (c) 2026 Jan Lohse)  
   <https://github.com/JanLohse/spectral_film_lut>  
-  Referenced for independent cross-verification of digitized Eastman Kodak `5219` and `2383`
-  sensitometry curve landmarks used in `presets/cinestill-800t/build_cinestill_800t_preset.py`.
-- **Eastman Kodak Public Technical Datasheets**:
-  - *Eastman Kodak Publication `H-1-5219t`* (Nov 2007 / Mar 2022) — KODAK VISION3 500T Color Negative Film 5219/7219 (3200 K tungsten balance, Status M `D_min` & ECN-2 sensitometry).
-  - *Eastman Kodak Publication `H-1-2383t`* (Mar 2005 / 2022) & *`H-61B`* — KODAK VISION Color Print Film 2383/3383 (Status A LAD aim, `D_min`/`D_max`, theatrical print curve).
+  Digitized Kodak datasheet tables (`kodak_5219.py`, `kodak_5207.py`, `kodak_gold_200.py`, `kodak_portra_400.py`, `kodak_2383.py`) used for V1 landmarks and compiled cleanly (380–750 nm, with `5207` `stops → log10(H)` normalization) into V4 `presets/spectral-film-v4/datasheet_curves.py`.
+- **Official Public Manufacturer Technical Datasheets**:
+  - *Eastman Kodak Publication `H-1-5219t`* — KODAK VISION3 500T Color Negative Film 5219/7219 (`684.7 nm` Cyan dye, Status M & `d_min_sd`).
+  - *Eastman Kodak Publication `H-1-5207t`* — KODAK VISION3 250D Color Negative Film 5207/7207 (`681.3 nm` Cyan dye, Status M).
+  - *Eastman Kodak Publication `E-7022`* — KODAK GOLD 200 Film (`FWHM 32.1 / 30.6 nm` R/G sensitivity, Status M, `d_min_sd` & `d_ref_sd`).
+  - *Eastman Kodak Publication `E-4050`* — KODAK PROFESSIONAL PORTRA 400 Film (`Dspan_B = 2.18`, matched R/G gamma `[0.545, 0.553]`, `d_min_sd` & `d_ref_sd`).
+  - *Eastman Kodak Publication `H-1-2383t`* & *`H-61B`* — KODAK VISION Color Print Film 2383/3383 (`693.7 / 549.4 / 468.2 nm` sensitivity, Status A `gamma [4.45, 3.89, 4.40]`).
+  - *InovisCoat GmbH `Data_sheet_Wolfen_NC500.pdf`* — ORWO WOLFEN NC500 ISO 400/27° Color Negative Film (Status M C-41 characteristic curves & `125 µm` grey triacetate base).
+  - *HARMAN technology Limited Technical Information (`HARMAN Phoenix II 200`)* — ISO 200/24° C-41 film specs, unmasked acetate base, and reciprocity law formula (`Ta = Tm^1.31` above 1s).
 
 ## 3. External Linked Companion Firmware Project (ZERO Code Copied Into This Repo)
 - **`YCX81/fenestra-z8`** (derived from `WonderLantern/Fenestra`)  

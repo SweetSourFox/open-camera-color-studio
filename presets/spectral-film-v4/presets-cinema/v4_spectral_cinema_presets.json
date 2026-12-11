@@ -1,0 +1,982 @@
+{
+  "presets": {
+    "cs800t_night": {
+      "preset_id": "cs800t_night",
+      "stock_family": "CineStill 800T",
+      "display_name": "CineStill 800T Night V4 (Datasheet 5219 C-41 + 2383)",
+      "datasheet_citation": "Kodak H-1-5219t + C-41 (CD-4) cross-process sensitometry + Kodak H-1-2383t",
+      "shoulder_mode": "cinema_shoulder",
+      "readout_mode": "2383_print",
+      "scene_illuminant": "3200K",
+      "film_balance_illuminant": "3200K",
+      "files": {
+        "cube_33": "CS800T_Night_V4_Cinema_33.cube",
+        "np3_0310": "CS800T_Night_V4_Cinema.NP3"
+      },
+      "cube_validation": {
+        "valid": true,
+        "grid_size": 33,
+        "entry_count": 35937,
+        "byte_size": 970852,
+        "max_line_len": 107,
+        "domain_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "has_nan_or_inf": false,
+        "min_value": 0.0,
+        "max_value": 0.944383,
+        "gray_axis_max_second_diff": 0.010749999999999989,
+        "gray_axis_monotonic_luma": true,
+        "gray_axis_min_luma_step": 0.006027989999999997,
+        "gray_axis_max_chroma_rgb_spread": 0.03624699999999992,
+        "grid_monotonic_inversion_ratio": 0.0005452249770431589,
+        "errors": [],
+        "embedded_cube_c_compatible": true
+      },
+      "lut_vs_analytic_deltaE00": {
+        "count": 2000,
+        "mean": 0.07189781525909823,
+        "median": 0.01811595101979083,
+        "p95": 0.3551507591060835,
+        "p99": 0.7913459936513888,
+        "max": 1.9544041204013254
+      },
+      "np3_validation": {
+        "valid": true,
+        "format_family": "flexible_0310",
+        "version": "0310",
+        "byte_size": 1028,
+        "profile_name": "CS800T Night V4 Cin",
+        "has_comment": true,
+        "has_tone_curve": true,
+        "tone_curve_point_count": 17,
+        "tone_curve_monotonic": true,
+        "camera_compatible_expeed7": true,
+        "round_trip_exact": true,
+        "errors": [],
+        "warnings": []
+      },
+      "np3_fit_diagnostics": {
+        "profile_name": "CS800T Night V4 Cin",
+        "byte_size": 1028,
+        "black_anchor_y": 0.0392,
+        "lut_black_y": 0.0329,
+        "white_anchor_y": 0.902,
+        "lut_white_y": 0.9113,
+        "curve_sign_flips_gt_0008": 1,
+        "subdomains_vs_cube_fit_grid": {
+          "all": {
+            "count": 1978,
+            "mean": 4.404133054525688,
+            "median": 3.7950024130229534,
+            "p95": 9.856043185589035,
+            "p99": 13.141338979683335,
+            "max": 18.57294037356317
+          },
+          "skin": {
+            "count": 40,
+            "mean": 3.901909240809675,
+            "median": 3.7041353574007863,
+            "p95": 7.558485478390622,
+            "p99": 10.163546901009598,
+            "max": 11.444714103725364
+          },
+          "gray": {
+            "count": 75,
+            "mean": 2.8955491699486573,
+            "median": 2.836154620040342,
+            "p95": 5.565553944062974,
+            "p99": 6.635085297618919,
+            "max": 6.635085297618919
+          },
+          "high_sat": {
+            "count": 1265,
+            "mean": 4.547185425054758,
+            "median": 3.9766621891865186,
+            "p95": 10.342469047553491,
+            "p99": 13.168951970769278,
+            "max": 18.57294037356317
+          }
+        },
+        "validation": {
+          "valid": true,
+          "format_family": "flexible_0310",
+          "version": "0310",
+          "byte_size": 1028,
+          "profile_name": "CS800T Night V4 Cin",
+          "has_comment": true,
+          "has_tone_curve": true,
+          "tone_curve_point_count": 17,
+          "tone_curve_monotonic": true,
+          "camera_compatible_expeed7": true,
+          "round_trip_exact": true,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "np3_vs_cube_deltaE00_random_2000": {
+        "all": {
+          "count": 2000,
+          "mean": 4.415230290450265,
+          "median": 3.8705987111432028,
+          "p95": 9.80280768900905,
+          "p99": 12.636997226082835,
+          "max": 16.14329052123002
+        },
+        "skin": {
+          "count": 41,
+          "mean": 3.4035439542174624,
+          "median": 3.2738728003753104,
+          "p95": 6.528174187722894,
+          "p99": 9.42058133081221,
+          "max": 10.98672793548439
+        },
+        "gray": {
+          "count": 33,
+          "mean": 3.268559726462378,
+          "median": 3.081378421333203,
+          "p95": 6.02882365031859,
+          "p99": 7.33423574077623,
+          "max": 7.642331158107649
+        },
+        "high_sat": {
+          "count": 1270,
+          "mean": 4.468547468973958,
+          "median": 3.935398835354093,
+          "p95": 9.96701044140055,
+          "p99": 12.294310580340884,
+          "max": 15.246171413819747
+        }
+      },
+      "physical_signatures": {
+        "black_point_rgb": [
+          0.0242,
+          0.0343,
+          0.0446
+        ],
+        "white_point_rgb": [
+          0.9213,
+          0.9107,
+          0.8879
+        ],
+        "peak_white_luma": 0.9113,
+        "shadow_gray_rgb": [
+          0.1279,
+          0.1558,
+          0.1544
+        ],
+        "shadow_gray_lab": [
+          15.3,
+          -3.23,
+          -0.83
+        ],
+        "midtone_gray_rgb": [
+          0.572,
+          0.5683,
+          0.5899
+        ],
+        "midtone_gray_lab": [
+          60.38,
+          1.42,
+          -2.78
+        ],
+        "highlight_gray_rgb": [
+          0.8996,
+          0.8819,
+          0.8652
+        ],
+        "highlight_gray_lab": [
+          89.72,
+          0.78,
+          2.62
+        ],
+        "contrast_span_sh_to_hi_L": 74.42,
+        "global_mean_chroma_ratio": 0.8558,
+        "hue_ring_max_dE00_step": 6.295,
+        "gray_strictly_monotonic": true,
+        "color_probes": {
+          "crimson_red": {
+            "in_rgb": [
+              0.82,
+              0.14,
+              0.16
+            ],
+            "out_rgb": [
+              0.8145,
+              0.0564,
+              0.0149
+            ],
+            "oklch_delta_L": -0.0145,
+            "oklch_chroma_ratio": 1.0519,
+            "oklch_delta_hue_deg": 3.47
+          },
+          "tungsten_amber": {
+            "in_rgb": [
+              0.95,
+              0.68,
+              0.28
+            ],
+            "out_rgb": [
+              0.9291,
+              0.7084,
+              0.2048
+            ],
+            "oklch_delta_L": 0.0066,
+            "oklch_chroma_ratio": 1.067,
+            "oklch_delta_hue_deg": 9.61
+          },
+          "light_skin": {
+            "in_rgb": [
+              0.76,
+              0.58,
+              0.49
+            ],
+            "out_rgb": [
+              0.8705,
+              0.683,
+              0.5904
+            ],
+            "oklch_delta_L": 0.085,
+            "oklch_chroma_ratio": 1.0082,
+            "oklch_delta_hue_deg": -0.21
+          },
+          "dark_skin": {
+            "in_rgb": [
+              0.45,
+              0.32,
+              0.26
+            ],
+            "out_rgb": [
+              0.5738,
+              0.3406,
+              0.2105
+            ],
+            "oklch_delta_L": 0.0485,
+            "oklch_chroma_ratio": 1.8102,
+            "oklch_delta_hue_deg": 3.14
+          },
+          "foliage_green": {
+            "in_rgb": [
+              0.22,
+              0.52,
+              0.24
+            ],
+            "out_rgb": [
+              0.0002,
+              0.411,
+              0.28
+            ],
+            "oklch_delta_L": -0.0897,
+            "oklch_chroma_ratio": 0.7653,
+            "oklch_delta_hue_deg": 18.07
+          },
+          "neon_cyan": {
+            "in_rgb": [
+              0.12,
+              0.76,
+              0.8
+            ],
+            "out_rgb": [
+              0.0001,
+              0.699,
+              0.775
+            ],
+            "oklch_delta_L": -0.0429,
+            "oklch_chroma_ratio": 0.988,
+            "oklch_delta_hue_deg": 6.66
+          },
+          "cobalt_blue": {
+            "in_rgb": [
+              0.16,
+              0.32,
+              0.78
+            ],
+            "out_rgb": [
+              0.0,
+              0.378,
+              0.6881
+            ],
+            "oklch_delta_L": 0.0051,
+            "oklch_chroma_ratio": 0.7791,
+            "oklch_delta_hue_deg": -13.03
+          }
+        }
+      },
+      "recommended_settings": {
+        "in_camera_white_balance": "3200K-3800K manual",
+        "z8_halation_v3": {
+          "enabled": true,
+          "profile": 0,
+          "profile_name": "CS800T Dual-Scale Crimson",
+          "level": 2
+        },
+        "z8_zfg1_grain": {
+          "enabled": true,
+          "bin": "ZF_GRAIN_CINEMA_500T.BIN",
+          "strength": 4,
+          "size": 2
+        }
+      },
+      "build_seconds": 19.31
+    },
+    "vision3_500t_night": {
+      "preset_id": "vision3_500t_night",
+      "stock_family": "Kodak Vision3 500T (5219)",
+      "display_name": "Kodak Vision3 500T 5219 Night V4 (Datasheet + 2383)",
+      "datasheet_citation": "Kodak Vision3 500T 5219 (H-1-5219t) + Kodak 2383 (H-1-2383t)",
+      "shoulder_mode": "cinema_shoulder",
+      "readout_mode": "2383_print",
+      "scene_illuminant": "3200K",
+      "film_balance_illuminant": "3200K",
+      "files": {
+        "cube_33": "Vision3_500T_Night_V4_Cinema_33.cube",
+        "np3_0310": "Vision3_500T_Night_V4_Cinema.NP3"
+      },
+      "cube_validation": {
+        "valid": true,
+        "grid_size": 33,
+        "entry_count": 35937,
+        "byte_size": 970844,
+        "max_line_len": 113,
+        "domain_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "has_nan_or_inf": false,
+        "min_value": 0.0,
+        "max_value": 0.930249,
+        "gray_axis_max_second_diff": 0.010923000000000016,
+        "gray_axis_monotonic_luma": true,
+        "gray_axis_min_luma_step": 0.008789340199999884,
+        "gray_axis_max_chroma_rgb_spread": 0.039928000000000075,
+        "grid_monotonic_inversion_ratio": 0.00012434955616773797,
+        "errors": [],
+        "embedded_cube_c_compatible": true
+      },
+      "lut_vs_analytic_deltaE00": {
+        "count": 2000,
+        "mean": 0.04877701836686006,
+        "median": 0.012536482172972289,
+        "p95": 0.2037031550902863,
+        "p99": 0.7133192995431142,
+        "max": 1.5030180080566349
+      },
+      "np3_validation": {
+        "valid": true,
+        "format_family": "flexible_0310",
+        "version": "0310",
+        "byte_size": 1038,
+        "profile_name": "V3 500T Night V4 Ci",
+        "has_comment": true,
+        "has_tone_curve": true,
+        "tone_curve_point_count": 17,
+        "tone_curve_monotonic": true,
+        "camera_compatible_expeed7": true,
+        "round_trip_exact": true,
+        "errors": [],
+        "warnings": []
+      },
+      "np3_fit_diagnostics": {
+        "profile_name": "V3 500T Night V4 Ci",
+        "byte_size": 1038,
+        "black_anchor_y": 0.0431,
+        "lut_black_y": 0.0332,
+        "white_anchor_y": 0.9137,
+        "lut_white_y": 0.9095,
+        "curve_sign_flips_gt_0008": 1,
+        "subdomains_vs_cube_fit_grid": {
+          "all": {
+            "count": 1978,
+            "mean": 4.254623304469006,
+            "median": 3.872045170026312,
+            "p95": 8.728224433576631,
+            "p99": 11.156616659500497,
+            "max": 15.392706226140024
+          },
+          "skin": {
+            "count": 40,
+            "mean": 3.095243411998048,
+            "median": 2.8477593588872963,
+            "p95": 5.834138376053244,
+            "p99": 6.765982311401488,
+            "max": 7.021501432245766
+          },
+          "gray": {
+            "count": 75,
+            "mean": 2.981312619356844,
+            "median": 2.4777077590914396,
+            "p95": 6.700296822936198,
+            "p99": 7.536317797717203,
+            "max": 7.536317797717203
+          },
+          "high_sat": {
+            "count": 1265,
+            "mean": 4.512712991104963,
+            "median": 4.0896426253798515,
+            "p95": 9.129245262726469,
+            "p99": 11.383730470289237,
+            "max": 15.392706226140024
+          }
+        },
+        "validation": {
+          "valid": true,
+          "format_family": "flexible_0310",
+          "version": "0310",
+          "byte_size": 1038,
+          "profile_name": "V3 500T Night V4 Ci",
+          "has_comment": true,
+          "has_tone_curve": true,
+          "tone_curve_point_count": 17,
+          "tone_curve_monotonic": true,
+          "camera_compatible_expeed7": true,
+          "round_trip_exact": true,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "np3_vs_cube_deltaE00_random_2000": {
+        "all": {
+          "count": 2000,
+          "mean": 4.06193231615342,
+          "median": 3.651690941840345,
+          "p95": 8.410664988729172,
+          "p99": 10.615083604237112,
+          "max": 13.321200702836775
+        },
+        "skin": {
+          "count": 44,
+          "mean": 3.0759409643218665,
+          "median": 3.24390888680071,
+          "p95": 5.061197428519307,
+          "p99": 5.616053144116359,
+          "max": 5.729757679380593
+        },
+        "gray": {
+          "count": 20,
+          "mean": 2.7764520455697363,
+          "median": 2.2714824062043384,
+          "p95": 5.554314234730327,
+          "p99": 6.0410711065307385,
+          "max": 6.162760324480843
+        },
+        "high_sat": {
+          "count": 1282,
+          "mean": 4.304559339648763,
+          "median": 3.8838533520961622,
+          "p95": 9.044637029437427,
+          "p99": 10.967509068954108,
+          "max": 12.864869503144389
+        }
+      },
+      "physical_signatures": {
+        "black_point_rgb": [
+          0.0268,
+          0.0345,
+          0.0399
+        ],
+        "white_point_rgb": [
+          0.9117,
+          0.9096,
+          0.9017
+        ],
+        "peak_white_luma": 0.9095,
+        "shadow_gray_rgb": [
+          0.1874,
+          0.2129,
+          0.2076
+        ],
+        "shadow_gray_lab": [
+          22.1,
+          -3.09,
+          -0.1
+        ],
+        "midtone_gray_rgb": [
+          0.5833,
+          0.5977,
+          0.6156
+        ],
+        "midtone_gray_lab": [
+          62.83,
+          -0.42,
+          -2.85
+        ],
+        "highlight_gray_rgb": [
+          0.8864,
+          0.8786,
+          0.8736
+        ],
+        "highlight_gray_lab": [
+          89.31,
+          0.44,
+          0.86
+        ],
+        "contrast_span_sh_to_hi_L": 67.21,
+        "global_mean_chroma_ratio": 0.7317,
+        "hue_ring_max_dE00_step": 5.031,
+        "gray_strictly_monotonic": true,
+        "color_probes": {
+          "crimson_red": {
+            "in_rgb": [
+              0.82,
+              0.14,
+              0.16
+            ],
+            "out_rgb": [
+              0.8209,
+              0.3232,
+              0.0048
+            ],
+            "oklch_delta_L": 0.0437,
+            "oklch_chroma_ratio": 0.8513,
+            "oklch_delta_hue_deg": 17.28
+          },
+          "tungsten_amber": {
+            "in_rgb": [
+              0.95,
+              0.68,
+              0.28
+            ],
+            "out_rgb": [
+              0.9105,
+              0.7271,
+              0.4002
+            ],
+            "oklch_delta_L": 0.0156,
+            "oklch_chroma_ratio": 0.8193,
+            "oklch_delta_hue_deg": 6.83
+          },
+          "light_skin": {
+            "in_rgb": [
+              0.76,
+              0.58,
+              0.49
+            ],
+            "out_rgb": [
+              0.844,
+              0.6956,
+              0.6264
+            ],
+            "oklch_delta_L": 0.0867,
+            "oklch_chroma_ratio": 0.7844,
+            "oklch_delta_hue_deg": -1.39
+          },
+          "dark_skin": {
+            "in_rgb": [
+              0.45,
+              0.32,
+              0.26
+            ],
+            "out_rgb": [
+              0.5748,
+              0.4061,
+              0.3042
+            ],
+            "oklch_delta_L": 0.0854,
+            "oklch_chroma_ratio": 1.3269,
+            "oklch_delta_hue_deg": 6.24
+          },
+          "foliage_green": {
+            "in_rgb": [
+              0.22,
+              0.52,
+              0.24
+            ],
+            "out_rgb": [
+              0.006,
+              0.4649,
+              0.3441
+            ],
+            "oklch_delta_L": -0.0458,
+            "oklch_chroma_ratio": 0.79,
+            "oklch_delta_hue_deg": 22.24
+          },
+          "neon_cyan": {
+            "in_rgb": [
+              0.12,
+              0.76,
+              0.8
+            ],
+            "out_rgb": [
+              0.0001,
+              0.7143,
+              0.7821
+            ],
+            "oklch_delta_L": -0.0326,
+            "oklch_chroma_ratio": 0.9983,
+            "oklch_delta_hue_deg": 4.99
+          },
+          "cobalt_blue": {
+            "in_rgb": [
+              0.16,
+              0.32,
+              0.78
+            ],
+            "out_rgb": [
+              0.0001,
+              0.436,
+              0.6982
+            ],
+            "oklch_delta_L": 0.0418,
+            "oklch_chroma_ratio": 0.7114,
+            "oklch_delta_hue_deg": -19.51
+          }
+        }
+      },
+      "recommended_settings": {
+        "in_camera_white_balance": "3200K-3600K manual",
+        "z8_halation_v3": {
+          "enabled": false,
+          "profile": 0,
+          "profile_name": "OFF (Remjet Intact)",
+          "level": 0
+        },
+        "z8_zfg1_grain": {
+          "enabled": true,
+          "bin": "ZF_GRAIN_CINEMA_500T.BIN",
+          "strength": 3,
+          "size": 2
+        }
+      },
+      "build_seconds": 18.59
+    },
+    "vision3_250d": {
+      "preset_id": "vision3_250d",
+      "stock_family": "Kodak Vision3 250D (5207)",
+      "display_name": "Kodak Vision3 250D 5207 V4 (Datasheet + 2383)",
+      "datasheet_citation": "Kodak Vision3 250D 5207 (H-1-5207t) + Kodak 2383 (H-1-2383t)",
+      "shoulder_mode": "cinema_shoulder",
+      "readout_mode": "2383_print",
+      "scene_illuminant": "D55",
+      "film_balance_illuminant": "D55",
+      "files": {
+        "cube_33": "Vision3_250D_5207_V4_Cinema_33.cube",
+        "np3_0310": "Vision3_250D_5207_V4_Cinema.NP3"
+      },
+      "cube_validation": {
+        "valid": true,
+        "grid_size": 33,
+        "entry_count": 35937,
+        "byte_size": 970837,
+        "max_line_len": 107,
+        "domain_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "has_nan_or_inf": false,
+        "min_value": 0.0,
+        "max_value": 0.937412,
+        "gray_axis_max_second_diff": 0.011076999999999997,
+        "gray_axis_monotonic_luma": true,
+        "gray_axis_min_luma_step": 0.009035420800000082,
+        "gray_axis_max_chroma_rgb_spread": 0.023360999999999993,
+        "grid_monotonic_inversion_ratio": 9.565350474441384e-05,
+        "errors": [],
+        "embedded_cube_c_compatible": true
+      },
+      "lut_vs_analytic_deltaE00": {
+        "count": 2000,
+        "mean": 0.05858868936084898,
+        "median": 0.013154498077145194,
+        "p95": 0.29491378960482334,
+        "p99": 0.7694094611589959,
+        "max": 1.7227726387154607
+      },
+      "np3_validation": {
+        "valid": true,
+        "format_family": "flexible_0310",
+        "version": "0310",
+        "byte_size": 1038,
+        "profile_name": "V3 250D 5207 V4 Cin",
+        "has_comment": true,
+        "has_tone_curve": true,
+        "tone_curve_point_count": 17,
+        "tone_curve_monotonic": true,
+        "camera_compatible_expeed7": true,
+        "round_trip_exact": true,
+        "errors": [],
+        "warnings": []
+      },
+      "np3_fit_diagnostics": {
+        "profile_name": "V3 250D 5207 V4 Cin",
+        "byte_size": 1038,
+        "black_anchor_y": 0.0392,
+        "lut_black_y": 0.0328,
+        "white_anchor_y": 0.902,
+        "lut_white_y": 0.9104,
+        "curve_sign_flips_gt_0008": 1,
+        "subdomains_vs_cube_fit_grid": {
+          "all": {
+            "count": 1978,
+            "mean": 3.9156053823661243,
+            "median": 3.537901025954075,
+            "p95": 8.111009334668504,
+            "p99": 11.119794892263895,
+            "max": 16.347304207704415
+          },
+          "skin": {
+            "count": 40,
+            "mean": 3.0636185685295945,
+            "median": 2.922889322269847,
+            "p95": 5.663532889490216,
+            "p99": 6.651042949502138,
+            "max": 6.9722602381535745
+          },
+          "gray": {
+            "count": 75,
+            "mean": 3.460141590085312,
+            "median": 2.835898332172777,
+            "p95": 7.180305232792401,
+            "p99": 8.037118040005465,
+            "max": 8.037118040005465
+          },
+          "high_sat": {
+            "count": 1265,
+            "mean": 3.953480475217171,
+            "median": 3.5350544835338273,
+            "p95": 8.325796500328204,
+            "p99": 11.013514305918068,
+            "max": 16.347304207704415
+          }
+        },
+        "validation": {
+          "valid": true,
+          "format_family": "flexible_0310",
+          "version": "0310",
+          "byte_size": 1038,
+          "profile_name": "V3 250D 5207 V4 Cin",
+          "has_comment": true,
+          "has_tone_curve": true,
+          "tone_curve_point_count": 17,
+          "tone_curve_monotonic": true,
+          "camera_compatible_expeed7": true,
+          "round_trip_exact": true,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "np3_vs_cube_deltaE00_random_2000": {
+        "all": {
+          "count": 2000,
+          "mean": 3.7754510742115954,
+          "median": 3.3155245691852366,
+          "p95": 7.968151089298981,
+          "p99": 11.072347845326691,
+          "max": 13.832946200965338
+        },
+        "skin": {
+          "count": 34,
+          "mean": 3.2489433075296295,
+          "median": 2.9215731741843287,
+          "p95": 5.858526627713832,
+          "p99": 6.946755015971681,
+          "max": 7.120258481859549
+        },
+        "gray": {
+          "count": 20,
+          "mean": 4.274232970519476,
+          "median": 3.7889086024329295,
+          "p95": 7.2169611447043405,
+          "p99": 9.615453890949038,
+          "max": 10.215077077510218
+        },
+        "high_sat": {
+          "count": 1274,
+          "mean": 3.7951618929178483,
+          "median": 3.272000897157203,
+          "p95": 8.335293407709255,
+          "p99": 11.296464049688002,
+          "max": 13.832946200965338
+        }
+      },
+      "physical_signatures": {
+        "black_point_rgb": [
+          0.0316,
+          0.0335,
+          0.0294
+        ],
+        "white_point_rgb": [
+          0.9151,
+          0.9103,
+          0.8978
+        ],
+        "peak_white_luma": 0.9104,
+        "shadow_gray_rgb": [
+          0.1956,
+          0.2125,
+          0.1921
+        ],
+        "shadow_gray_lab": [
+          22.13,
+          -3.06,
+          2.63
+        ],
+        "midtone_gray_rgb": [
+          0.5912,
+          0.5953,
+          0.5977
+        ],
+        "midtone_gray_lab": [
+          62.7,
+          -0.26,
+          -0.46
+        ],
+        "highlight_gray_rgb": [
+          0.8892,
+          0.8785,
+          0.8686
+        ],
+        "highlight_gray_lab": [
+          89.32,
+          0.48,
+          1.56
+        ],
+        "contrast_span_sh_to_hi_L": 67.19,
+        "global_mean_chroma_ratio": 0.7708,
+        "hue_ring_max_dE00_step": 5.535,
+        "gray_strictly_monotonic": true,
+        "color_probes": {
+          "crimson_red": {
+            "in_rgb": [
+              0.82,
+              0.14,
+              0.16
+            ],
+            "out_rgb": [
+              0.8257,
+              0.312,
+              0.0034
+            ],
+            "oklch_delta_L": 0.0419,
+            "oklch_chroma_ratio": 0.8684,
+            "oklch_delta_hue_deg": 16.08
+          },
+          "tungsten_amber": {
+            "in_rgb": [
+              0.95,
+              0.68,
+              0.28
+            ],
+            "out_rgb": [
+              0.918,
+              0.7262,
+              0.3825
+            ],
+            "oklch_delta_L": 0.0165,
+            "oklch_chroma_ratio": 0.8523,
+            "oklch_delta_hue_deg": 6.71
+          },
+          "light_skin": {
+            "in_rgb": [
+              0.76,
+              0.58,
+              0.49
+            ],
+            "out_rgb": [
+              0.8506,
+              0.6915,
+              0.6195
+            ],
+            "oklch_delta_L": 0.0859,
+            "oklch_chroma_ratio": 0.8366,
+            "oklch_delta_hue_deg": -2.13
+          },
+          "dark_skin": {
+            "in_rgb": [
+              0.45,
+              0.32,
+              0.26
+            ],
+            "out_rgb": [
+              0.5878,
+              0.4029,
+              0.2873
+            ],
+            "oklch_delta_L": 0.0868,
+            "oklch_chroma_ratio": 1.4651,
+            "oklch_delta_hue_deg": 6.86
+          },
+          "foliage_green": {
+            "in_rgb": [
+              0.22,
+              0.52,
+              0.24
+            ],
+            "out_rgb": [
+              0.0029,
+              0.4684,
+              0.3086
+            ],
+            "oklch_delta_L": -0.0457,
+            "oklch_chroma_ratio": 0.8617,
+            "oklch_delta_hue_deg": 16.14
+          },
+          "neon_cyan": {
+            "in_rgb": [
+              0.12,
+              0.76,
+              0.8
+            ],
+            "out_rgb": [
+              0.0002,
+              0.7161,
+              0.7619
+            ],
+            "oklch_delta_L": -0.0335,
+            "oklch_chroma_ratio": 0.9906,
+            "oklch_delta_hue_deg": 1.11
+          },
+          "cobalt_blue": {
+            "in_rgb": [
+              0.16,
+              0.32,
+              0.78
+            ],
+            "out_rgb": [
+              0.0001,
+              0.4344,
+              0.6798
+            ],
+            "oklch_delta_L": 0.0379,
+            "oklch_chroma_ratio": 0.6836,
+            "oklch_delta_hue_deg": -21.07
+          }
+        }
+      },
+      "recommended_settings": {
+        "in_camera_white_balance": "5200K-5500K Daylight",
+        "z8_halation_v3": {
+          "enabled": false,
+          "profile": 0,
+          "profile_name": "OFF (Remjet Intact)",
+          "level": 0
+        },
+        "z8_zfg1_grain": {
+          "enabled": true,
+          "bin": "ZF_GRAIN_FINE_T.BIN",
+          "strength": 2,
+          "size": 1
+        }
+      },
+      "build_seconds": 18.95
+    }
+  }
+}

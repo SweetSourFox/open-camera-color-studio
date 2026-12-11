@@ -1,19 +1,38 @@
 # Open Camera Color Studio
 
-[English](README.md) | **简体中文** · [更新日志 (`v2.0.0`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
+[English](README.md) | **简体中文** · [更新日志 (`v3.0.0`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-brightgreen.svg)](CHANGELOG.md)
-[![Spectral Film Suite](https://img.shields.io/badge/Spectral_Film_V3-7_片种_%2F_15_预设-orange.svg)](presets/spectral-film-v3/)
-[![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-原厂固件免改直用-purple.svg)](presets/spectral-film-v3/presets/)
+[![Release](https://img.shields.io/badge/Release-v3.0.0-brightgreen.svg)](CHANGELOG.md)
+[![Spectral Film V4](https://img.shields.io/badge/Spectral_Film_V4-38--Band_官方物性_%2F_15_预设-orange.svg)](presets/spectral-film-v4/)
+[![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-原厂固件免改直用-purple.svg)](presets/spectral-film-v4/presets/)
 
-**100% 纯净 MIT 许可 · 跨品牌相机 3D LUT 色彩校准器 · 通用尼康灵活优化校准 `.NP3` (`0310`) 工作台 · V3 36 波段物理光谱胶片复刻套件（7 片种 / 15 预设）· 净室版双通道光谱红晕 C 参考内核（`z8_halation_v3.h`）· 实测颗粒 NPS 合成工具**
+**100% 纯净 MIT 许可 · 跨品牌相机 3D LUT 色彩校准器 · 通用尼康灵活优化校准 `.NP3` (`0310`) 工作台 · V4 38 波段官方物性表胶片复刻套件（7 片种 / 15 预设）· 净室版双通道光谱红晕 C 参考内核（`z8_halation_v3.h`）· 实测颗粒 NPS 合成工具**
 
 > **原厂固件零修改直用**：直接把任意 `.NP3`（`0310`）文件复制进存储卡 `NIKON/CUSTOMPC/` 目录，即可用于**尼康 EXPEED 7 原厂固件机身**（`Z6III`、`Z8 C3.00+`、`Z9 C5.10+`、`Zf C2.00+`、`Z50II`、`Z5II`、`ZR`）及 **Nikon NX Studio 1.7.0+**；也可将任意 `33³ .cube` 3D LUT 直接导入 DaVinci Resolve、Lightroom、Capture One 或其他品牌无反相机的机内实时 LUT。
 
 ---
 
-## 可视化效果实拍与物理验证展示（`v2.0.0`）
+## 可视化效果实拍与物理验证展示（`v3.0.0`）
+
+### 0. V4 (`v3.0.0`) 重磅升级：公开胶片官方物性数据表全面核对与 38 波段实测引擎（`presets/spectral-film-v4/`）
+针对早期自翻拍样本校准出的全部预设，使用**各厂家公开发布的官方技术数据表（38 波段 `380–750 nm`）**进行了系统核对，结合真实光学摄影镜头镀膜 UV 截止滤波（`T_LENS_UV`, `415 nm`）重构：
+
+- **Kodak `H-1-5219t`、`H-1-5207t`、`E-7022` (Gold 200)、`E-4050` (Portra 400)、`H-1-2383t` 正片**：修正 V3 中 `2383` 印片红敏峰值（`650 nm → 693.7 nm`, `R² = 0.072 → 1.0`）与绿敏窄峰（`FWHM 50 → 10 nm`）、`5219` 青色染料主峰（`655 → 684.7 nm`）、`Gold 200` 窄带感色峰（`FWHM 32/31 nm`, `R² = 0.699 → 1.0`）、`Portra 400` 超宽蓝宽容度（`Dspan_B = 2.18`）与肤色匹配斜率（`[0.545, 0.553]`），以及 `5207` `stops → log10(H)` 单位换算修正。
+- **InovisCoat `WOLFEN NC500` PDF 与 HARMAN `Phoenix II 200`**：直接从官方 PDF 矢量图数字化 Status M C-41 曲线（`Dmin [0.327, 0.566, 0.986]`、`Dspan ~ 1.30`），并将 `Phoenix II` 由类似一代的高反差调整为二代官方数据表对应的高宽容度平滑曲线。
+- **光学取景镜头 UV 截止（`415 nm`）**：抑制饱和红色霓虹在 `380–405 nm` 二次反射重构上翘引起的近紫外漏电（彻底消除品红边，将 `[1.0, 0.10, 0.05]` 精准还原为纯正深绯红 `[0.858, 0.000, 0.014]`）。
+
+| 官方公布物性曲线（实线）vs V3 高斯近似模型（虚线）全览图 |
+| :---: |
+| ![V4 官方物性曲线审计对比图](docs/images/v4-datasheet-curves-proof.png) |
+| **全 7 大胶片 V3 vs V4 ColorChecker 24 色卡与灰阶分段对比** |
+| ![V3 vs V4 ColorChecker 对比图](docs/images/v3-vs-v4-colorchecker-compare.png) |
+| **45.7 MP ARM64 机内渲染 1:1 夜景霓虹对比：V3 vs V4（`CS800T` 绯红光晕与 `Phoenix II`）** |
+| ![V3 vs V4 45.7MP 夜景霓虹对比](docs/images/v3-vs-v4-fullres-neon-compare.jpg) |
+| **45.7 MP ARM64 机内渲染 Z8 公共日光 RAW 对比：V3 vs V4（`Gold 200`、`Phoenix II`、`Portra 400`、`250D`、`ORWO NC500`）** |
+| ![V3 vs V4 45.7MP 日光 RAW 对比](docs/images/v3-vs-v4-daylight-stocks-compare.jpg) |
+
+---
 
 ### 1. 真实 45.7 MP 尼康 Z8 夜景霓虹 — 1:1 原生像素 ARM64 机内管线（SOOC）实测对比
 在 `qemu-aarch64` 原生 ARM64 环境下，基于 Wikimedia Commons 开放获取（CC BY 4.0，作者 `4300streetcar`）两张全尺寸尼康 Z8 实拍夜景原图（`8256×5504` *Veggie Galaxy* 与 `8234×5490` *Tainan Street Traffic*）端到端实机渲染。对比基线、V1 固件红晕、V3 CS800T Night、V3 Vision3 500T（完整 Remjet 防光晕层）及 V3 Harman Phoenix II：
@@ -59,6 +78,24 @@
 
 ---
 
+## V4 官方物性表校准胶片全目录（`presets/spectral-film-v4/`）— 7 片种 / 15 预设
+
+全部 15 个 V4 `33³ .cube` 与 15 个 OKLab 加权正则化 `.NP3`（`0310`）文件已预先构建并严格通过机内嵌入式 `cube.c` 兼容性检查（V3 历史预设保留在 `presets/spectral-film-v3/`）：
+
+| 预设名称 | 官方数据与读出路径 | 建议白平衡 | 光晕 V3 配置 | 颗粒分组（实测频率质心 `fc`） | `.NP3` 中位 ΔE00 (全局 / 肤色) | 曲线变号次数 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `CS800T_Night_V4` | `H-1-5219t` C-41 + `2383` 印片 | `3200K–3800K` | Profile 0 (`Lvl 2`) | `CINEMA_500T` (`0.117`) | `4.02 / 3.33` | `1` |
+| `CS800T_Day_V4` | `H-1-5219t` C-41 + `2383` 印片 | `5000K–5500K` | Profile 0 (`Lvl 1`) | `CINEMA_500T` (`0.117`) | `4.02 / 4.04` | `1` |
+| `Vision3_500T_Night_V4` | `H-1-5219t` ECN-2 + `2383` 印片 | `3200K–3600K` | 关闭 *(含 Remjet)* | `CINEMA_500T` (`0.125`) | `3.80 / 3.61` | `1` |
+| `Vision3_500T_Day_V4` | `H-1-5219t` ECN-2 + `2383` 印片 | `5000K–5500K` | 关闭 *(含 Remjet)* | `CINEMA_500T` (`0.125`) | `4.07 / 3.09` | `2` |
+| `Vision3_250D_5207_V4` | `H-1-5207t` ECN-2 + `2383` 印片 | `5200K–5500K` | 关闭 *(含 Remjet)* | `FINE_T` (`0.140`) | `3.56 / 3.25` | `3` |
+| `Kodak_Gold_200_V4` | `E-7022` Status M + RGB LED | `5500K–6000K` | 关闭 | `COARSE_C41` (`0.105`) | `3.59 / 2.58` | `2` |
+| `Kodak_Portra_400_V4` | `E-4050` Status M + RGB LED | `Auto / 5200K–5600K` | 关闭 | `FINE_T` (`0.131`) | `3.36 / 2.44` | `0` |
+| `ORWO_NC500_V4` | InovisCoat PDF Status M + LED | `5200K–5800K` | 关闭 | `COARSE_C41` (`0.090`) | `3.78 / 2.70` | `1` |
+| `Harman_Phoenix_II_V4` | HARMAN Tech Info + LED | `5000K–5500K` | Profile 1 琥珀 (`Lvl 2`) | `COARSE_C41` (`0.084`) | `2.87 / 2.32` | `2` |
+| *影院高光留白版 (3)* (`presets-cinema/`) | `2383` 高光肩区留白 | 同对应片种 | 同对应片种 | 同对应片种 | `3.32 – 3.87` | `1` |
+| *虚拟 LED 扫描版 (3)* (`presets-scanner/`) | RGB LED (`455/525/630 nm`) | 同对应片种 | 同对应片种 | 同对应片种 | `2.60 – 3.05` | `0` |
+
 ## V3 光谱胶片预设全目录（`presets/spectral-film-v3/`）— 7 片种 / 15 预设
 
 全部 15 个 `33³ .cube` 与 15 个 OKLab 加权正则化 `.NP3`（`0310`）文件已预先构建并严格通过机内嵌入式 `cube.c` 兼容性检查：
@@ -86,13 +123,13 @@
 ### 1. 原厂尼康相机或后期软件直接使用预设
 ```bash
 # 示例 A：尼康 EXPEED 7 原厂未改机机身（Z8/Zf/Z6III/Z9/Z50II/Z5II/ZR）及 NX Studio
-# 直接将任意 .NP3 (0310) 拷入存储卡 NIKON/CUSTOMPC/ 目录即可加载：
-cp presets/spectral-film-v3/presets/CS800T_Night_V3.NP3 /path/to/CARD/NIKON/CUSTOMPC/
-cp presets/spectral-film-v3/presets/Kodak_Portra_400_V3.NP3 /path/to/CARD/NIKON/CUSTOMPC/
+# 直接将任意 V4 .NP3 (0310) 拷入存储卡 NIKON/CUSTOMPC/ 目录即可加载：
+cp presets/spectral-film-v4/presets/CS800T_Night_V4.NP3 /path/to/CARD/NIKON/CUSTOMPC/
+cp presets/spectral-film-v4/presets/Kodak_Portra_400_V4.NP3 /path/to/CARD/NIKON/CUSTOMPC/
 
 # 示例 B：DaVinci Resolve / Lightroom / 外置监视器 / Fenestra-Z8
-# 直接导入 presets/spectral-film-v3/presets/Vision3_500T_Night_V3_33.cube
-# 或影院留白肩区版 presets/spectral-film-v3/presets-cinema/CS800T_Night_V3_Cinema_33.cube
+# 直接导入 presets/spectral-film-v4/presets/Vision3_500T_Night_V4_33.cube
+# 或影院留白肩区版 presets/spectral-film-v4/presets-cinema/CS800T_Night_V4_Cinema_33.cube
 ```
 
 ### 2. 启动 100% 离线 6 标签 Web 暗房界面
@@ -113,8 +150,8 @@ python3 calibrator/calibrate_lut.py \
   --source target_camera_chart.tif --target reference_look_chart.tif \
   --preset nikon-expeed7-np3 --out-cube out/MyLook_33.cube --out-np3 out/MyLook.NP3 --np3-name "MyLook"
 
-# 从头重新生成全部 15 组 V3 光谱预设
-python3 presets/spectral-film-v3/build_v3_spectral_presets.py --out-root presets/spectral-film-v3
+# 从头重新生成全部 15 组 V4 官方物性光谱预设
+python3 presets/spectral-film-v4/build_v4_spectral_presets.py --out-root presets/spectral-film-v4
 ```
 
 ### 4. 编译 MIT 净室版 V3 光谱红晕 C 参考内核（`z8-firmware/halation-v3/`）
@@ -124,9 +161,9 @@ clang-21 -O2 -Wall -Wextra -Werror z8_halation_v3.c -o /tmp/z8_halation_v3_host
 /tmp/z8_halation_v3_host in.y in.uv out.y out.uv 8256 5504 0 2   # profile=0 (CS800T), level=2
 ```
 
-### 5. 运行全套自动化验证（`28` 项 `pytest` 用例，零专有文件依赖）
+### 5. 运行全套自动化验证（`31` 项 `pytest` 用例，零专有文件依赖）
 ```bash
-PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider calibrator/tests/ presets/cinestill-800t/ presets/spectral-film-v3/
+PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider calibrator/tests/ presets/cinestill-800t/ presets/spectral-film-v3/ presets/spectral-film-v4/
 ```
 
 ---
