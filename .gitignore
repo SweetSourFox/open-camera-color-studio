@@ -1,0 +1,75 @@
+# ==============================================================================
+# Strict Clean-Room & Legal Exclusions — NEVER commit proprietary firmware/RAWs
+# ==============================================================================
+*.bin
+*.BIN
+*.dat
+*.DAT
+*.main
+*.MAIN
+*.wlm
+*.WLM
+*.zplugin
+*.ZPLUGIN
+*.fw
+*.FW
+*.patch
+*.key
+*.pem
+Z_8_*.bin
+Z_8_*.BIN
+
+# Proprietary camera RAW / large high-bit-depth calibration exports
+*.NEF
+*.nef
+*.RAF
+*.raf
+*.ARW
+*.arw
+*.CR2
+*.cr2
+*.CR3
+*.cr3
+*.DNG
+*.dng
+*.ORF
+*.orf
+*.RW2
+*.rw2
+*.TIF
+*.tif
+*.TIFF
+*.tiff
+*.x3p
+*.X3P
+
+# Generated local calibration / firmware build outputs
+calibration_out/
+out_*/
+build/
+dist/
+*.NP3
+*.np3
+*.cube
+*.CUBE
+FLMREC*.CFG
+FLMSIM*.CFG
+FXPHOTO*.CFG
+ZF_GRAIN*.BIN
+SHA256SUMS.txt
+
+# Explicitly track clean-room MIT prebuilt film simulation presets
+!presets/cinestill-800t/presets/*.cube
+!presets/cinestill-800t/presets/*.NP3
+
+# Python & IDE / OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

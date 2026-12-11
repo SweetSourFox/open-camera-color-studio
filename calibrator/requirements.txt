@@ -1,0 +1,8 @@
+# Open-source Python dependencies for Open Camera Color Studio (CLI + Local Web GUI)
+# Pure numpy/scipy/Pillow/matplotlib stack (zero web framework dependencies; 100% offline)
+numpy>=1.24.0
+scipy>=1.10.0
+Pillow>=10.0.0
+matplotlib>=3.7.0
+# Optional recommended for lossless 16-bit high-res RGB TIFF loading:
+tifffile>=2023.7.10

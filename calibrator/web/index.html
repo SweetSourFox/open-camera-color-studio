@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Camera Color Studio · 通用色彩标定与 Nikon .NP3 工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23181b22'/%3E%3Crect x='5' y='6' width='6' height='20' rx='2' fill='%23ef4444'/%3E%3Crect x='13' y='6' width='6' height='20' rx='2' fill='%2322c55e'/%3E%3Crect x='21' y='6' width='6' height='20' rx='2' fill='%233b82f6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Darkroom Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="bm-r"></span><span class="bm-g"></span><span class="bm-b"></span>
+        </div>
+        <div>
+          <h1 class="brand-title">Open Camera Color Studio · 通用色彩标定与 Nikon .NP3 工作台</h1>
+          <p class="brand-sub">跨相机 Reference Look → Target Camera 3D LUT 引擎 · P0+P2（PCHIP+PAVA / OKLCh / 四面体高斯求积）· 通用 Nikon <code>.NP3 (0310)</code></p>
+        </div>
+      </div>
+
+      <div class="topbar-status">
+        <span id="demo-badge" class="pill pill-amber hidden" title="当前加载的数据为程序合成的演示数据，仅用于验证功能流程">
+          合成演示模式 · 非真实相机实拍
+        </span>
+        <span id="health-pill" class="pill pill-muted">引擎连接中...</span>
+      </div>
+    </header>
+
+    <!-- 5-Step Workflow Tabs -->
+    <nav class="tabbar" role="tablist" aria-label="标定工作流">
+      <button class="tab-btn active" data-tab="tab-chart" role="tab" aria-selected="true">
+        <span class="step-num">01</span>色卡生成与展示
+      </button>
+      <button class="tab-btn" data-tab="tab-import" role="tab" aria-selected="false">
+        <span class="step-num">02</span>实拍导入与角点框选
+      </button>
+      <button class="tab-btn" data-tab="tab-fit" role="tab" aria-selected="false">
+        <span class="step-num">03</span>LUT 拟合与风格调参
+      </button>
+      <button class="tab-btn" data-tab="tab-diag" role="tab" aria-selected="false">
+        <span class="step-num">04</span>诊断分析与实时对比
+      </button>
+      <button class="tab-btn" data-tab="tab-blend" role="tab" aria-selected="false">
+        <span class="step-num">05</span>.cube 配方混合器
+      </button>
+      <button class="tab-btn" data-tab="tab-np3" role="tab" aria-selected="false">
+        <span class="step-num">06</span>通用 Nikon .NP3 工作台
+      </button>
+    </nav>
+
+    <!-- Global Toast / Alert Banner -->
+    <div id="toast-bar" class="toast hidden" role="status"></div>
+
+    <main class="workspace">
+      <!-- ==================== TAB 1: CHART GENERATOR ==================== -->
+      <section id="tab-chart" class="tab-panel active">
+        <div class="grid-2-sidebar">
+          <div class="card">
+            <h2 class="card-title">9×9×9 sRGB 立方体暗室标定图配置</h2>
+            <p class="card-desc">生成含 729 个 sRGB 色块、21 级中性灰阶、16 枚周边暗角锚点与四角 <code>1:1:3:1:1</code> 定位靶标的纯离线测试图。</p>
+
+            <div class="field-group">
+              <label class="field-label">分辨率预设</label>
+              <div class="seg-group" id="chart-preset-group">
+                <button class="seg-btn active" data-w="3840" data-h="2160">4K (3840×2160)</button>
+                <button class="seg-btn" data-w="2560" data-h="1440">2K (2560×1440)</button>
+                <button class="seg-btn" data-w="custom" data-h="custom">自定义</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="chart-w">宽度 (px)</label>
+                <input id="chart-w" type="number" min="1280" max="7680" step="2" value="3840" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="chart-h">高度 (px)</label>
+                <input id="chart-h" type="number" min="720" max="4320" step="2" value="2160" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="chart-order">色块排布方式</label>
+              <select id="chart-order">
+                <option value="shuffled" selected>打乱排布（推荐：抑制 OLED ABL / 分区背光 / 眩光聚集）</option>
+                <option value="blocks">9×9 块状切片（便于肉眼检视色域层次）</option>
+              </select>
+            </div>
+
+            <div class="btn-stack">
+              <button id="btn-gen-chart" class="btn btn-primary">生成 9×9×9 标定图</button>
+              <button id="btn-fullscreen-chart" class="btn btn-accent" disabled>进入全屏校色显示模式 (F11)</button>
+            </div>
+
+            <div class="btn-row mt-sm">
+              <a id="dl-chart-png" class="btn btn-ghost disabled" href="#" download>下载 PNG 标定图</a>
+              <a id="dl-chart-json" class="btn btn-ghost disabled" href="#" download>下载 layout.json</a>
+            </div>
+
+            <div class="checklist-box mt-md">
+              <div class="checklist-title">暗室拍屏关键核对</div>
+              <ul>
+                <li>显示器锁定 <strong>sRGB 100% SDR</strong>，关闭 HDR / 夜间模式 / True Tone / 局部调光</li>
+                <li>全屏 1:1 点对点无缩放展示，四角黑白回字定位靶标完整露出</li>
+                <li>双机固定 <strong>M 档 + f/5.6–f/8 + 固定 5500K</strong>，对焦略微失焦 1mm 消除摩尔纹</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card stage-card">
+            <div class="card-header-inline">
+              <h2 class="card-title">标定图实时预览</h2>
+              <span id="chart-meta-pill" class="pill pill-muted">尚未生成</span>
+            </div>
+            <div class="chart-stage">
+              <img id="chart-preview-img" class="chart-preview-img hidden" alt="9x9x9 RGB 标定图预览" />
+              <div id="chart-placeholder" class="empty-state">
+                点击左侧「生成 9×9×9 标定图」即可预览、全屏展示或下载 4K 暗室测试图
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: IMPORT & 4-CORNER PICKER ==================== -->
+      <section id="tab-import" class="tab-panel">
+        <div class="toolbar-card">
+          <div class="toolbar-left">
+            <div class="seg-group" id="import-mode-group">
+              <button class="seg-btn active" data-mode="rgb9">9×9×9 RGB 色卡</button>
+              <button class="seg-btn" data-mode="cc24">ColorChecker 24 多曝光组合</button>
+            </div>
+            <button id="btn-load-demo" class="btn btn-amber">
+              加载合成演示数据（合成演示，非真实实拍）
+            </button>
+          </div>
+          <div class="toolbar-right">
+            <label class="inline-slider-lbl">
+              内缩采样比 <span id="roi-crop-val" class="mono">50%</span>
+              <input id="roi-crop-slider" type="range" min="0.30" max="0.80" step="0.05" value="0.50" />
+            </label>
+            <button id="btn-preview-patches" class="btn btn-secondary">采样色块并预检</button>
+            <button id="btn-goto-fit" class="btn btn-primary">下一步：拟合 3D LUT →</button>
+          </div>
+        </div>
+
+        <!-- Multi-EV CC24 Bracket Selector Bar (shown only in cc24 mode) -->
+        <div id="cc24-bracket-bar" class="card compact-card hidden">
+          <div class="bracket-bar-inner">
+            <div class="bracket-bar-title">
+              <strong>多曝光包围色卡组（CC24）</strong>
+              <span class="muted">合并多档 EV（如 -2/-1/0/+1/+2 EV）刻画暗部到高光非线性影调：</span>
+            </div>
+            <div id="cc24-pair-pills" class="pair-pills"></div>
+            <div class="bracket-actions">
+              <button id="btn-add-cc24-pair" class="btn btn-sm btn-ghost">+ 新增曝光档</button>
+              <button id="btn-del-cc24-pair" class="btn btn-sm btn-ghost">删除当前档</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Interactive 4-Corner ROI Pickers -->
+        <div class="dual-picker-grid">
+          <!-- Z8 Source Panel -->
+          <div class="card picker-card">
+            <div class="card-header-inline">
+              <div>
+                <h2 class="card-title">目标相机基准图（Target Camera · Neutral / Flat）</h2>
+                <span id="z8-img-meta" class="meta-text">未加载图像 · 任意目标相机（Nikon / Sony / Canon / Lumix 等），支持 16-bit TIFF / PNG / JPG</span>
+              </div>
+              <button id="btn-auto-z8" class="btn btn-sm btn-ghost">自动检测角点</button>
+            </div>
+
+            <div class="upload-bar">
+              <label class="dropzone" id="dz-z8">
+                <input id="file-z8" type="file" accept=".tif,.tiff,.png,.jpg,.jpeg,.bmp,.webp" hidden />
+                <span>拖放或点击上传目标相机图</span>
+              </label>
+              <div class="local-path-box">
+                <input id="path-z8" type="text" placeholder="或输入本机大尺寸 TIFF/PNG 完整路径..." />
+                <button id="btn-load-z8-path" class="btn btn-sm btn-secondary">加载</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrap" id="wrap-z8">
+              <canvas id="canvas-z8" tabindex="0"></canvas>
+              <div id="empty-z8" class="canvas-empty">等待加载目标相机色卡照片，或点击上方「加载合成演示数据」</div>
+            </div>
+          </div>
+
+          <!-- GFX100S II Target Panel -->
+          <div class="card picker-card">
+            <div class="card-header-inline">
+              <div>
+                <h2 class="card-title">参考风格图（Reference Look · 源相机 / 胶片 / 调色）</h2>
+                <span id="fuji-img-meta" class="meta-text">未加载图像 · 任意参考色彩风格（Fuji / Leica / Ricoh / 胶片扫描 / 后期调色），支持 16-bit TIFF</span>
+              </div>
+              <button id="btn-auto-fuji" class="btn btn-sm btn-ghost">自动检测角点</button>
+            </div>
+
+            <div class="upload-bar">
+              <label class="dropzone" id="dz-fuji">
+                <input id="file-fuji" type="file" accept=".tif,.tiff,.png,.jpg,.jpeg,.bmp,.webp" hidden />
+                <span>拖放或点击上传参考风格图</span>
+              </label>
+              <div class="local-path-box">
+                <input id="path-fuji" type="text" placeholder="或输入本机大尺寸 TIFF/PNG 完整路径..." />
+                <button id="btn-load-fuji-path" class="btn btn-sm btn-secondary">加载</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrap" id="wrap-fuji">
+              <canvas id="canvas-fuji" tabindex="0"></canvas>
+              <div id="empty-fuji" class="canvas-empty">等待加载参考风格照片，或点击上方「加载合成演示数据」</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint-strip">
+          <span>交互提示：拖动 <strong>TL / TR / BR / BL</strong> 角点时自动弹出 <strong>5× 放大镜</strong>；单击选中角点后可用键盘 <code>↑ ↓ ← →</code> 0.5px 微调（按住 <code>Shift</code> 4px 步进）；画布实时叠加透视单应性采样网格。</span>
+        </div>
+
+        <!-- Sampled Patch Preview & Clipping Warnings -->
+        <div id="patch-preview-card" class="card mt-sm hidden">
+          <div class="card-header-inline">
+            <h3 class="card-title">色块中心采样预检与削顶诊断</h3>
+            <div id="patch-summary-pills" class="pill-group"></div>
+          </div>
+          <div id="patch-warnings" class="warning-list hidden"></div>
+          <div id="patch-preview-strip" class="patch-strip"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: FIT & STYLE CONTROLS ==================== -->
+      <section id="tab-fit" class="tab-panel">
+        <div class="card compact-card mb-sm">
+          <div class="card-header-inline">
+            <div>
+              <h3 class="card-title">快速工作流预设（Workflow Presets）</h3>
+              <span class="meta-text">按目标机身或后期管线一键填入推荐网格、投影器与 .NP3 导出配置</span>
+            </div>
+            <div class="preset-bar" id="workflow-preset-bar">
+              <button class="preset-chip active" data-preset="nikon-expeed7-np3">Nikon EXPEED 7 原厂 (.NP3 + 33³)</button>
+              <button class="preset-chip" data-preset="nikon-z-cube33">Nikon Z / 机内 LUT (33³ cube.c)</button>
+              <button class="preset-chip" data-preset="compact-cube17">紧致嵌入式 (17³)</button>
+              <button class="preset-chip" data-preset="post-cube65">后期 / 达芬奇 (65³)</button>
+              <button class="preset-chip" data-preset="monochrome">黑白胶片 (R=G=B + .NP3)</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2-equal">
+          <div class="col-stack">
+            <div class="card">
+              <h2 class="card-title">核心网格与投影求解器（P2）</h2>
+
+              <div class="field-group">
+                <label class="field-label">3D LUT 网格尺寸</label>
+                <div class="seg-group" id="lut-size-group">
+                  <button class="seg-btn active" data-size="33">33³ 标准（机内 / 通用 · ~948 KiB）</button>
+                  <button class="seg-btn" data-size="17">17³ 紧致（嵌入式 · ~130 KiB）</button>
+                  <button class="seg-btn" data-size="65">65³ 后期（Resolve / Lr · ~7.5 MiB）</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">连续模型 → 离散网格投影器</label>
+                <div class="seg-group" id="solver-group">
+                  <button class="seg-btn active" data-solver="tetra_quadrature">四面体高斯求积 (P2 推荐)</button>
+                  <button class="seg-btn" data-solver="rbf">RBF 顶点直接采样</button>
+                </div>
+                <p class="field-hint">四面体高斯求积最小二乘投影可降低 ~29%–32% 弦切插值 ΔE00，同时严格锁死 8 顶点与中性灰轴。</p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="opt-exp-align">曝光 / 白点预处理对齐</label>
+                <select id="opt-exp-align">
+                  <option value="none" selected>无（双机 M 档曝光一致时首选，完整保留胶片色温风格）</option>
+                  <option value="exposure_only">仅标量线性曝光对齐（修正两机微弱 T-stop 亮度差）</option>
+                  <option value="white_point">中性白点对齐（仅当双机拍摄光源存在色温偏差时使用）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">A1 拟合精度与色彩保护</h2>
+
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">中性灰 <code>PCHIP+PAVA</code> 单调锁</div>
+                  <div class="toggle-desc">保形样条锚定 21 级中性灰轴，杜绝极端暗部/高光影调反转与偏色</div>
+                </div>
+                <label class="switch">
+                  <input id="opt-pchip" type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">单色零偏色锁（<code>R=G=B</code>）</div>
+                  <div class="toggle-desc">适用于 ACROS / Monochrome / B&amp;W，全网格强制 0.0000 灰阶色偏</div>
+                </div>
+                <label class="switch">
+                  <input id="opt-mono" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div id="mono-tint-box" class="sub-box hidden">
+                <div class="slider-field">
+                  <div class="slider-head">
+                    <span>暖/冷调色 (Warm / Cool)</span>
+                    <span id="val-mono-warm" class="mono">0.00</span>
+                  </div>
+                  <input id="opt-mono-warm" type="range" min="-1" max="1" step="0.05" value="0" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-head">
+                    <span>绿/品调色 (Green / Magenta)</span>
+                    <span id="val-mono-green" class="mono">0.00</span>
+                  </div>
+                  <input id="opt-mono-green" type="range" min="-1" max="1" step="0.05" value="0" />
+                </div>
+              </div>
+
+              <div class="slider-field mt-sm">
+                <div class="slider-head">
+                  <span>肤色感知加权（CC24 #1/#2 &amp; CIE Lab 肤色区）</span>
+                  <span id="val-skin-weight" class="mono">2.0×</span>
+                </div>
+                <input id="opt-skin-weight" type="range" min="1.0" max="5.0" step="0.25" value="2.0" />
+              </div>
+
+              <div class="toggle-row mt-sm">
+                <div>
+                  <div class="toggle-title">稀疏 8 顶点距离衰减收缩</div>
+                  <div class="toggle-desc">防止稀疏 CC24 外推角点仿射振铃，平滑回落全局 3×3 矩阵</div>
+                </div>
+                <label class="switch">
+                  <input id="opt-shrink" type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-head">
+                  <span>角点衰减半径 σ</span>
+                  <span id="val-shrink-sigma" class="mono">0.35</span>
+                </div>
+                <input id="opt-shrink-sigma" type="range" min="0.15" max="0.80" step="0.05" value="0.35" />
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="card">
+              <h2 class="card-title">A2 净室 OKLCh 色彩浓郁度调节</h2>
+              <p class="card-desc">在感知均匀 OKLCh 空间仅对高彩度扇区施加平滑明度下压，保持色相 <code>0.00°</code> 不偏、中性灰与肤色 <code>0.0000</code> 变动。</p>
+
+              <div class="field-group">
+                <div class="slider-head">
+                  <label class="field-label mb-0">Color Chrome Effect（红/橙/黄/绿高饱和压暗）</label>
+                  <span id="val-cc" class="mono">0.00 (关闭)</span>
+                </div>
+                <div class="preset-mini-row">
+                  <button class="mini-btn active" data-target="opt-cc" data-val="0">关闭</button>
+                  <button class="mini-btn" data-target="opt-cc" data-val="0.5">弱 (Weak)</button>
+                  <button class="mini-btn" data-target="opt-cc" data-val="1.0">强 (Strong)</button>
+                </div>
+                <input id="opt-cc" type="range" min="0" max="1" step="0.05" value="0" />
+              </div>
+
+              <div class="field-group mt-md">
+                <div class="slider-head">
+                  <label class="field-label mb-0">Color Chrome FX Blue（深蓝/天空高饱和压暗）</label>
+                  <span id="val-ccb" class="mono">0.00 (关闭)</span>
+                </div>
+                <div class="preset-mini-row">
+                  <button class="mini-btn active" data-target="opt-ccb" data-val="0">关闭</button>
+                  <button class="mini-btn" data-target="opt-ccb" data-val="0.5">弱 (Weak)</button>
+                  <button class="mini-btn" data-target="opt-ccb" data-val="1.0">强 (Strong)</button>
+                </div>
+                <input id="opt-ccb" type="range" min="0" max="1" step="0.05" value="0" />
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">LUT 命名与开始求解</h2>
+
+              <div class="field-group">
+                <label class="field-label" for="opt-title">LUT Title（写入 .cube 文件头）</label>
+                <input id="opt-title" type="text" value="Custom_FilmLook_33" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="opt-filename">导出文件名（相机读卡须纯 ASCII）</label>
+                <input id="opt-filename" type="text" value="Custom_FilmLook_33.cube" />
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-title">同步导出零刷机 Flexible Color <code>.NP3 (0310)</code></div>
+                  <div class="toggle-desc">兼容全系 Nikon EXPEED 7 原厂机身（Z6III / Z8 C3.0+ / Z9 C5.1+ / Zf C2.0+ / Z50II / Z5II / ZR）与 NX Studio 1.7+</div>
+                </div>
+                <label class="switch">
+                  <input id="opt-np3" type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div id="fit-np3-opts" class="sub-box">
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="opt-np3-name">机内显示名称（1..19 ASCII）</label>
+                    <input id="opt-np3-name" type="text" maxlength="19" value="CustomFilmLook" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="opt-np3-baseline">目标机身色度基线</label>
+                    <select id="opt-np3-baseline">
+                      <option value="zero_fc" selected>ZeroFC / 中性 1:1（推荐）</option>
+                      <option value="nikon_standard">Nikon Standard 补偿（÷1.252 色度）</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-row-3 mt-xs">
+                  <div class="field">
+                    <label class="field-label" for="opt-np3-sharp">锐度 (-3..+9)</label>
+                    <input id="opt-np3-sharp" type="number" min="-3" max="9" step="0.25" value="2.0" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="opt-np3-midsharp">中等锐化 (-5..+5)</label>
+                    <input id="opt-np3-midsharp" type="number" min="-5" max="5" step="0.25" value="1.0" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="opt-np3-clarity">清晰度 (-5..+5)</label>
+                    <input id="opt-np3-clarity" type="number" min="-5" max="5" step="0.25" value="0.0" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="run-box mt-md">
+                <button id="btn-run-calibrate" class="btn btn-primary btn-lg">开始拟合 3D LUT</button>
+                <div id="fit-status" class="fit-status muted">请先在「02 实拍导入与角点框选」加载数据（或一键加载合成演示数据）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: DIAGNOSTICS & SPLIT PREVIEW ==================== -->
+      <section id="tab-diag" class="tab-panel">
+        <!-- 5 KPI Metric Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Mean ΔE00（留出验证）</div>
+            <div id="kpi-mean" class="kpi-value mono">--</div>
+            <div class="kpi-sub">优秀门槛 &lt; 1.00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">P95 ΔE00（95 分位）</div>
+            <div id="kpi-p95" class="kpi-value mono">--</div>
+            <div class="kpi-sub">优秀门槛 &lt; 2.50</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Max ΔE00（最大色差）</div>
+            <div id="kpi-max" class="kpi-value mono">--</div>
+            <div id="kpi-subdomains" class="kpi-sub">肤色 -- · 灰 -- · 高饱和 --</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">中性灰最大 ΔE00</div>
+            <div id="kpi-gray" class="kpi-value mono">--</div>
+            <div id="kpi-mono-tag" class="kpi-sub">PCHIP+PAVA 单调保护</div>
+          </div>
+          <div class="kpi-card kpi-validator">
+            <div class="kpi-label"><code>.cube</code> 规范校验</div>
+            <div id="kpi-validator-badge" class="validator-badge badge-wait">待拟合</div>
+            <div id="kpi-cube-meta" class="kpi-sub mono">上限 2048 KiB · R 最快</div>
+          </div>
+        </div>
+
+        <!-- Export Action Toolbar -->
+        <div class="card compact-card mt-sm">
+          <div class="export-bar">
+            <div class="export-left">
+              <a id="dl-cube" class="btn btn-primary disabled" href="#" download>下载 .cube 3D LUT</a>
+              <a id="dl-report" class="btn btn-secondary disabled" href="#" download>下载 JSON 报告</a>
+              <a id="dl-np3" class="btn btn-ghost disabled" href="#" download>下载 .NP3 (0310)</a>
+            </div>
+            <div class="export-right">
+              <input id="save-local-dir" type="text" placeholder="保存到本机目录（如 D:\NIKON\CUSTOMPC 或 /tmp）..." />
+              <button id="btn-save-local" class="btn btn-secondary" disabled>保存 .cube</button>
+              <button id="btn-save-local-np3" class="btn btn-ghost" disabled>保存 .NP3</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Universal Nikon .NP3 (0310) Fidelity Summary Card -->
+        <div id="diag-np3-card" class="card compact-card mt-sm hidden">
+          <div class="card-header-inline">
+            <div>
+              <h3 class="card-title">通用 Nikon Flexible Color <code>.NP3 (0310)</code> 拟合精度对比（相对完整 3D LUT）</h3>
+              <span id="diag-np3-meta" class="meta-text">978 B · PCHIP 单调曲线 · 零刷机兼容 EXPEED 7 全系与 NX Studio 1.7+</span>
+            </div>
+            <div class="btn-row">
+              <span id="diag-np3-badge" class="validator-badge badge-pass">0310 PASS</span>
+              <button id="btn-inspect-diag-np3" class="btn btn-sm btn-ghost">在工作台 06 检视曲线与 8 色 HSL →</button>
+            </div>
+          </div>
+          <div class="np3-fidelity-banner">
+            <div class="np3-mini-stat"><div class="lbl">NP3 vs .cube 中位 ΔE00</div><div id="np3-kpi-med" class="val mono">--</div></div>
+            <div class="np3-mini-stat"><div class="lbl">NP3 vs .cube P95 ΔE00</div><div id="np3-kpi-p95" class="val mono">--</div></div>
+            <div class="np3-mini-stat"><div class="lbl">肤色 / 中性灰 / 高饱和中位</div><div id="np3-kpi-sub" class="val mono" style="font-size:13px">--</div></div>
+            <div class="np3-mini-stat"><div class="lbl">二进制体积 &amp; 往返自检</div><div id="np3-kpi-size" class="val mono" style="font-size:13px">--</div></div>
+          </div>
+        </div>
+
+        <!-- Split-Screen Live Preview + 3D LUT B-Slice Inspector -->
+        <div class="diag-main-grid mt-sm">
+          <div class="card">
+            <div class="card-header-inline">
+              <div>
+                <h2 class="card-title">实时 Before / After 分屏卷帘对比</h2>
+                <span id="split-scene-badge" class="meta-text">内置合成评测场景（拖动中线实时对比原图 vs 拟合 3D LUT）</span>
+              </div>
+              <div class="btn-row">
+                <label class="btn btn-sm btn-ghost">
+                  <input id="file-test-photo" type="file" accept=".tif,.tiff,.png,.jpg,.jpeg,.bmp,.webp" hidden />
+                  上传测试照
+                </label>
+              </div>
+            </div>
+
+            <div class="split-container" id="split-container">
+              <canvas id="canvas-split"></canvas>
+              <div id="split-empty" class="canvas-empty">完成拟合后，此处实时呈现目标相机原图与拟合 3D LUT 的分屏对比</div>
+              <div id="split-handle" class="split-handle hidden" style="left: 50%">
+                <div class="split-knob">⇄</div>
+              </div>
+              <div class="split-tag split-tag-left">原图（Before）</div>
+              <div class="split-tag split-tag-right">拟合 LUT（After）</div>
+            </div>
+
+            <div class="pixel-readout mono" id="split-readout">
+              悬停预览图任意位置可实时查看像素 RGB 变化（原图 RGB → LUT 后 RGB）
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-inline">
+              <div>
+                <h2 class="card-title">3D LUT B-Slice 切面检视器</h2>
+                <span class="meta-text">实时查验色域连续性与平滑度（R 轴水平 · G 轴垂直）</span>
+              </div>
+              <span id="bslice-val" class="pill pill-muted mono">B = 0 / 32</span>
+            </div>
+            <div class="bslice-wrap">
+              <canvas id="canvas-bslice" width="360" height="360"></canvas>
+            </div>
+            <div class="slider-field mt-sm">
+              <div class="slider-head">
+                <span>蓝通道切片索引 (Blue Axis)</span>
+                <span id="bslice-norm" class="mono">0.000</span>
+              </div>
+              <input id="bslice-slider" type="range" min="0" max="32" step="1" value="16" disabled />
+            </div>
+          </div>
+        </div>
+
+        <!-- Neutral Gray Curve + ΔE00 Histogram -->
+        <div class="grid-2-equal mt-sm">
+          <div class="card">
+            <div class="card-header-inline">
+              <h2 class="card-title">21 级中性灰阶影调曲线与 ΔE00 偏差</h2>
+              <span class="meta-text">实线：参考风格目标 · 圆点：拟合 LUT · 柱状：ΔE00</span>
+            </div>
+            <canvas id="canvas-gray-plot" class="plot-canvas" width="640" height="260"></canvas>
+          </div>
+
+          <div class="card">
+            <div class="card-header-inline">
+              <h2 class="card-title">色差 ΔE00 分布直方图</h2>
+              <span class="meta-text">虚线：优秀阈值 1.0（绿）与 2.5（红）</span>
+            </div>
+            <canvas id="canvas-hist-plot" class="plot-canvas" width="640" height="260"></canvas>
+          </div>
+        </div>
+
+        <!-- Interactive Patch Comparison Matrix -->
+        <div class="card mt-sm">
+          <div class="card-header-inline">
+            <div>
+              <h2 class="card-title">交互式色块对比矩阵（左上：参考风格目标 ｜ 右下：拟合 LUT 输出）</h2>
+              <span class="meta-text">鼠标悬停任意色块查看精确 RGB 与 CIEDE2000 数值</span>
+            </div>
+            <div id="patch-hover-readout" class="hover-readout mono">悬停下方色块以检查详情</div>
+          </div>
+          <div id="diag-patch-matrix" class="diag-matrix"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: .CUBE RECIPE BLENDER ==================== -->
+      <section id="tab-blend" class="tab-panel">
+        <div class="grid-2-sidebar">
+          <div class="card">
+            <h2 class="card-title">.cube 配方混合器（A2 无偏网格插值）</h2>
+            <p class="card-desc">将任意两份同规格 <code>.cube</code>（例如「原版 + Color Chrome Strong」或「Classic Neg. + CineStill 800T」）按任意权重平滑融合，50/50 档采用 16-bit 无偏中点舍入并执行 <code>cube.c</code> 1:1 校验。</p>
+
+            <div class="field-group">
+              <label class="field-label" for="blend-sel-a">配方 A（权重 1 - w）</label>
+              <select id="blend-sel-a"></select>
+              <label class="btn btn-sm btn-ghost mt-xs">
+                <input id="blend-file-a" type="file" accept=".cube,.cub" hidden />
+                或上传本地 .cube 作为配方 A
+              </label>
+              <span id="blend-file-a-lbl" class="meta-text"></span>
+            </div>
+
+            <div class="field-group mt-sm">
+              <label class="field-label" for="blend-sel-b">配方 B（权重 w）</label>
+              <select id="blend-sel-b"></select>
+              <label class="btn btn-sm btn-ghost mt-xs">
+                <input id="blend-file-b" type="file" accept=".cube,.cub" hidden />
+                或上传本地 .cube 作为配方 B
+              </label>
+              <span id="blend-file-b-lbl" class="meta-text"></span>
+            </div>
+
+            <div class="slider-field mt-md">
+              <div class="slider-head">
+                <span>混合比例（A : B）</span>
+                <span id="blend-ratio-lbl" class="mono">50% A : 50% B</span>
+              </div>
+              <div class="preset-mini-row">
+                <button class="mini-btn" data-blend="0.25">75 / 25</button>
+                <button class="mini-btn active" data-blend="0.50">50 / 50 无偏中点</button>
+                <button class="mini-btn" data-blend="0.75">25 / 75</button>
+              </div>
+              <input id="blend-weight" type="range" min="0" max="1" step="0.05" value="0.5" />
+            </div>
+
+            <div class="field-group mt-sm">
+              <label class="field-label" for="blend-title">输出名称（ASCII）</label>
+              <input id="blend-title" type="text" value="Custom_Blend50" />
+            </div>
+
+            <div class="btn-stack mt-md">
+              <button id="btn-run-blend" class="btn btn-primary">混合并执行 cube.c 校验</button>
+              <a id="dl-blend-cube" class="btn btn-secondary disabled" href="#" download>下载混合 .cube</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-inline">
+              <div>
+                <h2 class="card-title">混合结果实时预览与 <code>cube.c</code> 校验</h2>
+                <span id="blend-meta" class="meta-text">选择两份同规格 .cube 并点击左侧「混合并执行 cube.c 校验」</span>
+              </div>
+              <div id="blend-validator-badge" class="validator-badge badge-wait">待混合</div>
+            </div>
+
+            <div class="split-container" id="blend-split-container">
+              <canvas id="canvas-blend-split"></canvas>
+              <div id="blend-split-empty" class="canvas-empty">混合完成后将在此处实时预览融合效果</div>
+              <div id="blend-split-handle" class="split-handle hidden" style="left: 50%">
+                <div class="split-knob">⇄</div>
+              </div>
+              <div class="split-tag split-tag-left">原图（Before）</div>
+              <div class="split-tag split-tag-right">混合后 LUT</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: UNIVERSAL NIKON .NP3 STUDIO ==================== -->
+      <section id="tab-np3" class="tab-panel">
+        <div class="grid-2-sidebar">
+          <!-- Left: .cube -> .NP3 Converter -->
+          <div class="card">
+            <h2 class="card-title">.cube → 通用 Nikon <code>.NP3 (0310)</code> 转换器</h2>
+            <p class="card-desc">将任意 <code>17³ / 33³ / 65³ .cube</code> 3D LUT 拟合为原厂相机可导入的 Flexible Color <code>.NP3</code>（兼容 Z6III / Z8 C3.0+ / Z9 C5.1+ / Zf C2.0+ / Z50II / Z5II / ZR / NX Studio 1.7+）。</p>
+
+            <div class="field-group">
+              <label class="field-label" for="np3-src-sel">选择当前会话 LUT</label>
+              <select id="np3-src-sel"></select>
+              <label class="btn btn-sm btn-ghost mt-xs">
+                <input id="np3-cube-file" type="file" accept=".cube,.cub" hidden />
+                或上传任意本地 .cube 文件（最高 65³）
+              </label>
+              <span id="np3-cube-file-lbl" class="meta-text"></span>
+            </div>
+
+            <div class="field-row mt-sm">
+              <div class="field">
+                <label class="field-label" for="np3-conv-name">机内名称（1..19 ASCII）</label>
+                <input id="np3-conv-name" type="text" maxlength="19" value="CustomFilm0310" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="np3-conv-baseline">目标机身色度基线</label>
+                <select id="np3-conv-baseline">
+                  <option value="zero_fc" selected>ZeroFC / 中性 1:1</option>
+                  <option value="nikon_standard">Nikon Standard（÷1.252）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row-3 mt-sm">
+              <div class="field">
+                <label class="field-label" for="np3-conv-sharp">锐度 (-3..+9)</label>
+                <input id="np3-conv-sharp" type="number" min="-3" max="9" step="0.25" value="2.0" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="np3-conv-midsharp">中等锐化 (-5..+5)</label>
+                <input id="np3-conv-midsharp" type="number" min="-5" max="5" step="0.25" value="1.0" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="np3-conv-clarity">清晰度 (-5..+5)</label>
+                <input id="np3-conv-clarity" type="number" min="-5" max="5" step="0.25" value="0.0" />
+              </div>
+            </div>
+
+            <div class="toggle-row mt-sm">
+              <div>
+                <div class="toggle-title">嵌入 17 点 PCHIP 单调自定义曲线（978 B）</div>
+                <div class="toggle-desc">关闭则输出 392 B 基础滑块版（Contrast/Highlights/Shadows/White/Black）</div>
+              </div>
+              <label class="switch">
+                <input id="np3-conv-curve" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="field-group mt-sm">
+              <label class="field-label" for="np3-conv-comment">可选 UTF-8 备注（写入 .NP3 注释块）</label>
+              <input id="np3-conv-comment" type="text" maxlength="120" placeholder="例如：Calibrated via Open Camera Color Studio" />
+            </div>
+
+            <div class="btn-stack mt-md">
+              <button id="btn-run-np3-convert" class="btn btn-primary">拟合、验证并生成 .NP3 (0310)</button>
+              <div class="btn-row">
+                <a id="dl-np3-studio" class="btn btn-secondary disabled" href="#" download>下载 .NP3 文件</a>
+                <label class="btn btn-ghost">
+                  <input id="np3-inspect-file" type="file" accept=".np3,.NP3,.ncp,.np2" hidden />
+                  上传已有 .NP3 解析检视
+                </label>
+              </div>
+            </div>
+
+            <div class="checklist-box mt-md">
+              <div class="checklist-title">Nikon 原厂机身导入步骤（零刷机）</div>
+              <ul>
+                <li>将 ASCII 命名的 <code>.NP3</code> 复制至存储卡 <code>NIKON/CUSTOMPC/</code> 目录</li>
+                <li>机身菜单 → <strong>管理优化校准 → 载入/保存 → 复制到照相机</strong>（存入 C-1 ~ C-9）</li>
+                <li>EXPEED 6 旧机身（Z6/Z7/Z6II/Z7II/Z5/Zfc/Z30/Z50）仅支持旧版 <code>0300</code>，不支持 <code>0310</code></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right: .NP3 Fidelity Preview + Binary Inspector -->
+          <div class="col-stack">
+            <div class="card">
+              <div class="card-header-inline">
+                <div>
+                  <h2 class="card-title">.NP3 二进制结构与相机兼容性检视器</h2>
+                  <span id="np3-insp-meta" class="meta-text">转换任意 .cube 或上传现有 .NP3 即可检视字节结构、曲线、8 色 Color Blender 与 3-Way Grading</span>
+                </div>
+                <div id="np3-insp-badge" class="validator-badge badge-wait">待检视</div>
+              </div>
+
+              <div class="np3-fidelity-banner" id="np3-insp-kpis">
+                <div class="np3-mini-stat"><div class="lbl">格式版本 / 家族</div><div id="ni-ver" class="val mono">--</div></div>
+                <div class="np3-mini-stat"><div class="lbl">文件大小 / 往返自检</div><div id="ni-size" class="val mono">--</div></div>
+                <div class="np3-mini-stat"><div class="lbl">相对 .cube 中位 / P95 ΔE00</div><div id="ni-de" class="val mono">--</div></div>
+                <div class="np3-mini-stat"><div class="lbl">全局饱和 / 锐度 / 清晰</div><div id="ni-detail" class="val mono" style="font-size:13px">--</div></div>
+              </div>
+
+              <div class="grid-2-equal mt-sm">
+                <div>
+                  <div class="field-label">自定义影调曲线（257-Entry PCHIP 15-bit + 控制点）</div>
+                  <canvas id="canvas-np3-curve" class="plot-canvas" width="440" height="230"></canvas>
+                </div>
+                <div>
+                  <div class="field-label">.NP3 近似实时效果预览（拖动中线对比）</div>
+                  <div class="split-container" id="np3-split-container" style="height:230px">
+                    <canvas id="canvas-np3-split"></canvas>
+                    <div id="np3-split-empty" class="canvas-empty">生成 .NP3 后在此预览近似色彩风格</div>
+                    <div id="np3-split-handle" class="split-handle hidden" style="left:50%">
+                      <div class="split-knob">⇄</div>
+                    </div>
+                    <div class="split-tag split-tag-left">原图</div>
+                    <div class="split-tag split-tag-right">.NP3 近似</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-sm">
+                <div class="field-label">8 色 Color Blender（色相 Hue · 彩度 Chroma · 亮度 Brightness，范围 -100..+100）</div>
+                <table class="np3-table mono">
+                  <thead>
+                    <tr><th>颜色扇区</th><th>Hue</th><th>Chroma</th><th>Brightness</th><th>颜色扇区</th><th>Hue</th><th>Chroma</th><th>Brightness</th></tr>
+                  </thead>
+                  <tbody id="np3-cb-tbody">
+                    <tr><td colspan="8" style="text-align:center;color:var(--text-muted)">待加载 .NP3 参数</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="mt-sm">
+                <div class="field-label">3-Way Color Grading（暗部 Shadows · 中间调 Midtone · 高光 Highlights）</div>
+                <div class="cg-grid mono" id="np3-cg-grid">
+                  <div class="cg-card"><div class="cg-title">Shadows 暗部</div><div>--</div></div>
+                  <div class="cg-card"><div class="cg-title">Midtone 中间调</div><div>--</div></div>
+                  <div class="cg-card"><div class="cg-title">Highlights 高光</div><div>--</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Pure Black Fullscreen Monitor Calibration Overlay -->
+  <div id="fullscreen-overlay" class="fullscreen-overlay hidden">
+    <img id="fullscreen-img" alt="全屏校色标定图" />
+    <div id="fullscreen-hint" class="fullscreen-hint">全屏校色显示模式 · 按 ESC 退出</div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

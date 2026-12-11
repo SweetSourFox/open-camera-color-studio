@@ -1,0 +1,922 @@
+{
+  "schema_version": "1.0.0",
+  "generator": "build_cinestill_800t_preset.py",
+  "license": "MIT",
+  "provenance": "100% clean-room open film science (zero vendor LUTs, zero camera-to-camera conversion)",
+  "sensitometry_sources": [
+    {
+      "tag": "[官方数据表]",
+      "name": "Eastman Kodak Publication H-1-5219t (Nov 2007 / Mar 2022)",
+      "subject": "KODAK VISION3 500T Color Negative Film 5219/7219 (3200K, Status M)"
+    },
+    {
+      "tag": "[官方数据表]",
+      "name": "Eastman Kodak Publication H-1-2383t (Mar 2005 / 2022) & H-61B",
+      "subject": "KODAK VISION Color Print Film 2383/3383 (Status A, LAD 1.09/1.06/1.03)"
+    },
+    {
+      "tag": "[开源项目实证]",
+      "name": "JanLohse/spectral_film_lut (MIT License)",
+      "url": "https://github.com/JanLohse/spectral_film_lut",
+      "subject": "Cross-verification of digitized H-1-5219t and H-1-2383t landmarks"
+    },
+    {
+      "tag": "[开源项目实证]",
+      "name": "ssssota/nikon-flexible-color-picture-control (MIT License)",
+      "url": "https://github.com/ssssota/nikon-flexible-color-picture-control",
+      "subject": "Nikon Flexible Color .NP3 (0310) binary serializer/parser layout"
+    }
+  ],
+  "shoulder_mode": "full_range",
+  "z8_pre_lut_halation_note": "In our patched Z8 C 3.11 pipeline, Red Halation (hdf_style=3) runs Pre-LUT (Red Halation -> 3D LUT -> ZFG1 Grain), so BOTH --full-range and --cinema-shoulder preserve full specular red halation without threshold starvation. Default --full-range additionally preserves open highlight brightness on stock Nikon bodies (.NP3), Lightroom/DaVinci, and unpatched Post-LUT pipelines.",
+  "presets": {
+    "night": {
+      "variant_id": "night",
+      "display_name": "CineStill 800T Night (5219/2383)",
+      "shoulder_mode": "full_range",
+      "camera_baseline": "zero_fc",
+      "description": "Open clean-room CineStill 800T Night (Kodak 5219 C-41 + 2383 print): deep cyan-teal shadows, neutral-cool mids, warm tungsten-amber highlights, rich crimson reds.",
+      "files": {
+        "cube_33": "CS800T_Night_33.cube",
+        "np3_0310": "CS800T_Night.NP3"
+      },
+      "cube_validation": {
+        "valid": true,
+        "grid_size": 33,
+        "entry_count": 35937,
+        "byte_size": 970796,
+        "max_line_len": 83,
+        "domain_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "has_nan_or_inf": false,
+        "min_value": 0.0,
+        "max_value": 1.0,
+        "gray_axis_max_second_diff": 0.009432,
+        "gray_axis_monotonic_luma": true,
+        "gray_axis_min_luma_step": 0.014086674599999904,
+        "gray_axis_max_chroma_rgb_spread": 0.051225000000000076,
+        "grid_monotonic_inversion_ratio": 9.565350474441384e-05,
+        "errors": [],
+        "embedded_cube_c_compatible": true
+      },
+      "lut_vs_analytic_deltaE00": {
+        "count": 2000,
+        "mean": 0.031125263870709973,
+        "median": 0.011766831286296794,
+        "p95": 0.11705550567874742,
+        "p99": 0.30421164087564345,
+        "max": 0.9421018065056979
+      },
+      "np3_validation": {
+        "valid": true,
+        "format_family": "flexible_0310",
+        "version": "0310",
+        "byte_size": 1032,
+        "profile_name": "CS800T Night",
+        "has_comment": true,
+        "has_tone_curve": true,
+        "tone_curve_point_count": 17,
+        "tone_curve_monotonic": true,
+        "camera_compatible_expeed7": true,
+        "round_trip_exact": true,
+        "errors": [],
+        "warnings": []
+      },
+      "np3_profile_summary": {
+        "name": "CS800T Night",
+        "version": "0310",
+        "byte_size": 1032,
+        "sharpening": 1.5,
+        "mid_range_sharpening": 0.5,
+        "clarity": -0.5,
+        "saturation": -5,
+        "tone_curve_points": [
+          [
+            0,
+            20
+          ],
+          [
+            16,
+            23
+          ],
+          [
+            32,
+            31
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            64,
+            60
+          ],
+          [
+            80,
+            83
+          ],
+          [
+            96,
+            100
+          ],
+          [
+            112,
+            122
+          ],
+          [
+            128,
+            138
+          ],
+          [
+            143,
+            161
+          ],
+          [
+            159,
+            173
+          ],
+          [
+            175,
+            192
+          ],
+          [
+            191,
+            203
+          ],
+          [
+            207,
+            214
+          ],
+          [
+            223,
+            226
+          ],
+          [
+            239,
+            231
+          ],
+          [
+            255,
+            242
+          ]
+        ],
+        "color_blender": {
+          "red": {
+            "hue": 19,
+            "chroma": 100,
+            "brightness": 12
+          },
+          "orange": {
+            "hue": -23,
+            "chroma": 95,
+            "brightness": -47
+          },
+          "yellow": {
+            "hue": 24,
+            "chroma": -100,
+            "brightness": 100
+          },
+          "green": {
+            "hue": 84,
+            "chroma": 4,
+            "brightness": 4
+          },
+          "cyan": {
+            "hue": -1,
+            "chroma": 12,
+            "brightness": 8
+          },
+          "blue": {
+            "hue": -54,
+            "chroma": 10,
+            "brightness": -47
+          },
+          "purple": {
+            "hue": 26,
+            "chroma": -19,
+            "brightness": 72
+          },
+          "magenta": {
+            "hue": 5,
+            "chroma": 6,
+            "brightness": 14
+          }
+        },
+        "cg_shadows": {
+          "hue": 215,
+          "chroma": 28,
+          "brightness": -26
+        },
+        "cg_midtone": {
+          "hue": 208,
+          "chroma": 26,
+          "brightness": 8
+        },
+        "cg_highlights": {
+          "hue": 44,
+          "chroma": 33,
+          "brightness": 36
+        },
+        "cg_blending": 50,
+        "cg_balance": 0,
+        "description": "MIT Open CS800T (night/full_range) 5219+2383"
+      },
+      "np3_vs_cube_deltaE00_fit_grid": {
+        "all": {
+          "count": 762,
+          "mean": 2.8468425796483645,
+          "median": 2.5293885860891443,
+          "p95": 5.961645385887807,
+          "p99": 7.717793593017916,
+          "max": 9.590990236226217
+        },
+        "skin": {
+          "count": 11,
+          "mean": 2.7576355714008085,
+          "median": 2.7427788733959173,
+          "p95": 3.984890059589853,
+          "p99": 3.998136291399742,
+          "max": 4.001447849352214
+        },
+        "gray": {
+          "count": 42,
+          "mean": 3.413060892259515,
+          "median": 3.6195727838782044,
+          "p95": 5.7272585658026856,
+          "p99": 6.1759883257515,
+          "max": 6.205890507275399
+        },
+        "high_sat": {
+          "count": 496,
+          "mean": 2.9852806606524167,
+          "median": 2.601244403820907,
+          "p95": 6.118756113295398,
+          "p99": 8.017929344031167,
+          "max": 9.590990236226217
+        }
+      },
+      "np3_vs_cube_deltaE00_random_2000": {
+        "all": {
+          "count": 2000,
+          "mean": 2.8859966930371206,
+          "median": 2.5857283309801256,
+          "p95": 5.8508777431269685,
+          "p99": 7.736066629519152,
+          "max": 10.673373235270743
+        },
+        "skin": {
+          "count": 50,
+          "mean": 2.6260413039365464,
+          "median": 2.55947144608999,
+          "p95": 4.563259525429969,
+          "p99": 6.856383930839237,
+          "max": 8.093317659770147
+        },
+        "gray": {
+          "count": 21,
+          "mean": 3.0821070050174493,
+          "median": 2.541039277376637,
+          "p95": 5.746714797932724,
+          "p99": 6.348694428488703,
+          "max": 6.499189336127698
+        },
+        "high_sat": {
+          "count": 1271,
+          "mean": 3.0323020657566255,
+          "median": 2.7148286089421654,
+          "p95": 5.948569097809013,
+          "p99": 7.694686011509157,
+          "max": 10.148744608696322
+        }
+      },
+      "physical_signatures": {
+        "black_point_rgb": [
+          0.0072,
+          0.0216,
+          0.0281
+        ],
+        "white_point_rgb": [
+          0.9965,
+          0.9803,
+          0.9472
+        ],
+        "peak_white_luma": 0.9814,
+        "shadow_gray_rgb": [
+          0.151,
+          0.1704,
+          0.1839
+        ],
+        "shadow_gray_lab": [
+          17.4,
+          -1.26,
+          -2.98
+        ],
+        "shadow_B_minus_R": 0.0329,
+        "shadow_G_minus_R": 0.0194,
+        "midtone_gray_rgb": [
+          0.5574,
+          0.561,
+          0.5618
+        ],
+        "midtone_gray_lab": [
+          59.36,
+          -0.29,
+          -0.22
+        ],
+        "highlight_gray_rgb": [
+          0.9506,
+          0.9329,
+          0.9016
+        ],
+        "highlight_gray_lab": [
+          94.2,
+          0.14,
+          4.39
+        ],
+        "highlight_R_minus_B": 0.049,
+        "gray_min_luma_step": 0.01409,
+        "gray_strictly_monotonic": true,
+        "color_probes": {
+          "crimson_red": {
+            "in_rgb": [
+              0.82,
+              0.14,
+              0.16
+            ],
+            "out_rgb": [
+              0.873,
+              0.0005,
+              0.082
+            ],
+            "oklch_delta_L": 0.0114,
+            "oklch_chroma_ratio": 1.1212,
+            "oklch_delta_hue_deg": 1.28
+          },
+          "tungsten_amber": {
+            "in_rgb": [
+              0.95,
+              0.68,
+              0.28
+            ],
+            "out_rgb": [
+              0.974,
+              0.7793,
+              0.3449
+            ],
+            "oklch_delta_L": 0.056,
+            "oklch_chroma_ratio": 0.9866,
+            "oklch_delta_hue_deg": 11.09
+          },
+          "light_skin": {
+            "in_rgb": [
+              0.76,
+              0.58,
+              0.49
+            ],
+            "out_rgb": [
+              0.8483,
+              0.6647,
+              0.5355
+            ],
+            "oklch_delta_L": 0.0674,
+            "oklch_chroma_ratio": 1.103,
+            "oklch_delta_hue_deg": 8.81
+          },
+          "dark_skin": {
+            "in_rgb": [
+              0.45,
+              0.32,
+              0.26
+            ],
+            "out_rgb": [
+              0.5141,
+              0.3143,
+              0.2287
+            ],
+            "oklch_delta_L": 0.0162,
+            "oklch_chroma_ratio": 1.5064,
+            "oklch_delta_hue_deg": -2.03
+          },
+          "foliage_green": {
+            "in_rgb": [
+              0.22,
+              0.52,
+              0.24
+            ],
+            "out_rgb": [
+              0.1172,
+              0.5832,
+              0.3339
+            ],
+            "oklch_delta_L": 0.0411,
+            "oklch_chroma_ratio": 1.0712,
+            "oklch_delta_hue_deg": 9.13
+          },
+          "neon_cyan": {
+            "in_rgb": [
+              0.12,
+              0.76,
+              0.8
+            ],
+            "out_rgb": [
+              0.0007,
+              0.842,
+              0.8713
+            ],
+            "oklch_delta_L": 0.0555,
+            "oklch_chroma_ratio": 1.1131,
+            "oklch_delta_hue_deg": -2.55
+          },
+          "cobalt_blue": {
+            "in_rgb": [
+              0.16,
+              0.32,
+              0.78
+            ],
+            "out_rgb": [
+              0.0001,
+              0.3653,
+              0.778
+            ],
+            "oklch_delta_L": 0.0151,
+            "oklch_chroma_ratio": 0.9574,
+            "oklch_delta_hue_deg": -7.72
+          }
+        }
+      },
+      "recommended_settings": {
+        "in_camera_white_balance": "3200K-3800K manual (or Auto WB Keep Warm Lighting Colors OFF)",
+        "exposure_compensation_ev": "-0.3 to 0.0 EV (protect neon speculars for halation)",
+        "active_d_lighting": "Off or Low (avoid lifting deep cyan shadows)",
+        "high_iso_nr": "Low or Off (preserve organic grain texture)",
+        "z8_red_halation": {
+          "enabled": true,
+          "hdf_style": 3,
+          "hdf_style_name": "Red Halation (Z8_HDF_STYLE_HALATION_RED)",
+          "hdf_level": 2,
+          "hdf_level_label": "Medium (use 3 / Strong for dramatic neon street scenes)",
+          "pipeline_order": "Pre-LUT (Red Halation -> 3D LUT -> ZFG1 Grain)"
+        },
+        "z8_zfg1_grain": {
+          "enabled": true,
+          "asset": "FENESTRA/ZF_GRAIN.BIN (or clean-room ZF_GRAIN_OPENSOURCE.BIN)",
+          "strength": 4,
+          "size": "Medium (blur=5) or Large (blur=9) for pushed ISO 1600 look",
+          "mode": "Sharp (z8_mode_flags=1, preserves 45.4MP optical sharpness)"
+        }
+      }
+    },
+    "day": {
+      "variant_id": "day",
+      "display_name": "CineStill 800T Day (Uncorrected Cool Tungsten)",
+      "shoulder_mode": "full_range",
+      "camera_baseline": "zero_fc",
+      "description": "Open clean-room CineStill 800T Day (3200K 5219 shot in daylight without 85B filter, lab-balanced skin): cool cyan-blue shadows & mids, warm skin retention, gentle 2383 shoulder.",
+      "files": {
+        "cube_33": "CS800T_Day_33.cube",
+        "np3_0310": "CS800T_Day.NP3"
+      },
+      "cube_validation": {
+        "valid": true,
+        "grid_size": 33,
+        "entry_count": 35937,
+        "byte_size": 970808,
+        "max_line_len": 83,
+        "domain_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "has_nan_or_inf": false,
+        "min_value": 0.0,
+        "max_value": 1.0,
+        "gray_axis_max_second_diff": 0.008696000000000016,
+        "gray_axis_monotonic_luma": true,
+        "gray_axis_min_luma_step": 0.01475662039999992,
+        "gray_axis_max_chroma_rgb_spread": 0.064215,
+        "grid_monotonic_inversion_ratio": 2.869605142332415e-05,
+        "errors": [],
+        "embedded_cube_c_compatible": true
+      },
+      "lut_vs_analytic_deltaE00": {
+        "count": 2000,
+        "mean": 0.028619797392678458,
+        "median": 0.009984315025285906,
+        "p95": 0.1093419751704135,
+        "p99": 0.25329016961681505,
+        "max": 1.247951442882466
+      },
+      "np3_validation": {
+        "valid": true,
+        "format_family": "flexible_0310",
+        "version": "0310",
+        "byte_size": 1030,
+        "profile_name": "CS800T Day",
+        "has_comment": true,
+        "has_tone_curve": true,
+        "tone_curve_point_count": 17,
+        "tone_curve_monotonic": true,
+        "camera_compatible_expeed7": true,
+        "round_trip_exact": true,
+        "errors": [],
+        "warnings": []
+      },
+      "np3_profile_summary": {
+        "name": "CS800T Day",
+        "version": "0310",
+        "byte_size": 1030,
+        "sharpening": 1.5,
+        "mid_range_sharpening": 0.5,
+        "clarity": -0.5,
+        "saturation": 8,
+        "tone_curve_points": [
+          [
+            0,
+            27
+          ],
+          [
+            16,
+            30
+          ],
+          [
+            32,
+            39
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            64,
+            67
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            102
+          ],
+          [
+            112,
+            127
+          ],
+          [
+            128,
+            137
+          ],
+          [
+            143,
+            162
+          ],
+          [
+            159,
+            169
+          ],
+          [
+            175,
+            190
+          ],
+          [
+            191,
+            198
+          ],
+          [
+            207,
+            210
+          ],
+          [
+            223,
+            221
+          ],
+          [
+            239,
+            225
+          ],
+          [
+            255,
+            236
+          ]
+        ],
+        "color_blender": {
+          "red": {
+            "hue": 37,
+            "chroma": 100,
+            "brightness": 34
+          },
+          "orange": {
+            "hue": -21,
+            "chroma": 59,
+            "brightness": -54
+          },
+          "yellow": {
+            "hue": 14,
+            "chroma": -100,
+            "brightness": 97
+          },
+          "green": {
+            "hue": 44,
+            "chroma": -43,
+            "brightness": 27
+          },
+          "cyan": {
+            "hue": 6,
+            "chroma": -2,
+            "brightness": 13
+          },
+          "blue": {
+            "hue": -59,
+            "chroma": 0,
+            "brightness": -44
+          },
+          "purple": {
+            "hue": 29,
+            "chroma": -24,
+            "brightness": 83
+          },
+          "magenta": {
+            "hue": -12,
+            "chroma": -25,
+            "brightness": 24
+          }
+        },
+        "cg_shadows": {
+          "hue": 197,
+          "chroma": 46,
+          "brightness": -35
+        },
+        "cg_midtone": {
+          "hue": 202,
+          "chroma": 29,
+          "brightness": 22
+        },
+        "cg_highlights": {
+          "hue": 29,
+          "chroma": 16,
+          "brightness": 76
+        },
+        "cg_blending": 50,
+        "cg_balance": 0,
+        "description": "MIT Open CS800T (day/full_range) 5219+2383"
+      },
+      "np3_vs_cube_deltaE00_fit_grid": {
+        "all": {
+          "count": 762,
+          "mean": 2.972035694580576,
+          "median": 2.5787183920562455,
+          "p95": 6.783061033425816,
+          "p99": 9.34891515158727,
+          "max": 15.19721219618919
+        },
+        "skin": {
+          "count": 11,
+          "mean": 2.9084100016257204,
+          "median": 2.995794150746013,
+          "p95": 4.131737946954177,
+          "p99": 4.210212605071382,
+          "max": 4.229831269600683
+        },
+        "gray": {
+          "count": 42,
+          "mean": 5.134571702235698,
+          "median": 6.213164729082238,
+          "p95": 9.34891515158727,
+          "p99": 9.549681472658884,
+          "max": 9.598614191819271
+        },
+        "high_sat": {
+          "count": 496,
+          "mean": 2.8681787202177436,
+          "median": 2.567092317772459,
+          "p95": 5.663944546090986,
+          "p99": 8.089302811245854,
+          "max": 11.298866837234835
+        }
+      },
+      "np3_vs_cube_deltaE00_random_2000": {
+        "all": {
+          "count": 2000,
+          "mean": 3.047129254734253,
+          "median": 2.7372810459694668,
+          "p95": 6.0861281406735275,
+          "p99": 8.489142189104507,
+          "max": 12.373407329021239
+        },
+        "skin": {
+          "count": 44,
+          "mean": 2.7852636047234167,
+          "median": 2.4533581536497233,
+          "p95": 4.88553349089956,
+          "p99": 9.35485130308863,
+          "max": 12.373407329021239
+        },
+        "gray": {
+          "count": 25,
+          "mean": 3.8436245210886257,
+          "median": 3.1449844144620234,
+          "p95": 9.58312047594422,
+          "p99": 9.675709686700962,
+          "max": 9.699653476500124
+        },
+        "high_sat": {
+          "count": 1302,
+          "mean": 3.0734521836639357,
+          "median": 2.823342431985384,
+          "p95": 5.837883963038098,
+          "p99": 7.810104272624739,
+          "max": 10.88203507907732
+        }
+      },
+      "physical_signatures": {
+        "black_point_rgb": [
+          0.0051,
+          0.0316,
+          0.0524
+        ],
+        "white_point_rgb": [
+          0.9963,
+          0.9898,
+          0.9748
+        ],
+        "peak_white_luma": 0.9901,
+        "shadow_gray_rgb": [
+          0.1701,
+          0.1983,
+          0.2241
+        ],
+        "shadow_gray_lab": [
+          20.63,
+          -1.31,
+          -5.18
+        ],
+        "shadow_B_minus_R": 0.054,
+        "shadow_G_minus_R": 0.0283,
+        "midtone_gray_rgb": [
+          0.5644,
+          0.5853,
+          0.6064
+        ],
+        "midtone_gray_lab": [
+          61.52,
+          -0.83,
+          -3.49
+        ],
+        "highlight_gray_rgb": [
+          0.9462,
+          0.9426,
+          0.9315
+        ],
+        "highlight_gray_lab": [
+          94.92,
+          -0.19,
+          1.48
+        ],
+        "highlight_R_minus_B": 0.0147,
+        "gray_min_luma_step": 0.01476,
+        "gray_strictly_monotonic": true,
+        "color_probes": {
+          "crimson_red": {
+            "in_rgb": [
+              0.82,
+              0.14,
+              0.16
+            ],
+            "out_rgb": [
+              0.9199,
+              0.0321,
+              0.0228
+            ],
+            "oklch_delta_L": 0.0352,
+            "oklch_chroma_ratio": 1.1628,
+            "oklch_delta_hue_deg": 2.99
+          },
+          "tungsten_amber": {
+            "in_rgb": [
+              0.95,
+              0.68,
+              0.28
+            ],
+            "out_rgb": [
+              0.9652,
+              0.7933,
+              0.3984
+            ],
+            "oklch_delta_L": 0.0622,
+            "oklch_chroma_ratio": 0.9163,
+            "oklch_delta_hue_deg": 12.32
+          },
+          "light_skin": {
+            "in_rgb": [
+              0.76,
+              0.58,
+              0.49
+            ],
+            "out_rgb": [
+              0.8469,
+              0.6832,
+              0.5752
+            ],
+            "oklch_delta_L": 0.0782,
+            "oklch_chroma_ratio": 0.9582,
+            "oklch_delta_hue_deg": 7.23
+          },
+          "dark_skin": {
+            "in_rgb": [
+              0.45,
+              0.32,
+              0.26
+            ],
+            "out_rgb": [
+              0.522,
+              0.3504,
+              0.2731
+            ],
+            "oklch_delta_L": 0.0391,
+            "oklch_chroma_ratio": 1.29,
+            "oklch_delta_hue_deg": -0.72
+          },
+          "foliage_green": {
+            "in_rgb": [
+              0.22,
+              0.52,
+              0.24
+            ],
+            "out_rgb": [
+              0.2257,
+              0.5961,
+              0.3581
+            ],
+            "oklch_delta_L": 0.0582,
+            "oklch_chroma_ratio": 0.9828,
+            "oklch_delta_hue_deg": 7.53
+          },
+          "neon_cyan": {
+            "in_rgb": [
+              0.12,
+              0.76,
+              0.8
+            ],
+            "out_rgb": [
+              0.1068,
+              0.8514,
+              0.899
+            ],
+            "oklch_delta_L": 0.0654,
+            "oklch_chroma_ratio": 1.1024,
+            "oklch_delta_hue_deg": 0.37
+          },
+          "cobalt_blue": {
+            "in_rgb": [
+              0.16,
+              0.32,
+              0.78
+            ],
+            "out_rgb": [
+              0.0001,
+              0.4081,
+              0.806
+            ],
+            "oklch_delta_L": 0.0443,
+            "oklch_chroma_ratio": 0.9368,
+            "oklch_delta_hue_deg": -9.74
+          }
+        }
+      },
+      "recommended_settings": {
+        "in_camera_white_balance": "Daylight (5200K) or 4600K-5000K for stronger cool tungsten cast",
+        "exposure_compensation_ev": "+0.0 to +0.3 EV (classic C-41 overexposure latitude)",
+        "active_d_lighting": "Low or Normal (keeps daylight sky highlights open)",
+        "high_iso_nr": "Low or Off",
+        "z8_red_halation": {
+          "enabled": true,
+          "hdf_style": 3,
+          "hdf_style_name": "Red Halation (Z8_HDF_STYLE_HALATION_RED)",
+          "hdf_level": 1,
+          "hdf_level_label": "Weak (subtle backlit rim & chrome highlight halation in daylight)",
+          "pipeline_order": "Pre-LUT (Red Halation -> 3D LUT -> ZFG1 Grain)"
+        },
+        "z8_zfg1_grain": {
+          "enabled": true,
+          "asset": "FENESTRA/ZF_GRAIN.BIN (or clean-room ZF_GRAIN_OPENSOURCE.BIN)",
+          "strength": 3,
+          "size": "Small (blur=3) or Medium (blur=5)",
+          "mode": "Sharp (z8_mode_flags=1, preserves 45.4MP optical sharpness)"
+        }
+      }
+    }
+  }
+}
