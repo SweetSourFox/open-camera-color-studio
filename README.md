@@ -1,9 +1,9 @@
 # Open Camera Color Studio
 
-**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.2.2`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
+**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.2.3`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8 v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.2.2-brightgreen.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v3.2.3-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-Anti--Banding_%2B_Direct--Negative-orange.svg)](presets/spectral-film-v5/)
 [![Halation V5.2](https://img.shields.io/badge/Z8_Halation_V5.2-Real--Film_PSF_%2B_Veil_DIR-red.svg)](z8-firmware/halation-v5/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-Shadow--Weighted_11.5x-blue.svg)](z8-firmware/film-grain-v2/)
@@ -13,13 +13,13 @@
 
 > **Physical Hardware Status (`physical_camera_verified = false`)**: Firmware halation/grain/LUT integration, 45.7 MP SOOC NV16 renders, and live-view sessions were verified under `qemu-aarch64` user-mode and `z8-qemu` full-system emulation (no physical Nikon Z8 camera is attached).
 >
-> **Zero Firmware Modification Required for Stock Cameras** — Copy any `.NP3` (`0310`) file directly onto an SD/CFexpress card (`NIKON/CUSTOMPC/`) for stock Nikon EXPEED 7 cameras (`Z6III`, `Z8 C3.00+`, `Z9 C5.10+`, `Zf C2.00+`, `Z50II`, `Z5II`, `ZR`) and **Nikon NX Studio 1.7.0+**, or load any `33³ .cube` 3D LUT into DaVinci Resolve, Lightroom, Capture One, or any camera LUT monitor. *(When importing `.cube` LUTs to a Z8 companion card, keep filename stems `<= 26` characters via `z8-firmware/tools/import_luts_to_card.py`.)*
+> **Zero Firmware Modification Required for Stock Cameras** — Copy any `.NP3` (`0310`) file directly onto an SD/CFexpress card (`NIKON/CUSTOMPC/`) for stock Nikon EXPEED 7 cameras (`Z6III`, `Z8 C3.00+`, `Z9 C5.10+`, `Zf C2.00+`, `Z50II`, `Z5II`, `ZR`) and **Nikon NX Studio 1.7.0+**, or load any `33³ .cube` 3D LUT into DaVinci Resolve, Lightroom, Capture One, or any camera LUT monitor. *(When copying `.cube` LUTs to a Z8 companion card, keep filename stems `<= 26` characters and verify card integrity via [`z8-firmware/tools/verify_z8_card.py`](z8-firmware/tools/verify_z8_card.py).)*
 
 ---
 
-## Visual Showcase & Physical Verification (`v3.2.2`)
+## Visual Showcase & Physical Verification (`v3.2.3`)
 
-### 0. What's New in V6.2 (`v3.2.2`): Real-Film Optical PSF Halation V5.2 & Shadow-Weighted Film Grain V2
+### 0. What's New in V6.2 (`v3.2.2` → `v3.2.3`): Real-Film PSF Halation V5.2, NegGrain V2 & Full-System `z8-qemu` Live Proof
 
 1. **V5.2 Real-Film PSF-Calibrated TIR & Gentle Veil DIR Halation (`z8-firmware/halation-v5/z8_halation_v5.h`)**:
    - **Calibrated to Empirical 35mm CineStill 800T Backscatter (`50% @ 0.90%W`, `10% @ 2.70%W`, `6%W = 0.00 ADU`)**: Replaces V5.1's wider `3×` fog spread (`r2=3U, r3=6U`) with a tight 3-scale optical pyramid (`r1=1U, r2=2U, r3=2U`, `wr_p0 = {124, 108, 24}`), specular-selective `knee_sup_r = 53000U` (`~sRGB 234`), and gentle neutral-veil DIR inhibition (`dir_b_q8 <= 136/256`). Eliminates red wash over walls/foliage while preserving punchy halos on bright specular sources.
@@ -36,6 +36,10 @@
 | ![Halation V5.2 Lights 1:1 Proof](docs/images/v6-four-circled-lights-halation-proof.jpg) |
 | **Color Negative Grain Luminance Curve & 1:1 Shadow vs Bright Barrier Crops (`11.49×` Shadow/Highlight Ratio)** |
 | ![NegGrain V2 Shadow vs Highlight Proof](docs/images/v6-shadow-weighted-grain-v2-proof.jpg) |
+| **Full-System `z8-qemu` (QEMU 11.1.1, Firmware Build `0x4f732c06`) 4-Session Live-View Real-Machine Proof (`z8_unk=0`, `panics=0`, [`z8_qemu_v52_live_telemetry.json`](z8-firmware/halation-v5/z8_qemu_v52_live_telemetry.json))** |
+| ![Full-System z8-qemu V5.2 Live-View Proof](docs/images/v6-z8-qemu-live-v52-compare.jpg) |
+
+- **Full-System `z8-qemu` Live-View Real-Machine Telemetry (`physical_camera_verified = false`)**: Verified in companion firmware [`SweetSourFox/fenestra-z8` (`v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2) across 4 live sessions (`veggie_v62_hal_off` `18/17`, `veggie_v62_hal_v52` `4/3` with `max_dR = +125.0 ADU`, `p995_dR = +50.0 ADU`, `deep_sky_mean_abs_dR = 3.62 ADU`, `tainan_v62_hal_v52` `3/3` with cobalt-blue preserved, and `veggie_v62_2383_hal_v52` `4/3`, all `z8_unknown_io_count = 0`, `panics = 0`, `err_nz = false`), plus ARM64 vs host bit-exact parity (`Y=True, UV=True`) and `0.221 s` `1024×682` LiveView runtime under QEMU TCG.
 
 ---
 
@@ -170,16 +174,17 @@ All 15 `33³ .cube` LUTs and 15 matched OKLab-regularized `.NP3` (`0310`) profil
 
 ## Quick Start & Copy-Paste Examples
 
-### 1. Load Ready-to-Use Presets on Stock Cameras or Any NLE
+### 1. Load Ready-to-Use V5 Presets on Stock Cameras or Any NLE
 ```bash
 # Example A: Stock Nikon EXPEED 7 body (Z8/Zf/Z6III/Z9/Z50II/Z5II/ZR) or Nikon NX Studio
-# Copy any V4 .NP3 profile directly to your SD/CFexpress card:
-cp presets/spectral-film-v4/presets/CS800T_Night_V4.NP3 /path/to/CARD/NIKON/CUSTOMPC/
-cp presets/spectral-film-v4/presets/Kodak_Portra_400_V4.NP3 /path/to/CARD/NIKON/CUSTOMPC/
+# Copy any V5 2383 Print or Direct-Negative .NP3 profile directly to your SD/CFexpress card:
+cp presets/spectral-film-v5/presets/CS800T_Night_V5.NP3 /path/to/CARD/NIKON/CUSTOMPC/
+cp presets/spectral-film-v5/presets-direct-negative/CS800T_Night_DirectNeg_V5.NP3 /path/to/CARD/NIKON/CUSTOMPC/
+cp presets/spectral-film-v5/presets/Kodak_Portra_400_V5.NP3 /path/to/CARD/NIKON/CUSTOMPC/
 
 # Example B: Resolve / Lightroom / Camera Monitor / Fenestra-Z8
-# Load presets/spectral-film-v4/presets/Vision3_500T_Night_V4_33.cube
-# Or Cinema Shoulder: presets/spectral-film-v4/presets-cinema/CS800T_Night_V4_Cinema_33.cube
+# Load presets/spectral-film-v5/presets-direct-negative/CS800T_Night_DirectNeg_V5_33.cube
+# Or 2383 Print Emulation: presets/spectral-film-v5/presets/Vision3_500T_Night_V5_33.cube
 ```
 
 ### 2. Launch the 100% Offline 6-Tab Web Darkroom GUI
@@ -189,7 +194,7 @@ pip install -r calibrator/requirements.txt
 # Open http://127.0.0.1:8765 in your browser (or click "Load Synthetic Demo" in Tab 02)
 ```
 
-### 3. Convert Any `.cube` LUT to Nikon `.NP3` (`0310`) or Rebuild V3 Presets
+### 3. Convert Any `.cube` LUT to Nikon `.NP3` (`0310`) or Rebuild V5 Presets
 ```bash
 # Convert an arbitrary .cube LUT to stock Nikon Flexible Color .NP3 (0310)
 python3 calibrator/np3_format.py convert my_film_look.cube --out ClassicFilm.NP3 --name "ClassicFilm"
@@ -200,20 +205,20 @@ python3 calibrator/calibrate_lut.py \
   --source target_camera_chart.tif --target reference_look_chart.tif \
   --preset nikon-expeed7-np3 --out-cube out/MyLook_33.cube --out-np3 out/MyLook.NP3 --np3-name "MyLook"
 
-# Regenerate all 15 V4 Datasheet-Calibrated Spectral Film .cube & .NP3 presets from scratch
-python3 presets/spectral-film-v4/build_v4_spectral_presets.py --out-root presets/spectral-film-v4
+# Regenerate all 17 V5 Anti-Banding Spectral Film & Direct-Negative presets from scratch
+python3 presets/spectral-film-v5/build_v5_spectral_presets.py --out-root presets/spectral-film-v5
 ```
 
-### 4. Compile Clean-Room V3 Spectral Red Halation C Reference (`z8-firmware/halation-v3/`)
+### 4. Compile Clean-Room Halation V5.2 (`z8-firmware/halation-v5/`) & Film Grain V2
 ```bash
-cd z8-firmware/halation-v3
-clang-21 -O2 -Wall -Wextra -Werror z8_halation_v3.c -o /tmp/z8_halation_v3_host
-/tmp/z8_halation_v3_host in.y in.uv out.y out.uv 8256 5504 0 2   # profile=0 (CS800T), level=2
+cd z8-firmware/halation-v5
+clang -O2 -Wall -Wextra -Werror z8_halation_v5.c -lm -o /tmp/z8_halation_v5_host
+/tmp/z8_halation_v5_host in.y in.uv out.y out.uv 8256 5504 0 2   # profile=0 (CS800T), level=2
 ```
 
-### 5. Run Full Automated Verification Suite (`31` Tests, Zero Proprietary Inputs Needed)
+### 5. Run Full Automated Verification Suite (`36` Tests, Zero Proprietary Inputs Needed)
 ```bash
-PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider calibrator/tests/ presets/cinestill-800t/ presets/spectral-film-v3/ presets/spectral-film-v4/
+PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider
 ```
 
 ---
@@ -235,7 +240,7 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider calibrator/tests/ preset
 open-camera-color-studio/
 ├── README.md                                # English Homepage
 ├── README.zh-CN.md                          # Simplified Chinese Documentation
-├── CHANGELOG.md                             # Version history (v1.0.0 -> v3.0.0)
+├── CHANGELOG.md                             # Version history (v1.0.0 -> v3.2.3)
 ├── LICENSE                                  # 100% Pure MIT License
 ├── THIRD_PARTY_NOTICES.md                   # Open-source & CC BY 4.0 attributions
 ├── calibrator/                              # Camera-agnostic 3D LUT & Universal .NP3 (0310) Studio
@@ -244,14 +249,17 @@ open-camera-color-studio/
 ├── presets/
 │   ├── cinestill-800t/                      # V1 Clean-room MIT CineStill 800T Open Preset (8 tests)
 │   ├── spectral-film-v3/                    # V3 36-band Spectral Film Suite (7 Stocks / 15 Presets, 3 tests)
-│   └── spectral-film-v4/                    # V4 38-band Official Datasheet Suite (7 Stocks / 15 Presets, 3 tests)
-│       ├── datasheet_curves.py, spectral_film_engine_v4.py, build_v4_spectral_presets.py
-│       ├── datasheet_audit_v3_vs_v4.json, test_spectral_v4_repo.py
-│       └── presets/, presets-cinema/, presets-scanner/
-├── z8-firmware/                             # Clean-room MIT companion C/Python tools ONLY
-│   ├── halation-v3/                         # Zero-FP, <=512 KiB z8_halation_v3.h / CLI / AArch64 runner
+│   ├── spectral-film-v4/                    # V4 38-band Official Datasheet Suite (7 Stocks / 15 Presets, 3 tests)
+│   └── spectral-film-v5/                    # V5 Anti-Banding & Direct-Negative Suite (17 Presets, 2 tests)
+│       ├── datasheet_curves.py, spectral_film_engine_v5.py, build_v5_spectral_presets.py
+│       ├── v4_vs_v5_banding_and_directneg_benchmark.json, test_spectral_v5_repo.py
+│       └── presets/, presets-cinema/, presets-direct-negative/
+├── z8-firmware/                             # Clean-room MIT companion C/Python tools & verification
+│   ├── halation-v3/, halation-v4/           # Historical clean-room integer halation kernels
+│   ├── halation-v5/                         # V5.2 Real-Film PSF kernel, SOOC runner & z8-qemu telemetry
+│   ├── film-grain-v2/                       # Shadow-weighted Negative Film Grain V2 + test_v6_optics_repo.py (3 tests)
 │   └── tools/                               # Empirical NPS ZFG1 builder, card verifier & attribution audit
-└── docs/                                    # Architecture manuals & curated visual proofs
+└── docs/                                    # Architecture manuals & curated visual proofs (v1..v6)
 ```
 
 ---
@@ -260,6 +268,6 @@ open-camera-color-studio/
 
 > **Strict License Separation**:  
 > This repository is **100% Pure MIT** and contains **zero** camera firmware binaries (`main.main`, `Z_8_*.bin`), zero `*.BIN` grain blobs, zero proprietary camera RAWs, and zero `CC BY-NC-SA 4.0` or `GPL-3.0-only` code.  
-> All Nikon Z8 C 3.11 firmware patches (Per-NP3 `hdf_style` + `832 B` `dma_buf` fix & Pre-LUT Optical Red Halation across LiveView / EVF / 45.7 MP JPEG) live exclusively in the separate native fork **[`SweetSourFox/fenestra-z8` (`feat/red-halation-per-np3`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)**, which preserves upstream `CC BY-NC-SA 4.0 + EXCEPTIONS.md` and `GPL-3.0-only` licensing.
+> All Nikon Z8 C 3.11 firmware patches (Per-NP3 `hdf_style`, `832 B dma_buf` fix, compiled Halation V5.2 PSF `z8_hdf_v52_halation.h`, and Shadow-Weighted NegGrain V2 across LiveView / EVF / 45.7 MP JPEG) live exclusively in the separate native fork **[`SweetSourFox/fenestra-z8` (`v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2)**, which preserves upstream `CC BY-NC-SA 4.0 + EXCEPTIONS.md` and `GPL-3.0-only` licensing.
 
 See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for full technical citations and **CC BY 4.0** Wikimedia Commons photo attributions (`4300streetcar`).

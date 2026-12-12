@@ -1,9 +1,9 @@
 # Open Camera Color Studio
 
-[English](README.md) | **简体中文** · [更新日志 (`v3.2.2`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
+[English](README.md) | **简体中文** · [更新日志 (`v3.2.3`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8 v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.2.2-brightgreen.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v3.2.3-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-去色彩断层_%2B_直出原片负片-orange.svg)](presets/spectral-film-v5/)
 [![Halation V5.2](https://img.shields.io/badge/Z8_Halation_V5.2-真实胶片PSF_%2B_DIR克制光晕-red.svg)](z8-firmware/halation-v5/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-暗部加权11.5倍物理颗粒-blue.svg)](z8-firmware/film-grain-v2/)
@@ -13,13 +13,13 @@
 
 > **真机验证说明（`physical_camera_verified = false`）**：所有固件光晕/颗粒/LUT 执行、45.7 MP 机内 SOOC NV16 渲染与取景模拟均在 `qemu-aarch64` 用户态及 `z8-qemu` 全系统仿真环境中完成，当前未连接物理尼康 Z8 机身实测。
 >
-> **原厂固件零修改直用**：直接把任意 `.NP3`（`0310`）文件复制进存储卡 `NIKON/CUSTOMPC/` 目录，即可用于**尼康 EXPEED 7 原厂固件机身**（`Z6III`、`Z8 C3.00+`、`Z9 C5.10+`、`Zf C2.00+`、`Z50II`、`Z5II`、`ZR`）及 **Nikon NX Studio 1.7.0+**；也可将任意 `33³ .cube` 3D LUT 导入达芬奇、Lightroom、Capture One 等工具。*（若往 Z8 扩展存储卡导入 `.cube`，请使用 `z8-firmware/tools/import_luts_to_card.py` 将文件名主干控制在 `26` 字符以内。）*
+> **原厂固件零修改直用**：直接把任意 `.NP3`（`0310`）文件复制进存储卡 `NIKON/CUSTOMPC/` 目录，即可用于**尼康 EXPEED 7 原厂固件机身**（`Z6III`、`Z8 C3.00+`、`Z9 C5.10+`、`Zf C2.00+`、`Z50II`、`Z5II`、`ZR`）及 **Nikon NX Studio 1.7.0+**；也可将任意 `33³ .cube` 3D LUT 导入达芬奇、Lightroom、Capture One 等工具。*（若往 Z8 扩展存储卡复制 `.cube`，请保持文件名主干 `<= 26` 字符并通过 [`z8-firmware/tools/verify_z8_card.py`](z8-firmware/tools/verify_z8_card.py) 校验卡结构。）*
 
 ---
 
-## 可视化效果实拍与物理验证展示（`v3.2.2`）
+## 可视化效果实拍与物理验证展示（`v3.2.3`）
 
-### 0. V6.2 (`v3.2.2`) 核心升级：对标真实 CineStill 800T 实拍扩散曲线的紧焦红晕 V5.2 · 暗部加权颗粒 V2
+### 0. V6.2 (`v3.2.2` → `v3.2.3`) 核心升级：真实 CineStill 800T 紧焦红晕 V5.2 · 暗部加权颗粒 V2 · `z8-qemu` 全系统真机仿真验证
 
 1. **V5.2 真实 35mm CineStill 800T 实拍 PSF 标定与克制中性光雾 DIR（`z8-firmware/halation-v5/z8_halation_v5.h`）**：
    - **彻底解决 V5.1 过宽泛红雾与墙体/树冠过曝串色**：实测多组真实 CineStill 800T 实拍负片后，发现真胶片光晕半高宽集中在 **`0.65%W – 1.85%W`**，至 **`2.8% – 4.1%W`** 已衰减 90% 并迅速归零（V5.1 偏大 `3×`）。V5.2 将三尺度光学金字塔收紧为 `r1=1U, r2=2U, r3=2U`（`wr_p0 = {124, 108, 24}`），提高第 3 区超白起始点至 `knee_sup_r = 53000U`（约 `sRGB 234`），并将冷白眩光 DIR 抑制温柔收敛至 `dir_b_q8 <= 136/256`、`dir_g_q8 = 39% * dir_b`，使红晕干脆利落、丝滑收敛。
@@ -36,6 +36,10 @@
 | ![Halation V5.2 光源 1:1 放大对比](docs/images/v6-four-circled-lights-halation-proof.jpg) |
 | **负片颗粒亮度分布曲线对比 & 1:1 暗部砖墙 vs 亮部水泥护栏颗粒洁净度对照（`11.49×` 暗/亮比）** |
 | ![NegGrain V2 暗部与亮部颗粒对比](docs/images/v6-shadow-weighted-grain-v2-proof.jpg) |
+| **全系统 `z8-qemu`（QEMU 11.1.1，固件 Build `0x4f732c06`）四场景实时取景整机验证（`z8_unk=0`，`panics=0`，[`z8_qemu_v52_live_telemetry.json`](z8-firmware/halation-v5/z8_qemu_v52_live_telemetry.json)）** |
+| ![z8-qemu V5.2 实时取景四场景对照](docs/images/v6-z8-qemu-live-v52-compare.jpg) |
+
+- **全系统 `z8-qemu` 实时取景真机仿真遥测（`physical_camera_verified = false`）**：已在配套衍生固件仓库 [`SweetSourFox/fenestra-z8`（`v71.7-r31-halation-v5.2`）](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2) 中完成 4 组完整整机实时取景会话验证（`veggie_v62_hal_off` `18/17`、`veggie_v62_hal_v52` `4/3` 且实时 `max_dR = +125.0 ADU`、`p995_dR = +50.0 ADU`、深空 `mean_abs_dR = 3.62 ADU`、`tainan_v62_hal_v52` `3/3` 且钴蓝灯无偏红、`veggie_v62_2383_hal_v52` `4/3`，四组均实现 `z8_unknown_io_count = 0`、`panics = 0`、`err_nz = false`），同时 ARM64 vs Host 达成 `Y=True, UV=True` 逐像素 0 误差、`1024×682` 单帧耗时 `0.221 s`。
 
 ---
 
@@ -170,16 +174,17 @@
 
 ## 快速上手与命令示例
 
-### 1. 原厂尼康相机或后期软件直接使用预设
+### 1. 原厂尼康相机或后期软件直接使用 V5 预设
 ```bash
 # 示例 A：尼康 EXPEED 7 原厂未改机机身（Z8/Zf/Z6III/Z9/Z50II/Z5II/ZR）及 NX Studio
-# 直接将任意 V4 .NP3 (0310) 拷入存储卡 NIKON/CUSTOMPC/ 目录即可加载：
-cp presets/spectral-film-v4/presets/CS800T_Night_V4.NP3 /path/to/CARD/NIKON/CUSTOMPC/
-cp presets/spectral-film-v4/presets/Kodak_Portra_400_V4.NP3 /path/to/CARD/NIKON/CUSTOMPC/
+# 直接将任意 V5 2383 印片或直出原片 .NP3 (0310) 拷入存储卡 NIKON/CUSTOMPC/ 目录即可加载：
+cp presets/spectral-film-v5/presets/CS800T_Night_V5.NP3 /path/to/CARD/NIKON/CUSTOMPC/
+cp presets/spectral-film-v5/presets-direct-negative/CS800T_Night_DirectNeg_V5.NP3 /path/to/CARD/NIKON/CUSTOMPC/
+cp presets/spectral-film-v5/presets/Kodak_Portra_400_V5.NP3 /path/to/CARD/NIKON/CUSTOMPC/
 
 # 示例 B：DaVinci Resolve / Lightroom / 外置监视器 / Fenestra-Z8
-# 直接导入 presets/spectral-film-v4/presets/Vision3_500T_Night_V4_33.cube
-# 或影院留白肩区版 presets/spectral-film-v4/presets-cinema/CS800T_Night_V4_Cinema_33.cube
+# 直接导入 presets/spectral-film-v5/presets-direct-negative/CS800T_Night_DirectNeg_V5_33.cube
+# 或 2383 印片模拟版 presets/spectral-film-v5/presets/Vision3_500T_Night_V5_33.cube
 ```
 
 ### 2. 启动 100% 离线 6 标签 Web 暗房界面
@@ -189,7 +194,7 @@ pip install -r calibrator/requirements.txt
 # 浏览器打开 http://127.0.0.1:8765（可在 Tab 02 点击 Load Synthetic Demo 一键体验）
 ```
 
-### 3. `.cube` 转 `.NP3` (`0310`)、跨机校准与 V3 全套重编译
+### 3. `.cube` 转 `.NP3` (`0310`)、跨机校准与 V5 全套重编译
 ```bash
 # 任意 .cube 一键转尼康 EXPEED 7 灵活优化校准 .NP3 (0310)
 python3 calibrator/np3_format.py convert my_film_look.cube --out ClassicFilm.NP3 --name "ClassicFilm"
@@ -200,20 +205,20 @@ python3 calibrator/calibrate_lut.py \
   --source target_camera_chart.tif --target reference_look_chart.tif \
   --preset nikon-expeed7-np3 --out-cube out/MyLook_33.cube --out-np3 out/MyLook.NP3 --np3-name "MyLook"
 
-# 从头重新生成全部 15 组 V4 官方物性光谱预设
-python3 presets/spectral-film-v4/build_v4_spectral_presets.py --out-root presets/spectral-film-v4
+# 从头重新生成全部 17 组 V5 抗断层光谱与直出负片预设
+python3 presets/spectral-film-v5/build_v5_spectral_presets.py --out-root presets/spectral-film-v5
 ```
 
-### 4. 编译 MIT 净室版 V3 光谱红晕 C 参考内核（`z8-firmware/halation-v3/`）
+### 4. 编译 MIT 净室版 Halation V5.2 C 参考内核（`z8-firmware/halation-v5/`）
 ```bash
-cd z8-firmware/halation-v3
-clang-21 -O2 -Wall -Wextra -Werror z8_halation_v3.c -o /tmp/z8_halation_v3_host
-/tmp/z8_halation_v3_host in.y in.uv out.y out.uv 8256 5504 0 2   # profile=0 (CS800T), level=2
+cd z8-firmware/halation-v5
+clang -O2 -Wall -Wextra -Werror z8_halation_v5.c -lm -o /tmp/z8_halation_v5_host
+/tmp/z8_halation_v5_host in.y in.uv out.y out.uv 8256 5504 0 2   # profile=0 (CS800T), level=2
 ```
 
-### 5. 运行全套自动化验证（`31` 项 `pytest` 用例，零专有文件依赖）
+### 5. 运行全套自动化验证（`36` 项 `pytest` 用例，零专有文件依赖）
 ```bash
-PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider calibrator/tests/ presets/cinestill-800t/ presets/spectral-film-v3/ presets/spectral-film-v4/
+PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider
 ```
 
 ---
@@ -233,6 +238,6 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider calibrator/tests/ preset
 
 > **许可证隔离声明**：  
 > 本仓库严格保持 **100% 纯净 MIT 许可**，**不含**任何原厂固件二进制（`main.main`、`Z_8_*.bin`）、`*.BIN` 颗粒文件、私有相机 RAW 像素或任何 `CC BY-NC-SA 4.0` / `GPL-3.0-only` 代码。  
-> 所有尼康 Z8 C3.11 固件层面补丁（单槽 NP3 绑定 `hdf_style`、`832 B dma_buf` 修复及 LiveView / EVF / 45.7 MP 静态直出之前的 Pre-LUT 物理红晕）全部独立维护于外部衍生仓库 **[`SweetSourFox/fenestra-z8` (`feat/red-halation-per-np3`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)**，完整遵循上游 `CC BY-NC-SA 4.0 + EXCEPTIONS.md` 与 `GPL-3.0-only` 协议。
+> 所有尼康 Z8 C3.11 固件层面集成（单槽 NP3 绑定 `hdf_style`、`832 B dma_buf` 修复、直编 Halation V5.2 真实 PSF `z8_hdf_v52_halation.h` 及暗部加权负片颗粒 V2）全部独立维护于外部衍生仓库 **[`SweetSourFox/fenestra-z8` (`v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2)**，完整遵循上游 `CC BY-NC-SA 4.0 + EXCEPTIONS.md` 与 `GPL-3.0-only` 协议。
 
 技术来源与 Wikimedia Commons **CC BY 4.0** 实拍测试原图完整署名见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。

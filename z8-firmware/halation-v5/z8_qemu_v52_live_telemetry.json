@@ -1,0 +1,81 @@
+{
+  "schema_version": "6.2.0",
+  "physical_camera_verified": false,
+  "firmware_main_sha256": "45f00b99ad6b73d4b744e08df79c2198ab13353d7e6796b98f84250b760991a0",
+  "live_hal_v52_vs_off_delta": {
+    "max_dR_adu": 125.0,
+    "p995_dR_adu": 50.0,
+    "deep_sky_mean_abs_dR_adu": 3.62
+  },
+  "sessions": {
+    "veggie_v62_hal_off": {
+      "tag": "veggie_v62_hal_off",
+      "main_build_id": "0x4f732c06",
+      "hdf_level": 0,
+      "hdf_style": 0,
+      "cube_source": "CS800T_Night_DirectNeg_V5_33.cube",
+      "cube_card_path": "LUTS\\V5\\CS800T_DirNeg_V5.cube",
+      "booted": true,
+      "ready": true,
+      "lut_active": true,
+      "layer0_disp_sub": 17,
+      "layer0_grades": 18,
+      "z8_unknown_io_count": 0,
+      "panics": 0,
+      "err_nz": false,
+      "screenshot": "veggie_v62_hal_off/capture.png"
+    },
+    "veggie_v62_hal_v52": {
+      "tag": "veggie_v62_hal_v52",
+      "main_build_id": "0x4f732c06",
+      "hdf_level": 2,
+      "hdf_style": 3,
+      "cube_source": "CS800T_Night_DirectNeg_V5_33.cube",
+      "cube_card_path": "LUTS\\V5\\CS800T_DirNeg_V5.cube",
+      "booted": true,
+      "ready": true,
+      "lut_active": true,
+      "layer0_disp_sub": 3,
+      "layer0_grades": 4,
+      "z8_unknown_io_count": 0,
+      "panics": 0,
+      "err_nz": false,
+      "screenshot": "veggie_v62_hal_v52/capture.png"
+    },
+    "tainan_v62_hal_v52": {
+      "tag": "tainan_v62_hal_v52",
+      "main_build_id": "0x4f732c06",
+      "hdf_level": 2,
+      "hdf_style": 3,
+      "cube_source": "CS800T_Night_DirectNeg_V5_33.cube",
+      "cube_card_path": "LUTS\\V5\\CS800T_DirNeg_V5.cube",
+      "booted": true,
+      "ready": true,
+      "lut_active": true,
+      "layer0_disp_sub": 3,
+      "layer0_grades": 3,
+      "z8_unknown_io_count": 0,
+      "panics": 0,
+      "err_nz": false,
+      "screenshot": "tainan_v62_hal_v52/capture.png"
+    },
+    "veggie_v62_2383_hal_v52": {
+      "tag": "veggie_v62_2383_hal_v52",
+      "main_build_id": "0x4f732c06",
+      "hdf_level": 2,
+      "hdf_style": 3,
+      "cube_source": "CS800T_Night_V5_33.cube",
+      "cube_card_path": "LUTS\\V5\\CS800T_Night_V5_33.cube",
+      "booted": true,
+      "ready": true,
+      "lut_active": true,
+      "layer0_disp_sub": 3,
+      "layer0_grades": 4,
+      "z8_unknown_io_count": 0,
+      "panics": 0,
+      "err_nz": false,
+      "screenshot": "veggie_v62_2383_hal_v52/capture.png"
+    }
+  },
+  "proof_sheet": "docs/images/v6-z8-qemu-live-v52-compare.jpg"
+}

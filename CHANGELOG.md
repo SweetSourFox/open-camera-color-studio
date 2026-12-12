@@ -2,6 +2,14 @@
 
 All notable releases of **Open Camera Color Studio** (100% Pure MIT) are documented in this file.
 
+## [`v3.2.3`] - 2026-12-13
+
+### Added & Verified
+- **Full-System `z8-qemu` (QEMU 11.1.1) Real-Machine Live-View Proof for Halation V5.2 + NegGrain V2 (`docs/images/v6-z8-qemu-live-v52-compare.jpg`, `z8-firmware/halation-v5/z8_qemu_v52_live_telemetry.json`)**:
+  - Verified compiled-in V5.2 firmware (`SweetSourFox/fenestra-z8` `v71.7-r31-halation-v5.2`, `Build ID 0x4f732c06`, `physical_camera_verified = false`) across 4 full-system live sessions (`veggie_v62_hal_off`, `veggie_v62_hal_v52`, `tainan_v62_hal_v52`, `veggie_v62_2383_hal_v52`): `lut_active=true`, `z8_unknown_io_count=0`, `panics=0`, `err_nz=false`, live `max_dR = +125.0 ADU`, `p995_dR = +50.0 ADU`, `deep_sky_mean_abs_dR = 3.62 ADU`.
+- **README & Quick-Start Modernization**:
+  - Updated [`README.md`](README.md) and [`README.zh-CN.md`](README.zh-CN.md) to reflect V5 / V5.2 / NegGrain V2 paths, `36`-test pytest suite, current tool paths, and companion firmware release link `v71.7-r31-halation-v5.2`.
+
 ## [`v3.2.2`] - 2026-12-12
 
 ### Added & Fixed
