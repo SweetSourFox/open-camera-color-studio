@@ -1,39 +1,39 @@
 # Open Camera Color Studio
 
-[English](README.md) | **简体中文** · [更新日志 (`v3.2.1`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
+[English](README.md) | **简体中文** · [更新日志 (`v3.2.2`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.2.1-brightgreen.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v3.2.2-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-去色彩断层_%2B_直出原片负片-orange.svg)](presets/spectral-film-v5/)
-[![Halation V5.1](https://img.shields.io/badge/Z8_Halation_V5.1-点光源超白TIR_%2B_冷白街灯DIR-red.svg)](z8-firmware/halation-v5/)
+[![Halation V5.2](https://img.shields.io/badge/Z8_Halation_V5.2-真实胶片PSF_%2B_DIR克制光晕-red.svg)](z8-firmware/halation-v5/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-暗部加权11.5倍物理颗粒-blue.svg)](z8-firmware/film-grain-v2/)
 [![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-原厂固件免改直用-purple.svg)](presets/spectral-film-v5/presets/)
 
-**100% 纯净 MIT 许可 · 跨品牌相机 3D LUT 色彩校准器 · 通用尼康灵活优化校准 `.NP3` (`0310`) 工作台 · V5 抗色彩断层胶片与直出原片套件（17 预设）· V5.1 点光源全反射光学红晕内核（`z8_halation_v5.h`）· 暗部加权物理负片颗粒内核（`z8_film_grain_v2.h`）**
+**100% 纯净 MIT 许可 · 跨品牌相机 3D LUT 色彩校准器 · 通用尼康灵活优化校准 `.NP3` (`0310`) 工作台 · V5 抗色彩断层胶片与直出原片套件（17 预设）· V5.2 真实胶片 PSF 标定红晕内核（`z8_halation_v5.h`）· 暗部加权物理负片颗粒内核（`z8_film_grain_v2.h`）**
 
 > **真机验证说明（`physical_camera_verified = false`）**：所有固件光晕/颗粒/LUT 执行、45.7 MP 机内 SOOC NV16 渲染与取景模拟均在 `qemu-aarch64` 用户态及 `z8-qemu` 全系统仿真环境中完成，当前未连接物理尼康 Z8 机身实测。
 >
-> **原厂固件零修改直用**：直接把任意 `.NP3`（`0310`）文件复制进存储卡 `NIKON/CUSTOMPC/` 目录，即可用于**尼康 EXPEED 7 原厂固件机身**（`Z6III`、`Z8 C3.00+`、`Z9 C5.10+`、`Zf C2.00+`, `Z50II`、`Z5II`、`ZR`）及 **Nikon NX Studio 1.7.0+**；也可将任意 `33³ .cube` 3D LUT 导入达芬奇、Lightroom、Capture One 等工具。*（若往 Z8 扩展存储卡导入 `.cube`，请使用 `z8-firmware/tools/import_luts_to_card.py` 将文件名主干控制在 `26` 字符以内。）*
+> **原厂固件零修改直用**：直接把任意 `.NP3`（`0310`）文件复制进存储卡 `NIKON/CUSTOMPC/` 目录，即可用于**尼康 EXPEED 7 原厂固件机身**（`Z6III`、`Z8 C3.00+`、`Z9 C5.10+`、`Zf C2.00+`、`Z50II`、`Z5II`、`ZR`）及 **Nikon NX Studio 1.7.0+**；也可将任意 `33³ .cube` 3D LUT 导入达芬奇、Lightroom、Capture One 等工具。*（若往 Z8 扩展存储卡导入 `.cube`，请使用 `z8-firmware/tools/import_luts_to_card.py` 将文件名主干控制在 `26` 字符以内。）*
 
 ---
 
-## 可视化效果实拍与物理验证展示（`v3.2.1`）
+## 可视化效果实拍与物理验证展示（`v3.2.2`）
 
-### 0. V6 / V6.1 (`v3.2.1`) 核心升级：微点光源超白全反射与冷白街灯 DIR 红晕 V5.1 · 暗部加权物理颗粒 V2
+### 0. V6.2 (`v3.2.2`) 核心升级：对标真实 CineStill 800T 实拍扩散曲线的紧焦红晕 V5.2 · 暗部加权颗粒 V2
 
-1. **V5.1 真实点光源 TIR 超白恢复 + 中性眩光门控 DIR 红晕（`z8-firmware/halation-v5/z8_halation_v5.h`）**：
-   - **同时解决 45.7 MP 微点光源缺失与冷白 LED 街灯蓝雾吞晕**：红通道积分网精细化至 `480×320`（像素块面积缩小 `2.1×`），结合**稀疏点光源峰值保留降采样**、**第 3 区三次超白通量恢复（`sRGB 230–255`）**与**点光源对比度+中性光雾门控（`lb < 4*lg`）的 Red→Blue/Green DIR 层间抑制**——在把 6000K 冷白街灯周边镜头蓝雾（`B-R ≈ +50 ADU`）真实转为鲜明绯红光晕的同时，完整保护钴蓝 LED 招牌（纯蓝 `B_shift = +0.32 ADU`），平场 `flat sRGB 180 = [0.0, 0.0, 0.0] ADU`、平滑灰阶 `max_step = 1.0 ADU`（零反转）。
-   - **实测效果**：4K `8×8 px` 微小点光源红晕从 `5.0 → 41.0 ADU`（均值 `1.17 → 30.60 ADU`）；`veggie_galaxy` 四大光源 `p999` 达 `+134 / +144 / +184 / +159 ADU`；台南夜景圈出冷白街灯 `(5116, 1588)` 在 `r=70 px` 处由负转正至 **`HalV5.1 R-B = +44.5 ADU` / 成片 `+57.2 ADU`**（`r=90 px` `+29.0 ADU`）。
+1. **V5.2 真实 35mm CineStill 800T 实拍 PSF 标定与克制中性光雾 DIR（`z8-firmware/halation-v5/z8_halation_v5.h`）**：
+   - **彻底解决 V5.1 过宽泛红雾与墙体/树冠过曝串色**：实测多组真实 CineStill 800T 实拍负片后，发现真胶片光晕半高宽集中在 **`0.65%W – 1.85%W`**，至 **`2.8% – 4.1%W`** 已衰减 90% 并迅速归零（V5.1 偏大 `3×`）。V5.2 将三尺度光学金字塔收紧为 `r1=1U, r2=2U, r3=2U`（`wr_p0 = {124, 108, 24}`），提高第 3 区超白起始点至 `knee_sup_r = 53000U`（约 `sRGB 234`），并将冷白眩光 DIR 抑制温柔收敛至 `dir_b_q8 <= 136/256`、`dir_g_q8 = 39% * dir_b`，使红晕干脆利落、丝滑收敛。
+   - **实测拟合数据（4K 仿真 + 45.7 MP SOOC）**：4K 暖色点光源（`r=1.75%W`）实测 **`peak = 131.0 ADU`、`50% @ 0.90%W`、`10% @ 2.70%W`、`6%W 远场归零 0.00 ADU`**；4K 逆光刀锋边 `50% @ 0.75%W`；`8×8` 微点光源保持 `57.0 ADU`；`veggie_galaxy` 四处光源紧密克制在 `+125 / +128 / +157 / +139 ADU`（`5_ref_red_neon = +85 ADU`）；台南冷白路灯 `(5116,1588)` 在 `r=70 px` 呈现自然绯红晕（`HalV5.2 R-B = +10.0 ADU`，成片 `+15.5 ADU`），钴蓝招牌 `B_shift = +0.18 ADU`；平滑灰阶 `max_step = 1.0 ADU`（零反转），`flat sRGB 180 = [0.0, 0.0, 0.0] ADU`。
 
 2. **V2 暗部加权物理彩色负片颗粒（`z8-firmware/film-grain-v2/z8_film_grain_v2.h`）**：
    - **纠正原厂颗粒亮部过噪的物理反常**：真实彩色负片由于暗部密度薄、扫描/印片需要高增益提亮，颗粒在**暗部显著**、而在染料高度融合的**高光区细腻平滑**；原厂 `ZFG1` 线性颗粒反而在 `Y=170..220` 亮部注入约 `6.8 ADU` 噪点。
    - **实测亮度曲线（`str=4, sz=2`）**：暗部（`Y=20–65`）均值 `5.88 ADU` vs 亮部（`Y=170–240`）仅 **`0.51 ADU`**（**暗/亮颗粒比高达 `11.49×`**），并具备质数 `83×83` 分块哈希抗平铺与暗部专属微弱 CMY 染料色噪（`Y < 160`）。
 
-| `veggie_galaxy` 整图实拍对比：V5（`HalV4 + 原厂 ZFG1 颗粒`）vs V6.1（`HalV5.1 + 暗部加权颗粒 V2`） |
+| `veggie_galaxy` 整图实拍对比：V5（`HalV4 + 原厂 ZFG1 颗粒`）vs V6.2（`HalV5.2 真实胶片紧焦 PSF + 暗部加权颗粒 V2`） |
 | :---: |
 | ![V6 veggie_galaxy 全景前后对比](docs/images/v6-veggie-galaxy-fullframe-compare.jpg) |
 | **VeggieGalaxy 四大光源 + 台南圈出冷白街灯 + 钴蓝招牌纯蓝保护 1:1 局部放大验证** |
-| ![Halation V5.1 光源 1:1 放大对比](docs/images/v6-four-circled-lights-halation-proof.jpg) |
+| ![Halation V5.2 光源 1:1 放大对比](docs/images/v6-four-circled-lights-halation-proof.jpg) |
 | **负片颗粒亮度分布曲线对比 & 1:1 暗部砖墙 vs 亮部水泥护栏颗粒洁净度对照（`11.49×` 暗/亮比）** |
 | ![NegGrain V2 暗部与亮部颗粒对比](docs/images/v6-shadow-weighted-grain-v2-proof.jpg) |
 

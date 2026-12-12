@@ -2,6 +2,16 @@
 
 All notable releases of **Open Camera Color Studio** (100% Pure MIT) are documented in this file.
 
+## [`v3.2.2`] - 2026-12-12
+
+### Added & Fixed
+- **Real-Film Optical PSF Calibration — Halation V5.2 (`z8-firmware/halation-v5/z8_halation_v5.h`)**:
+  - **Tight 3-Scale Empirical CineStill 800T PSF**: Measured empirical 35mm CineStill 800T optical backscatter profiles (`50%` half-max `0.65%W – 1.85%W`, `<10%` by `2.8% – 4.1%W`, `0%` by `~5%W`). Recalibrated V5.2 from `r2=3U, r3=6U` (`3×` too wide) to tight `r1=1U, r2=2U, r3=2U`, `wr_p0 = {124, 108, 24}`, raised super-white threshold to `knee_sup_r = 53000U` (`~sRGB 234`, `sup_boost_r = {0, 155k, 255k, 350k}`, `k_lvl[2] = 1260U`), and dialed DIR veil inhibition to gentle optical compensation (`dir_b_q8 <= 136/256`, `dir_g_q8 = 39% * dir_b`).
+  - **Verified Quantitative Fit (`4K PSF`, `45.7 MP SOOC`)**:
+    - `4K` synthetic warm bulb (`r=1.75%W`): `peak = 131.0 ADU`, **`50% @ 0.90%W`**, **`10% @ 2.70%W`**, **`6%W far = 0.00 ADU`**; `4K` knife-edge: `50% @ 0.75%W`, `10% @ 2.25%W`.
+    - `veggie_galaxy` circled lights (`p999` dark dR): tightened from V5.1 blowout to clean localized halation (`+125 / +128 / +157 / +139 ADU`, `5_ref_red_neon = +85 ADU`); `8×8 px` 4K micro-light retains `max_dR = 57.0 ADU`.
+    - *Tainan Night* circled streetlamp `(5116, 1588)` `r=70 px`: `HalV5.2 R-B = +10.0 ADU`, `DirectNeg OUT R-B = +15.5 ADU`; cobalt-blue sign `B_shift = +0.18 ADU`; `max_step = 1.0 ADU` (`shadow_inversions = 0`), `flat sRGB 180 = [0, 0, 0]`, `pure_blue = [0, 0, 0]`.
+
 ## [`v3.2.1`] - 2026-12-12
 
 ### Added & Fixed

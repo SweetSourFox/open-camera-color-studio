@@ -397,10 +397,10 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
     const hz5_u32 knee_lo_r = 6500U;
     const hz5_u32 knee_hi_r = 38000U;
     const hz5_u32 inv_span_hi_r = 2440U;
-    const hz5_u32 knee_sup_r = 50500U;  /* ~sRGB 230 */
-    static const hz5_u32 slope_cont_r[4] = { 0U, 17000U, 26500U, 35000U };
-    static const hz5_u32 bquad_hi_r[4]   = { 0U, 36000U, 52000U, 64000U };
-    static const hz5_u32 sup_boost_r[4]  = { 0U, 200000U, 340000U, 440000U };
+    const hz5_u32 knee_sup_r = 53000U;  /* ~sRGB 234: excludes non-specular white bowls/skies, targets clipped bulbs/sun */
+    static const hz5_u32 slope_cont_r[4] = { 0U, 10000U, 16000U, 22000U };
+    static const hz5_u32 bquad_hi_r[4]   = { 0U, 19000U, 30000U, 42000U };
+    static const hz5_u32 sup_boost_r[4]  = { 0U, 155000U, 255000U, 350000U };
 
     const hz5_u32 knee_lo_g = 15000U;
     const hz5_u32 knee_hi_g = 47000U;
@@ -410,7 +410,7 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
     static const hz5_u32 bquad_hi_g[4]   = { 0U, 12000U, 18000U, 24000U };
     static const hz5_u32 sup_boost_g[4]  = { 0U, 0U, 0U, 0U };
 
-    static const hz5_u32 k_lvl[4] = { 0U, 720U, 1360U, 1920U };
+    static const hz5_u32 k_lvl[4] = { 0U, 700U, 1260U, 1780U };
     const hz5_u32 scr = slope_cont_r[level];
     const hz5_u32 bqr = bquad_hi_r[level];
     const hz5_u32 spr = sup_boost_r[level];
@@ -504,14 +504,14 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
     }
 
     /* Stage 2: Bimodal Film TIR + Multi-Bounce Asymmetric Pyramid */
-    static const hz5_u8 wr_p0[3] = { 120U, 104U, 32U };  /* crisp 8x8 inner peak + 126px TIR corona */
+    static const hz5_u8 wr_p0[3] = { 124U, 108U, 24U };  /* real CS800T tight PSF: 0.31/1.07/2.13%W, zero far smog */
     static const hz5_u8 wg_p0[2] = { 216U, 40U };
-    static const hz5_u8 wr_p1[3] = { 132U, 90U, 34U };
+    static const hz5_u8 wr_p1[3] = { 116U, 104U, 36U };
     static const hz5_u8 wg_p1[2] = { 200U, 56U };
 
     hz5_u32 kq = k_lvl[level];
     hz5_u32 gain_r_q8 = (profile == 0U) ? 256U : 240U;
-    hz5_u32 gain_g_q8 = (profile == 0U) ? 40U : 128U;
+    hz5_u32 gain_g_q8 = (profile == 0U) ? 44U : 112U;
     hz5_u32 kg_r_base_q12 = (kq * gain_r_q8 + 128U) >> 8;
     hz5_u32 kg_g_base_q12 = (kq * gain_g_q8 + 128U) >> 8;
     /* grid_r stores >>4: pyramid scales <<1 (zero uint16 overflow), Stage 3 shifts <<3 to restore exact flux */
@@ -520,13 +520,13 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
     hz5_u32 rg_bleed_q8;
 
     if (profile == 0U) {
-        hz5_build_red_pyramid_v5(ws, ws->grid_r, 2U, 3U, 6U, wr_p0, kg_r_pyr_q12);
-        hz5_build_green_pyramid_v5(ws, ws->grid_g, 1U, 2U, wg_p0, kg_g_pyr_q12);
-        rg_bleed_q8 = 8U; /* ~3.1% crisp crimson-red TIR selectivity */
+        hz5_build_red_pyramid_v5(ws, ws->grid_r, 1U, 2U, 2U, wr_p0, kg_r_pyr_q12);
+        hz5_build_green_pyramid_v5(ws, ws->grid_g, 1U, 1U, wg_p0, kg_g_pyr_q12);
+        rg_bleed_q8 = 14U; /* ~5.5% natural ruby-scarlet inner warmth matching CS800T negative */
     } else {
-        hz5_build_red_pyramid_v5(ws, ws->grid_r, 2U, 3U, 5U, wr_p1, kg_r_pyr_q12);
-        hz5_build_green_pyramid_v5(ws, ws->grid_g, 1U, 2U, wg_p1, kg_g_pyr_q12);
-        rg_bleed_q8 = 32U; /* ~12.5% amber-orange */
+        hz5_build_red_pyramid_v5(ws, ws->grid_r, 1U, 2U, 3U, wr_p1, kg_r_pyr_q12);
+        hz5_build_green_pyramid_v5(ws, ws->grid_g, 1U, 1U, wg_p1, kg_g_pyr_q12);
+        rg_bleed_q8 = 28U; /* ~10.9% amber-orange */
     }
 
     /* Stage 3: Independent R/G Bilinear Upsample + Ambient Cancellation + Delta-Additive YCbCr */
@@ -615,7 +615,7 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
                  *   pure crimson red while preserving saturated cobalt-blue LED/neon signs (lb >= 4*lg). */
                 hz5_u32 lb_out = lb;
                 hz5_u32 lg_base = lg;
-                if (ex_r > 1200U && add_r > (amb_r << 1)) {
+                if (ex_r > 1500U && add_r > (amb_r << 1)) {
                     hz5_u32 lg_lo = lg + (lg >> 1); /* 1.5 * lg */
                     hz5_u32 lg_hi = lg << 2;        /* 4.0 * lg */
                     hz5_u32 veil_w = 256U;
@@ -626,11 +626,11 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
                         veil_w = span ? (((lg_hi - lb) * 256U + (span >> 1)) / span) : 0U;
                     }
                     if (veil_w > 0U) {
-                        hz5_u32 dir_b_q8 = (ex_r - 1200U) >> 6;
-                        if (dir_b_q8 > 176U) dir_b_q8 = 176U;
+                        hz5_u32 dir_b_q8 = (ex_r - 1500U) >> 6;
+                        if (dir_b_q8 > 136U) dir_b_q8 = 136U;
                         dir_b_q8 = (dir_b_q8 * veil_w + 128U) >> 8;
                         lb_out = (lb * (256U - dir_b_q8) + 128U) >> 8;
-                        hz5_u32 dir_g_q8 = (dir_b_q8 * 140U + 128U) >> 8;
+                        hz5_u32 dir_g_q8 = (dir_b_q8 * 100U + 128U) >> 8;
                         lg_base = (lg * (256U - dir_g_q8) + 128U) >> 8;
                     }
                 }
