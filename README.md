@@ -1,21 +1,50 @@
 # Open Camera Color Studio
 
-**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.0.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
+**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.1.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.0.0-brightgreen.svg)](CHANGELOG.md)
-[![Spectral Film V4](https://img.shields.io/badge/Spectral_Film_V4-38--Band_Datasheets_%2F_15_Presets-orange.svg)](presets/spectral-film-v4/)
-[![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-Zero_Firmware_Mod-purple.svg)](presets/spectral-film-v4/presets/)
+[![Release](https://img.shields.io/badge/Release-v3.1.0-brightgreen.svg)](CHANGELOG.md)
+[![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-Anti--Banding_%2B_Direct--Negative-orange.svg)](presets/spectral-film-v5/)
+[![Halation V4](https://img.shields.io/badge/Z8_Halation_V4-Continuous_Non--Clipped-red.svg)](z8-firmware/halation-v4/)
+[![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-Zero_Firmware_Mod-purple.svg)](presets/spectral-film-v5/presets/)
 
-**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V4 38-Band Official Manufacturer Datasheet Film Suite (7 Stocks / 15 Presets), Clean-Room Dual-Channel Spectral Red Halation Reference (`z8_halation_v3.h`), and Empirical Grain Synthesizer**
+**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Clean-Room Continuous Optical Halation V4 (`z8_halation_v4.h`), and Empirical Grain Synthesizer**
 
-> **Zero Firmware Modification Required for Stock Cameras** — Copy any `.NP3` (`0310`) file directly onto an SD/CFexpress card (`NIKON/CUSTOMPC/`) for stock Nikon EXPEED 7 cameras (`Z6III`, `Z8 C3.00+`, `Z9 C5.10+`, `Zf C2.00+`, `Z50II`, `Z5II`, `ZR`) and **Nikon NX Studio 1.7.0+**, or load any `33³ .cube` 3D LUT into DaVinci Resolve, Lightroom, Capture One, or any mirrorless camera LUT monitor.
+> **Physical Hardware Status (`physical_camera_verified = false`)**: Firmware halation/LUT integration, 45.7 MP SOOC NV16 renders, and live-view sessions were verified under `qemu-aarch64` user-mode and `z8-qemu` full-system emulation (no physical Nikon Z8 camera is attached).
+>
+> **Zero Firmware Modification Required for Stock Cameras** — Copy any `.NP3` (`0310`) file directly onto an SD/CFexpress card (`NIKON/CUSTOMPC/`) for stock Nikon EXPEED 7 cameras (`Z6III`, `Z8 C3.00+`, `Z9 C5.10+`, `Zf C2.00+`, `Z50II`, `Z5II`, `ZR`) and **Nikon NX Studio 1.7.0+**, or load any `33³ .cube` 3D LUT into DaVinci Resolve, Lightroom, Capture One, or any camera LUT monitor. *(When importing `.cube` LUTs to a Z8 companion card, keep filename stems `<= 26` characters via `z8-firmware/tools/import_luts_to_card.py`.)*
 
 ---
 
-## Visual Showcase & Physical Verification (`v3.0.0`)
+## Visual Showcase & Physical Verification (`v3.1.0`)
 
-### 0. What's New in V4 (`v3.0.0`): Published Manufacturer Datasheet Audit & 38-Band Engine (`presets/spectral-film-v4/`)
+### 0A. What's New in V5 (`v3.1.0`): Banding Elimination, Continuous Halation V4 & Direct-Negative Suite (`presets/spectral-film-v5/`)
+
+1. **Root-Cause Color Banding (`色彩断层`) Forensics & Elimination (`presets/spectral-film-v5/`)**:
+   - **Fixed Kodak `2383` Out-of-Gamut `x^0.26` Singularity**: V4 hard-clamped negative linear sRGB projections (`lin_raw < 0`) at `1e-12` before `(.)^(1/1.74) → sRGB`, producing infinite derivatives (`+9.17` to `+23.43 ADU` steps). V5 inserts C-infinity log-sum-exp linear-gamut soft compression + positive floor (`margin=0.018, soft_floor=0.0055`), cutting `blue_to_white_sky` from **`23.43 → 2.54 ADU`** (`9.2×`), `pure_blue` from **`22.02 → 0.95 ADU`** (`23.1×`), and `neon_red_to_blk_sat` from **`7.75 → 0.47 ADU`** (`16.3×`).
+   - **Fixed Shadow Jakob–Hanika IR Metamerism**: Adaptive shadow Tikhonov regularization (`reg_vec = 2e-6 * exp(-y_init / 0.025) + 1e-8`) prevents Gauss–Newton IR tail flips on deep dark primaries (`Vision3_250D_DirectNeg` `red_neon`: `6.59 → 1.91 ADU`).
+   - **ARM64 4:2:2 NV16 Hardware Pipeline Behavior**: Under `qemu-aarch64` (`z8_arm64_sooc_runner_v4` + stock `jpeg_cube_row_neon`), 4:2:2 `Cr` step quantization across Kodak `2383`'s steep `gamma = 4.45` print slope drops from **`25.00 ADU` (V4+HalV3) → `13.00 ADU` (`V5 2383`) → `4.00 ADU` (`CS800T DirectNeg` & `Kodak Gold 200`)** with **`0`** macro gray shadow inversions (`shadow_inversions_lt_m25 = 0`).
+
+2. **Continuous Non-Clipped Optical Halation V4 (`z8-firmware/halation-v4/z8_halation_v4.h`)**:
+   - **Eliminates V3 Shadow Inversion**: Replaces V3's piecewise gamma LUT (`10.0 ADU` inversion between `sRGB 10 → 11`) with a strictly monotonic BT.601 sRGB-to-linear Q16 LUT + delta-additive YCbCr updates + **4×4 Bayer sub-LSB dithering** (`v4_arm64 max_step_adu = 3.0 ADU`, `shadow_inversions = 0`).
+   - **Triggers Below Clipping (`sRGB ~130–255`)**: Adds **Regime-1 continuous linear scatter** on top of Regime-2 specular headroom (`+7.45 ADU` @ `150`, **`+10.67 ADU` @ `175`**, `+13.89 ADU` @ `200`, `+20.48 ADU` @ `225`, `+38.45 ADU` @ `255` white edges), while **100% flat-field ambient cancellation** keeps uniform `sRGB 180` frames at **`[0.0, 0.0, 0.0] ADU`** shift with `100%` Blue rejection.
+
+3. **New Direct-Out Original Negative Suite (`presets-direct-negative/`, 5 Presets)**:
+   - Bypasses Kodak `2383` theatrical print density/crossover to reproduce unprinted camera negative stock latitude (`CS800T Night/Day`, `Vision3 500T 5219 Night/Day`, `Vision3 250D 5207`) matching neutral narrow-band LED scans (`sRGB 0.20` shadow luminance opens **`2.93×–4.34×`**, from `0.059–0.118` to **`0.254–0.346`**).
+
+| V4+HalV3 vs V5+HalV4 Anti-Banding Proof (ARM64 NV16 Ramps + Real 45.7 MP Backlit Foliage/Sky Edge) |
+| :---: |
+| ![V5 Anti-Banding Elimination Proof](docs/images/v5-banding-elimination-proof.jpg) |
+| **Halation V4 Continuous Non-Clipped Exposure Ladder (`sRGB 150..255`), `[0.0, 0.0, 0.0]` Flat-Field Control & 45.7 MP Crops** |
+| ![Halation V4 Exposure Ladder Proof](docs/images/v5-halation-v4-exposure-ladder.jpg) |
+| **Kodak `2383` Print vs Direct-Out Original Negative (`presets-direct-negative/`, 45.7 MP ARM64 SOOC)** |
+| ![V5 2383 Print vs Direct-Negative Compare](docs/images/v5-2383-vs-direct-negative.jpg) |
+| **45.7 MP Real Z8 Night/Daylight SOOC Crops + Dual `z8-qemu` Full-System Live Captures (`2383` vs `DirectNeg`)** |
+| ![V5 45.7MP SOOC and Live Emulation Showcase](docs/images/v5-real-45mp-sooc-showcase.jpg) |
+
+---
+
+### 0B. V4 (`v3.0.0`): Published Manufacturer Datasheet Audit & 38-Band Engine (`presets/spectral-film-v4/`)
 Every self-scan-derived preset was cross-checked and upgraded from V3 synthetic Gaussians (`380–730 nm`) to **exact tabulated official manufacturer datasheets on a 38-band `380–750 nm` optical grid** plus realistic multi-coated lens UV filtration (`T_LENS_UV`, `415 nm`):
 
 - **Kodak `H-1-5219t`, `H-1-5207t`, `E-7022` (Gold 200), `E-4050` (Portra 400), `H-1-2383t` Print**: Fixed V3 `2383` print red sensitivity (`650 nm → 693.7 nm`, `R² = 0.072 → 1.0`) and green spike (`FWHM 50 → 10 nm`), `5219` Cyan dye (`655 → 684.7 nm`), `Gold 200` razor-narrow `FWHM 32/31 nm` sensitivities (`R² = 0.699 → 1.0`), `Portra 400` `Dspan_B = 2.18` latitude & matched `[0.545, 0.553]` skin-tone gamma, and `5207` `stops → log10(H)` H&D unit fix.

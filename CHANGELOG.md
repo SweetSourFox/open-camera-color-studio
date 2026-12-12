@@ -2,6 +2,18 @@
 
 All notable releases of **Open Camera Color Studio** (100% Pure MIT) are documented in this file.
 
+## [`v3.1.0`] - 2026-12-12
+
+### Added & Fixed
+- **V5 Anti-Banding 38-Band Spectral Film & Direct-Negative Suite (`presets/spectral-film-v5/`) — 17 Presets**:
+  - **Root-Cause Color Banding Elimination**: Fixed Kodak `2383` out-of-gamut `x^0.26` singularity via smooth C-infinity linear-gamut soft compression (`margin=0.018, soft_floor=0.0055`), cutting `blue_to_white_sky` (`23.43 → 2.54 ADU`), `pure_blue` (`22.02 → 0.95 ADU`), and `neon_red_to_blk_sat` (`7.75 → 0.47 ADU`); added adaptive shadow Tikhonov regularization to eliminate deep-red Jakob–Hanika IR metamer flips (`Vision3_250D_DirectNeg` `red_neon`: `6.59 → 1.91 ADU`).
+  - **Direct-Out Original Negative Suite (`presets-direct-negative/`)**: 5 presets (`CS800T Night/Day`, `Vision3 500T 5219 Night/Day`, `Vision3 250D 5207`) bypassing `2383` print contrast/cast to recover open negative shadow latitude (`2.93×–4.34×` higher shadow luma at `sRGB 0.20`: `0.254–0.346` vs `0.059–0.118`).
+- **Continuous Non-Clipped Optical Halation V4 (`z8-firmware/halation-v4/`)**:
+  - Replaced V3's shadow-inverting piecewise LUT (`10.0 ADU` inversion between `sRGB 10 → 11`) with monotonic BT.601 LUT + delta-additive YCbCr output + 4×4 Bayer sub-LSB dithering (`v4_arm64 max_step_adu = 3.0 ADU`, `shadow_inversions = 0`).
+  - Added continuous non-clipped linear optical scatter across `sRGB 130–255` (`+7.45` @ `150`, `+10.67` @ `175`, `+13.89` @ `200`, `+38.45 ADU` @ `255`) with 100% flat-field ambient cancellation (`[0.0, 0.0, 0.0] ADU` at uniform `sRGB 180`), `100%` Blue rejection, and bit-exact x86_64 == AArch64 parity.
+- **Verification & Visual Proofs (`docs/images/v5-*`, `test_spectral_v5_repo.py`)**:
+  - Verified with full-res 45.7 MP ARM64 SOOC renders, two `z8-qemu` live sessions (`cs800t_v5_2383_live`, `cs800t_v5_directneg_live`), and 4 visual proof sheets (`physical_camera_verified = false`).
+
 ## [`v3.0.0`] - 2026-12-12
 
 ### Added

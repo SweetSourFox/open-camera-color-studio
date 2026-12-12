@@ -1,0 +1,1306 @@
+{
+  "schema_version": "5.0.0",
+  "license": "MIT",
+  "banding_elimination_analytic_and_lut33": {
+    "cs800t_night": {
+      "v5": {
+        "gray": {
+          "analytic_max_step_adu": 1.879,
+          "analytic_p99_step_adu": 1.835,
+          "lut33_max_step_adu": 1.791,
+          "lut33_p99_step_adu": 1.788,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 3.679,
+          "analytic_p99_step_adu": 3.332,
+          "lut33_max_step_adu": 3.672,
+          "lut33_p99_step_adu": 3.243,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.379,
+          "analytic_p99_step_adu": 1.29,
+          "lut33_max_step_adu": 1.518,
+          "lut33_p99_step_adu": 1.279,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.925,
+          "analytic_p99_step_adu": 1.888,
+          "lut33_max_step_adu": 1.99,
+          "lut33_p99_step_adu": 1.885,
+          "lut33_primary_reversals": 0
+        }
+      },
+      "v4": {
+        "gray": {
+          "analytic_max_step_adu": 1.373,
+          "analytic_p99_step_adu": 1.359
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 3.713,
+          "analytic_p99_step_adu": 2.575
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 1.08,
+          "analytic_p99_step_adu": 0.953
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.326,
+          "analytic_p99_step_adu": 1.3
+        }
+      },
+      "reduction_ratio": {
+        "gray": 0.73,
+        "red_neon": 1.01,
+        "sky_blue": 0.45,
+        "sunset": 0.69
+      }
+    },
+    "cs800t_day": {
+      "v5": {
+        "gray": {
+          "analytic_max_step_adu": 2.071,
+          "analytic_p99_step_adu": 2.052,
+          "lut33_max_step_adu": 2.059,
+          "lut33_p99_step_adu": 1.994,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.692,
+          "analytic_p99_step_adu": 2.577,
+          "lut33_max_step_adu": 2.739,
+          "lut33_p99_step_adu": 2.479,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 1.779,
+          "analytic_p99_step_adu": 1.172,
+          "lut33_max_step_adu": 1.213,
+          "lut33_p99_step_adu": 1.169,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.687,
+          "analytic_p99_step_adu": 1.676,
+          "lut33_max_step_adu": 1.748,
+          "lut33_p99_step_adu": 1.684,
+          "lut33_primary_reversals": 0
+        }
+      },
+      "v4": {
+        "gray": {
+          "analytic_max_step_adu": 1.427,
+          "analytic_p99_step_adu": 1.38
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.301,
+          "analytic_p99_step_adu": 2.186
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 1.091,
+          "analytic_p99_step_adu": 1.003
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.255,
+          "analytic_p99_step_adu": 1.193
+        }
+      },
+      "reduction_ratio": {
+        "gray": 0.69,
+        "red_neon": 0.85,
+        "sky_blue": 0.61,
+        "sunset": 0.74
+      }
+    },
+    "vision3_500t_night": {
+      "v5": {
+        "gray": {
+          "analytic_max_step_adu": 1.689,
+          "analytic_p99_step_adu": 1.661,
+          "lut33_max_step_adu": 1.63,
+          "lut33_p99_step_adu": 1.629,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.669,
+          "analytic_p99_step_adu": 2.584,
+          "lut33_max_step_adu": 2.68,
+          "lut33_p99_step_adu": 2.537,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 3.181,
+          "analytic_p99_step_adu": 1.493,
+          "lut33_max_step_adu": 1.6,
+          "lut33_p99_step_adu": 1.517,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.536,
+          "analytic_p99_step_adu": 1.523,
+          "lut33_max_step_adu": 1.607,
+          "lut33_p99_step_adu": 1.541,
+          "lut33_primary_reversals": 0
+        }
+      },
+      "v4": {
+        "gray": {
+          "analytic_max_step_adu": 1.193,
+          "analytic_p99_step_adu": 1.184
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 4.807,
+          "analytic_p99_step_adu": 2.475
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 1.015,
+          "analytic_p99_step_adu": 0.918
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.186,
+          "analytic_p99_step_adu": 1.125
+        }
+      },
+      "reduction_ratio": {
+        "gray": 0.71,
+        "red_neon": 1.8,
+        "sky_blue": 0.32,
+        "sunset": 0.77
+      }
+    },
+    "vision3_500t_day": {
+      "v5": {
+        "gray": {
+          "analytic_max_step_adu": 1.858,
+          "analytic_p99_step_adu": 1.833,
+          "lut33_max_step_adu": 1.845,
+          "lut33_p99_step_adu": 1.806,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.187,
+          "analytic_p99_step_adu": 2.127,
+          "lut33_max_step_adu": 2.185,
+          "lut33_p99_step_adu": 2.1,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 1.811,
+          "analytic_p99_step_adu": 1.122,
+          "lut33_max_step_adu": 1.236,
+          "lut33_p99_step_adu": 1.139,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.407,
+          "analytic_p99_step_adu": 1.391,
+          "lut33_max_step_adu": 1.427,
+          "lut33_p99_step_adu": 1.405,
+          "lut33_primary_reversals": 0
+        }
+      },
+      "v4": {
+        "gray": {
+          "analytic_max_step_adu": 1.265,
+          "analytic_p99_step_adu": 1.254
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 3.122,
+          "analytic_p99_step_adu": 2.076
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 1.005,
+          "analytic_p99_step_adu": 0.956
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.098,
+          "analytic_p99_step_adu": 1.072
+        }
+      },
+      "reduction_ratio": {
+        "gray": 0.68,
+        "red_neon": 1.43,
+        "sky_blue": 0.55,
+        "sunset": 0.78
+      }
+    },
+    "vision3_250d": {
+      "v5": {
+        "gray": {
+          "analytic_max_step_adu": 1.666,
+          "analytic_p99_step_adu": 1.646,
+          "lut33_max_step_adu": 1.614,
+          "lut33_p99_step_adu": 1.614,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.549,
+          "analytic_p99_step_adu": 2.482,
+          "lut33_max_step_adu": 2.551,
+          "lut33_p99_step_adu": 2.455,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 3.264,
+          "analytic_p99_step_adu": 1.52,
+          "lut33_max_step_adu": 1.662,
+          "lut33_p99_step_adu": 1.551,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.549,
+          "analytic_p99_step_adu": 1.54,
+          "lut33_max_step_adu": 1.618,
+          "lut33_p99_step_adu": 1.558,
+          "lut33_primary_reversals": 0
+        }
+      },
+      "v4": {
+        "gray": {
+          "analytic_max_step_adu": 1.19,
+          "analytic_p99_step_adu": 1.177
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 3.881,
+          "analytic_p99_step_adu": 2.089
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 1.041,
+          "analytic_p99_step_adu": 0.896
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.122,
+          "analytic_p99_step_adu": 1.111
+        }
+      },
+      "reduction_ratio": {
+        "gray": 0.71,
+        "red_neon": 1.52,
+        "sky_blue": 0.32,
+        "sunset": 0.72
+      }
+    },
+    "kodak_gold_200": {
+      "v5": {
+        "gray": {
+          "analytic_max_step_adu": 1.219,
+          "analytic_p99_step_adu": 1.198,
+          "lut33_max_step_adu": 1.201,
+          "lut33_p99_step_adu": 1.18,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.008,
+          "analytic_p99_step_adu": 1.989,
+          "lut33_max_step_adu": 2.019,
+          "lut33_p99_step_adu": 1.974,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.509,
+          "analytic_p99_step_adu": 1.158,
+          "lut33_max_step_adu": 1.692,
+          "lut33_p99_step_adu": 1.306,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.502,
+          "analytic_p99_step_adu": 1.463,
+          "lut33_max_step_adu": 1.539,
+          "lut33_p99_step_adu": 1.475,
+          "lut33_primary_reversals": 0
+        }
+      },
+      "v4": {
+        "gray": {
+          "analytic_max_step_adu": 1.932,
+          "analytic_p99_step_adu": 1.485
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 5.367,
+          "analytic_p99_step_adu": 2.483
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.63,
+          "analytic_p99_step_adu": 1.415
+        },
+        "sunset": {
+          "analytic_max_step_adu": 2.149,
+          "analytic_p99_step_adu": 1.597
+        }
+      },
+      "reduction_ratio": {
+        "gray": 1.58,
+        "red_neon": 2.67,
+        "sky_blue": 1.05,
+        "sunset": 1.43
+      }
+    },
+    "kodak_portra_400": {
+      "v5": {
+        "gray": {
+          "analytic_max_step_adu": 1.363,
+          "analytic_p99_step_adu": 1.318,
+          "lut33_max_step_adu": 1.332,
+          "lut33_p99_step_adu": 1.3,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 1.702,
+          "analytic_p99_step_adu": 1.643,
+          "lut33_max_step_adu": 1.706,
+          "lut33_p99_step_adu": 1.601,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 1.804,
+          "analytic_p99_step_adu": 1.228,
+          "lut33_max_step_adu": 1.372,
+          "lut33_p99_step_adu": 1.278,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.522,
+          "analytic_p99_step_adu": 1.503,
+          "lut33_max_step_adu": 1.567,
+          "lut33_p99_step_adu": 1.461,
+          "lut33_primary_reversals": 0
+        }
+      },
+      "v4": {
+        "gray": {
+          "analytic_max_step_adu": 2.281,
+          "analytic_p99_step_adu": 1.859
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.853,
+          "analytic_p99_step_adu": 2.077
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.338,
+          "analytic_p99_step_adu": 1.646
+        },
+        "sunset": {
+          "analytic_max_step_adu": 2.112,
+          "analytic_p99_step_adu": 1.576
+        }
+      },
+      "reduction_ratio": {
+        "gray": 1.67,
+        "red_neon": 1.68,
+        "sky_blue": 1.3,
+        "sunset": 1.39
+      }
+    },
+    "orwo_nc500": {
+      "v5": {
+        "gray": {
+          "analytic_max_step_adu": 1.654,
+          "analytic_p99_step_adu": 1.585,
+          "lut33_max_step_adu": 1.604,
+          "lut33_p99_step_adu": 1.577,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.059,
+          "analytic_p99_step_adu": 1.979,
+          "lut33_max_step_adu": 2.081,
+          "lut33_p99_step_adu": 1.939,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.349,
+          "analytic_p99_step_adu": 1.252,
+          "lut33_max_step_adu": 1.66,
+          "lut33_p99_step_adu": 1.416,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.392,
+          "analytic_p99_step_adu": 1.338,
+          "lut33_max_step_adu": 1.409,
+          "lut33_p99_step_adu": 1.358,
+          "lut33_primary_reversals": 0
+        }
+      },
+      "v4": {
+        "gray": {
+          "analytic_max_step_adu": 2.125,
+          "analytic_p99_step_adu": 1.644
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 4.829,
+          "analytic_p99_step_adu": 2.365
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.41,
+          "analytic_p99_step_adu": 1.662
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.264,
+          "analytic_p99_step_adu": 1.215
+        }
+      },
+      "reduction_ratio": {
+        "gray": 1.28,
+        "red_neon": 2.35,
+        "sky_blue": 1.03,
+        "sunset": 0.91
+      }
+    },
+    "harman_phoenix_ii": {
+      "v5": {
+        "gray": {
+          "analytic_max_step_adu": 1.084,
+          "analytic_p99_step_adu": 1.074,
+          "lut33_max_step_adu": 1.078,
+          "lut33_p99_step_adu": 1.062,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 1.123,
+          "analytic_p99_step_adu": 1.006,
+          "lut33_max_step_adu": 1.008,
+          "lut33_p99_step_adu": 1.003,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 1.126,
+          "analytic_p99_step_adu": 0.875,
+          "lut33_max_step_adu": 0.879,
+          "lut33_p99_step_adu": 0.875,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.021,
+          "analytic_p99_step_adu": 1.018,
+          "lut33_max_step_adu": 1.032,
+          "lut33_p99_step_adu": 1.021,
+          "lut33_primary_reversals": 0
+        }
+      },
+      "v4": {
+        "gray": {
+          "analytic_max_step_adu": 1.705,
+          "analytic_p99_step_adu": 1.416
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.236,
+          "analytic_p99_step_adu": 1.298
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 1.258,
+          "analytic_p99_step_adu": 1.123
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.485,
+          "analytic_p99_step_adu": 1.168
+        }
+      },
+      "reduction_ratio": {
+        "gray": 1.57,
+        "red_neon": 1.99,
+        "sky_blue": 1.12,
+        "sunset": 1.45
+      }
+    }
+  },
+  "direct_negative_vs_2383_print": {
+    "cs800t_night_directneg": {
+      "print_2383_preset": "cs800t_night",
+      "print_2383_tone_luma": {
+        "sh20": 0.0586,
+        "mid50": 0.5516,
+        "hi80": 0.8864
+      },
+      "direct_neg_tone_luma": {
+        "sh20": 0.2542,
+        "mid50": 0.5644,
+        "hi80": 0.8192
+      },
+      "shadow_lift_ratio_at_srgb20": 4.34,
+      "print_2383_midtone_lab": [
+        58.5,
+        1.63,
+        -2.75
+      ],
+      "direct_neg_midtone_lab": [
+        59.76,
+        -0.45,
+        1.6
+      ],
+      "direct_neg_ramp_smoothness": {
+        "gray": {
+          "analytic_max_step_adu": 1.22,
+          "analytic_p99_step_adu": 1.207,
+          "lut33_max_step_adu": 1.191,
+          "lut33_p99_step_adu": 1.189,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.201,
+          "analytic_p99_step_adu": 2.165,
+          "lut33_max_step_adu": 2.178,
+          "lut33_p99_step_adu": 2.174,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.941,
+          "analytic_p99_step_adu": 1.372,
+          "lut33_max_step_adu": 2.01,
+          "lut33_p99_step_adu": 1.501,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.54,
+          "analytic_p99_step_adu": 1.487,
+          "lut33_max_step_adu": 1.619,
+          "lut33_p99_step_adu": 1.465,
+          "lut33_primary_reversals": 0
+        }
+      }
+    },
+    "cs800t_day_directneg": {
+      "print_2383_preset": "cs800t_day",
+      "print_2383_tone_luma": {
+        "sh20": 0.0722,
+        "mid50": 0.5631,
+        "hi80": 0.8908
+      },
+      "direct_neg_tone_luma": {
+        "sh20": 0.2764,
+        "mid50": 0.5867,
+        "hi80": 0.8419
+      },
+      "shadow_lift_ratio_at_srgb20": 3.83,
+      "print_2383_midtone_lab": [
+        59.89,
+        -3.93,
+        -14.05
+      ],
+      "direct_neg_midtone_lab": [
+        62.0,
+        -2.61,
+        -6.44
+      ],
+      "direct_neg_ramp_smoothness": {
+        "gray": {
+          "analytic_max_step_adu": 1.36,
+          "analytic_p99_step_adu": 1.329,
+          "lut33_max_step_adu": 1.345,
+          "lut33_p99_step_adu": 1.312,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 1.919,
+          "analytic_p99_step_adu": 1.894,
+          "lut33_max_step_adu": 1.908,
+          "lut33_p99_step_adu": 1.902,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.558,
+          "analytic_p99_step_adu": 1.214,
+          "lut33_max_step_adu": 1.769,
+          "lut33_p99_step_adu": 1.426,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.44,
+          "analytic_p99_step_adu": 1.396,
+          "lut33_max_step_adu": 1.515,
+          "lut33_p99_step_adu": 1.371,
+          "lut33_primary_reversals": 0
+        }
+      }
+    },
+    "vision3_500t_night_directneg": {
+      "print_2383_preset": "vision3_500t_night",
+      "print_2383_tone_luma": {
+        "sh20": 0.0933,
+        "mid50": 0.5782,
+        "hi80": 0.8755
+      },
+      "direct_neg_tone_luma": {
+        "sh20": 0.3278,
+        "mid50": 0.6203,
+        "hi80": 0.841
+      },
+      "shadow_lift_ratio_at_srgb20": 3.51,
+      "print_2383_midtone_lab": [
+        61.11,
+        -0.37,
+        -2.72
+      ],
+      "direct_neg_midtone_lab": [
+        65.18,
+        0.65,
+        0.51
+      ],
+      "direct_neg_ramp_smoothness": {
+        "gray": {
+          "analytic_max_step_adu": 1.365,
+          "analytic_p99_step_adu": 1.343,
+          "lut33_max_step_adu": 1.351,
+          "lut33_p99_step_adu": 1.306,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 1.921,
+          "analytic_p99_step_adu": 1.881,
+          "lut33_max_step_adu": 1.91,
+          "lut33_p99_step_adu": 1.897,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.542,
+          "analytic_p99_step_adu": 1.359,
+          "lut33_max_step_adu": 1.797,
+          "lut33_p99_step_adu": 1.528,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.602,
+          "analytic_p99_step_adu": 1.562,
+          "lut33_max_step_adu": 1.658,
+          "lut33_p99_step_adu": 1.553,
+          "lut33_primary_reversals": 0
+        }
+      }
+    },
+    "vision3_500t_day_directneg": {
+      "print_2383_preset": "vision3_500t_day",
+      "print_2383_tone_luma": {
+        "sh20": 0.1179,
+        "mid50": 0.5929,
+        "hi80": 0.8829
+      },
+      "direct_neg_tone_luma": {
+        "sh20": 0.3456,
+        "mid50": 0.6385,
+        "hi80": 0.8623
+      },
+      "shadow_lift_ratio_at_srgb20": 2.93,
+      "print_2383_midtone_lab": [
+        62.77,
+        -4.96,
+        -12.37
+      ],
+      "direct_neg_midtone_lab": [
+        66.96,
+        -1.3,
+        -6.43
+      ],
+      "direct_neg_ramp_smoothness": {
+        "gray": {
+          "analytic_max_step_adu": 1.667,
+          "analytic_p99_step_adu": 1.342,
+          "lut33_max_step_adu": 1.345,
+          "lut33_p99_step_adu": 1.29,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 2.096,
+          "analytic_p99_step_adu": 1.844,
+          "lut33_max_step_adu": 1.886,
+          "lut33_p99_step_adu": 1.826,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.287,
+          "analytic_p99_step_adu": 1.397,
+          "lut33_max_step_adu": 1.602,
+          "lut33_p99_step_adu": 1.418,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.578,
+          "analytic_p99_step_adu": 1.534,
+          "lut33_max_step_adu": 1.638,
+          "lut33_p99_step_adu": 1.538,
+          "lut33_primary_reversals": 0
+        }
+      }
+    },
+    "vision3_250d_directneg": {
+      "print_2383_preset": "vision3_250d",
+      "print_2383_tone_luma": {
+        "sh20": 0.0936,
+        "mid50": 0.5769,
+        "hi80": 0.8741
+      },
+      "direct_neg_tone_luma": {
+        "sh20": 0.33,
+        "mid50": 0.62,
+        "hi80": 0.8395
+      },
+      "shadow_lift_ratio_at_srgb20": 3.53,
+      "print_2383_midtone_lab": [
+        60.98,
+        -0.25,
+        -0.27
+      ],
+      "direct_neg_midtone_lab": [
+        65.15,
+        1.14,
+        1.0
+      ],
+      "direct_neg_ramp_smoothness": {
+        "gray": {
+          "analytic_max_step_adu": 1.39,
+          "analytic_p99_step_adu": 1.349,
+          "lut33_max_step_adu": 1.351,
+          "lut33_p99_step_adu": 1.328,
+          "lut33_primary_reversals": 0
+        },
+        "red_neon": {
+          "analytic_max_step_adu": 1.909,
+          "analytic_p99_step_adu": 1.88,
+          "lut33_max_step_adu": 1.906,
+          "lut33_p99_step_adu": 1.884,
+          "lut33_primary_reversals": 0
+        },
+        "sky_blue": {
+          "analytic_max_step_adu": 2.676,
+          "analytic_p99_step_adu": 1.414,
+          "lut33_max_step_adu": 1.879,
+          "lut33_p99_step_adu": 1.547,
+          "lut33_primary_reversals": 0
+        },
+        "sunset": {
+          "analytic_max_step_adu": 1.6,
+          "analytic_p99_step_adu": 1.543,
+          "lut33_max_step_adu": 1.642,
+          "lut33_p99_step_adu": 1.535,
+          "lut33_primary_reversals": 0
+        }
+      }
+    }
+  },
+  "out_of_gamut_and_sky_ramps_256": {
+    "cs800t_night": {
+      "gray_256": {
+        "v4_analytic_max_adu": 1.72,
+        "v5_analytic_max_adu": 2.35,
+        "v4_lut33_max_adu": 1.69,
+        "v5_lut33_max_adu": 2.24
+      },
+      "pure_red_256": {
+        "v4_analytic_max_adu": 4.4,
+        "v5_analytic_max_adu": 4.59,
+        "v4_lut33_max_adu": 3.52,
+        "v5_lut33_max_adu": 4.59
+      },
+      "pure_blue_256": {
+        "v4_analytic_max_adu": 22.02,
+        "v5_analytic_max_adu": 0.95,
+        "v4_lut33_max_adu": 2.84,
+        "v5_lut33_max_adu": 0.96
+      },
+      "deep_sky_256": {
+        "v4_analytic_max_adu": 1.15,
+        "v5_analytic_max_adu": 1.87,
+        "v4_lut33_max_adu": 1.15,
+        "v5_lut33_max_adu": 1.26
+      },
+      "blue_to_white_sky": {
+        "v4_analytic_max_adu": 23.43,
+        "v5_analytic_max_adu": 2.54,
+        "v4_lut33_max_adu": 7.79,
+        "v5_lut33_max_adu": 2.81
+      },
+      "neon_red_to_blk_sat": {
+        "v4_analytic_max_adu": 7.75,
+        "v5_analytic_max_adu": 0.47,
+        "v4_lut33_max_adu": 2.14,
+        "v5_lut33_max_adu": 0.47
+      }
+    },
+    "cs800t_night_directneg": {
+      "gray_256": {
+        "v4_analytic_max_adu": 1.72,
+        "v5_analytic_max_adu": 1.53,
+        "v4_lut33_max_adu": 1.69,
+        "v5_lut33_max_adu": 1.49
+      },
+      "pure_red_256": {
+        "v4_analytic_max_adu": 4.4,
+        "v5_analytic_max_adu": 2.75,
+        "v4_lut33_max_adu": 3.52,
+        "v5_lut33_max_adu": 2.72
+      },
+      "pure_blue_256": {
+        "v4_analytic_max_adu": 22.02,
+        "v5_analytic_max_adu": 1.28,
+        "v4_lut33_max_adu": 2.84,
+        "v5_lut33_max_adu": 1.28
+      },
+      "deep_sky_256": {
+        "v4_analytic_max_adu": 1.15,
+        "v5_analytic_max_adu": 3.83,
+        "v4_lut33_max_adu": 1.15,
+        "v5_lut33_max_adu": 2.13
+      },
+      "blue_to_white_sky": {
+        "v4_analytic_max_adu": 23.43,
+        "v5_analytic_max_adu": 0.8,
+        "v4_lut33_max_adu": 7.79,
+        "v5_lut33_max_adu": 0.87
+      },
+      "neon_red_to_blk_sat": {
+        "v4_analytic_max_adu": 7.75,
+        "v5_analytic_max_adu": 0.37,
+        "v4_lut33_max_adu": 2.14,
+        "v5_lut33_max_adu": 0.37
+      }
+    },
+    "vision3_500t_night": {
+      "gray_256": {
+        "v4_analytic_max_adu": 1.49,
+        "v5_analytic_max_adu": 2.11,
+        "v4_lut33_max_adu": 1.48,
+        "v5_lut33_max_adu": 2.04
+      },
+      "pure_red_256": {
+        "v4_analytic_max_adu": 5.98,
+        "v5_analytic_max_adu": 3.34,
+        "v4_lut33_max_adu": 3.31,
+        "v5_lut33_max_adu": 3.35
+      },
+      "pure_blue_256": {
+        "v4_analytic_max_adu": 1.16,
+        "v5_analytic_max_adu": 1.03,
+        "v4_lut33_max_adu": 1.11,
+        "v5_lut33_max_adu": 0.87
+      },
+      "deep_sky_256": {
+        "v4_analytic_max_adu": 1.21,
+        "v5_analytic_max_adu": 2.3,
+        "v4_lut33_max_adu": 1.08,
+        "v5_lut33_max_adu": 1.52
+      },
+      "blue_to_white_sky": {
+        "v4_analytic_max_adu": 16.13,
+        "v5_analytic_max_adu": 1.74,
+        "v4_lut33_max_adu": 7.27,
+        "v5_lut33_max_adu": 1.86
+      },
+      "neon_red_to_blk_sat": {
+        "v4_analytic_max_adu": 1.58,
+        "v5_analytic_max_adu": 0.39,
+        "v4_lut33_max_adu": 0.95,
+        "v5_lut33_max_adu": 0.39
+      }
+    },
+    "vision3_250d": {
+      "gray_256": {
+        "v4_analytic_max_adu": 1.49,
+        "v5_analytic_max_adu": 2.08,
+        "v4_lut33_max_adu": 1.47,
+        "v5_lut33_max_adu": 2.02
+      },
+      "pure_red_256": {
+        "v4_analytic_max_adu": 5.06,
+        "v5_analytic_max_adu": 3.19,
+        "v4_lut33_max_adu": 2.9,
+        "v5_lut33_max_adu": 3.19
+      },
+      "pure_blue_256": {
+        "v4_analytic_max_adu": 1.17,
+        "v5_analytic_max_adu": 1.0,
+        "v4_lut33_max_adu": 1.16,
+        "v5_lut33_max_adu": 0.88
+      },
+      "deep_sky_256": {
+        "v4_analytic_max_adu": 1.2,
+        "v5_analytic_max_adu": 2.37,
+        "v4_lut33_max_adu": 1.08,
+        "v5_lut33_max_adu": 1.52
+      },
+      "blue_to_white_sky": {
+        "v4_analytic_max_adu": 19.28,
+        "v5_analytic_max_adu": 1.7,
+        "v4_lut33_max_adu": 7.49,
+        "v5_lut33_max_adu": 1.82
+      },
+      "neon_red_to_blk_sat": {
+        "v4_analytic_max_adu": 2.9,
+        "v5_analytic_max_adu": 0.41,
+        "v4_lut33_max_adu": 1.08,
+        "v5_lut33_max_adu": 0.41
+      }
+    },
+    "kodak_gold_200": {
+      "gray_256": {
+        "v4_analytic_max_adu": 2.41,
+        "v5_analytic_max_adu": 1.52,
+        "v4_lut33_max_adu": 1.75,
+        "v5_lut33_max_adu": 1.5
+      },
+      "pure_red_256": {
+        "v4_analytic_max_adu": 7.11,
+        "v5_analytic_max_adu": 2.51,
+        "v4_lut33_max_adu": 3.12,
+        "v5_lut33_max_adu": 2.53
+      },
+      "pure_blue_256": {
+        "v4_analytic_max_adu": 2.82,
+        "v5_analytic_max_adu": 1.37,
+        "v4_lut33_max_adu": 1.9,
+        "v5_lut33_max_adu": 1.27
+      },
+      "deep_sky_256": {
+        "v4_analytic_max_adu": 3.45,
+        "v5_analytic_max_adu": 3.13,
+        "v4_lut33_max_adu": 2.28,
+        "v5_lut33_max_adu": 2.03
+      },
+      "blue_to_white_sky": {
+        "v4_analytic_max_adu": 0.71,
+        "v5_analytic_max_adu": 0.68,
+        "v4_lut33_max_adu": 0.77,
+        "v5_lut33_max_adu": 0.73
+      },
+      "neon_red_to_blk_sat": {
+        "v4_analytic_max_adu": 0.38,
+        "v5_analytic_max_adu": 0.36,
+        "v4_lut33_max_adu": 0.41,
+        "v5_lut33_max_adu": 0.36
+      }
+    }
+  },
+  "arm64_nv16_full_pipeline_banding": {
+    "cs800t_night": {
+      "gray": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 3,
+          "shadow_inversions_lt_m15": 2,
+          "shadow_inversions_lt_m25": 1
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 5.0,
+          "p99_step_adu": 4.0,
+          "jumps_ge_4": 8,
+          "shadow_inversions_lt_m15": 0,
+          "shadow_inversions_lt_m25": 0
+        }
+      },
+      "blue_to_white_sky": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 25.0,
+          "p99_step_adu": 16.9,
+          "jumps_ge_4": 53,
+          "shadow_inversions_lt_m15": 40,
+          "shadow_inversions_lt_m25": 19
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 13.0,
+          "p99_step_adu": 8.0,
+          "jumps_ge_4": 34,
+          "shadow_inversions_lt_m15": 40,
+          "shadow_inversions_lt_m25": 21
+        }
+      },
+      "pure_blue": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 6.0,
+          "p99_step_adu": 5.0,
+          "jumps_ge_4": 9,
+          "shadow_inversions_lt_m15": 5,
+          "shadow_inversions_lt_m25": 2
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 5.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 2,
+          "shadow_inversions_lt_m15": 2,
+          "shadow_inversions_lt_m25": 1
+        }
+      },
+      "neon_red_to_blk_sat": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 5.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 5,
+          "shadow_inversions_lt_m15": 4,
+          "shadow_inversions_lt_m25": 2
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 3.0,
+          "p99_step_adu": 2.0,
+          "jumps_ge_4": 0,
+          "shadow_inversions_lt_m15": 2,
+          "shadow_inversions_lt_m25": 0
+        }
+      }
+    },
+    "cs800t_night_directneg": {
+      "gray": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 3,
+          "shadow_inversions_lt_m15": 2,
+          "shadow_inversions_lt_m25": 1
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 5.0,
+          "p99_step_adu": 3.9,
+          "jumps_ge_4": 6,
+          "shadow_inversions_lt_m15": 11,
+          "shadow_inversions_lt_m25": 0
+        }
+      },
+      "blue_to_white_sky": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 25.0,
+          "p99_step_adu": 16.9,
+          "jumps_ge_4": 53,
+          "shadow_inversions_lt_m15": 40,
+          "shadow_inversions_lt_m25": 19
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 4.0,
+          "jumps_ge_4": 9,
+          "shadow_inversions_lt_m15": 20,
+          "shadow_inversions_lt_m25": 9
+        }
+      },
+      "pure_blue": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 6.0,
+          "p99_step_adu": 5.0,
+          "jumps_ge_4": 9,
+          "shadow_inversions_lt_m15": 5,
+          "shadow_inversions_lt_m25": 2
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 5.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 3,
+          "shadow_inversions_lt_m15": 0,
+          "shadow_inversions_lt_m25": 0
+        }
+      },
+      "neon_red_to_blk_sat": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 5.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 5,
+          "shadow_inversions_lt_m15": 4,
+          "shadow_inversions_lt_m25": 2
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 3.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 0,
+          "shadow_inversions_lt_m15": 0,
+          "shadow_inversions_lt_m25": 0
+        }
+      }
+    },
+    "vision3_500t_night": {
+      "gray": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 4.0,
+          "jumps_ge_4": 7,
+          "shadow_inversions_lt_m15": 3,
+          "shadow_inversions_lt_m25": 0
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 4,
+          "shadow_inversions_lt_m15": 7,
+          "shadow_inversions_lt_m25": 0
+        }
+      },
+      "blue_to_white_sky": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 25.0,
+          "p99_step_adu": 14.0,
+          "jumps_ge_4": 48,
+          "shadow_inversions_lt_m15": 37,
+          "shadow_inversions_lt_m25": 27
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 8.0,
+          "p99_step_adu": 7.0,
+          "jumps_ge_4": 37,
+          "shadow_inversions_lt_m15": 35,
+          "shadow_inversions_lt_m25": 22
+        }
+      },
+      "pure_blue": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 1,
+          "shadow_inversions_lt_m15": 0,
+          "shadow_inversions_lt_m25": 0
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 1,
+          "shadow_inversions_lt_m15": 0,
+          "shadow_inversions_lt_m25": 0
+        }
+      },
+      "neon_red_to_blk_sat": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 9.0,
+          "p99_step_adu": 2.0,
+          "jumps_ge_4": 2,
+          "shadow_inversions_lt_m15": 1,
+          "shadow_inversions_lt_m25": 0
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 2.0,
+          "p99_step_adu": 2.0,
+          "jumps_ge_4": 0,
+          "shadow_inversions_lt_m15": 2,
+          "shadow_inversions_lt_m25": 0
+        }
+      }
+    },
+    "vision3_250d": {
+      "gray": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 5,
+          "shadow_inversions_lt_m15": 4,
+          "shadow_inversions_lt_m25": 0
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 4.0,
+          "jumps_ge_4": 11,
+          "shadow_inversions_lt_m15": 3,
+          "shadow_inversions_lt_m25": 0
+        }
+      },
+      "blue_to_white_sky": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 24.0,
+          "p99_step_adu": 16.0,
+          "jumps_ge_4": 47,
+          "shadow_inversions_lt_m15": 40,
+          "shadow_inversions_lt_m25": 18
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 8.0,
+          "p99_step_adu": 6.0,
+          "jumps_ge_4": 31,
+          "shadow_inversions_lt_m15": 38,
+          "shadow_inversions_lt_m25": 23
+        }
+      },
+      "pure_blue": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 5.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 1,
+          "shadow_inversions_lt_m15": 0,
+          "shadow_inversions_lt_m25": 0
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 3.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 0,
+          "shadow_inversions_lt_m15": 1,
+          "shadow_inversions_lt_m25": 0
+        }
+      },
+      "neon_red_to_blk_sat": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 8.0,
+          "p99_step_adu": 2.0,
+          "jumps_ge_4": 3,
+          "shadow_inversions_lt_m15": 1,
+          "shadow_inversions_lt_m25": 0
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 3.0,
+          "p99_step_adu": 2.0,
+          "jumps_ge_4": 0,
+          "shadow_inversions_lt_m15": 1,
+          "shadow_inversions_lt_m25": 0
+        }
+      }
+    },
+    "kodak_gold_200": {
+      "gray": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 2,
+          "shadow_inversions_lt_m15": 2,
+          "shadow_inversions_lt_m25": 0
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 3.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 0,
+          "shadow_inversions_lt_m15": 2,
+          "shadow_inversions_lt_m25": 0
+        }
+      },
+      "blue_to_white_sky": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 3.9,
+          "jumps_ge_4": 6,
+          "shadow_inversions_lt_m15": 18,
+          "shadow_inversions_lt_m25": 5
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 4.0,
+          "p99_step_adu": 3.0,
+          "jumps_ge_4": 3,
+          "shadow_inversions_lt_m15": 25,
+          "shadow_inversions_lt_m25": 7
+        }
+      },
+      "pure_blue": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 5.0,
+          "p99_step_adu": 4.0,
+          "jumps_ge_4": 13,
+          "shadow_inversions_lt_m15": 1,
+          "shadow_inversions_lt_m25": 0
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 5.0,
+          "p99_step_adu": 4.0,
+          "jumps_ge_4": 8,
+          "shadow_inversions_lt_m15": 0,
+          "shadow_inversions_lt_m25": 0
+        }
+      },
+      "neon_red_to_blk_sat": {
+        "v4_lut_hal_v3": {
+          "max_step_adu": 3.0,
+          "p99_step_adu": 2.9,
+          "jumps_ge_4": 0,
+          "shadow_inversions_lt_m15": 1,
+          "shadow_inversions_lt_m25": 0
+        },
+        "v5_lut_hal_v4": {
+          "max_step_adu": 3.0,
+          "p99_step_adu": 2.0,
+          "jumps_ge_4": 0,
+          "shadow_inversions_lt_m15": 1,
+          "shadow_inversions_lt_m25": 0
+        }
+      }
+    }
+  }
+}

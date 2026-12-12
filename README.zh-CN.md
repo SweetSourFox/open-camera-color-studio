@@ -1,21 +1,50 @@
 # Open Camera Color Studio
 
-[English](README.md) | **简体中文** · [更新日志 (`v3.0.0`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
+[English](README.md) | **简体中文** · [更新日志 (`v3.1.0`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.0.0-brightgreen.svg)](CHANGELOG.md)
-[![Spectral Film V4](https://img.shields.io/badge/Spectral_Film_V4-38--Band_官方物性_%2F_15_预设-orange.svg)](presets/spectral-film-v4/)
-[![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-原厂固件免改直用-purple.svg)](presets/spectral-film-v4/presets/)
+[![Release](https://img.shields.io/badge/Release-v3.1.0-brightgreen.svg)](CHANGELOG.md)
+[![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-去色彩断层_%2B_直出原片负片-orange.svg)](presets/spectral-film-v5/)
+[![Halation V4](https://img.shields.io/badge/Z8_Halation_V4-未过曝连续光晕-red.svg)](z8-firmware/halation-v4/)
+[![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-原厂固件免改直用-purple.svg)](presets/spectral-film-v5/presets/)
 
-**100% 纯净 MIT 许可 · 跨品牌相机 3D LUT 色彩校准器 · 通用尼康灵活优化校准 `.NP3` (`0310`) 工作台 · V4 38 波段官方物性表胶片复刻套件（7 片种 / 15 预设）· 净室版双通道光谱红晕 C 参考内核（`z8_halation_v3.h`）· 实测颗粒 NPS 合成工具**
+**100% 纯净 MIT 许可 · 跨品牌相机 3D LUT 色彩校准器 · 通用尼康灵活优化校准 `.NP3` (`0310`) 工作台 · V5 抗色彩断层 38 波段胶片与直出原片套件（17 预设）· 净室版连续光学红晕 C 参考内核（`z8_halation_v4.h`）· 实测颗粒 NPS 合成工具**
 
-> **原厂固件零修改直用**：直接把任意 `.NP3`（`0310`）文件复制进存储卡 `NIKON/CUSTOMPC/` 目录，即可用于**尼康 EXPEED 7 原厂固件机身**（`Z6III`、`Z8 C3.00+`、`Z9 C5.10+`、`Zf C2.00+`、`Z50II`、`Z5II`、`ZR`）及 **Nikon NX Studio 1.7.0+**；也可将任意 `33³ .cube` 3D LUT 直接导入 DaVinci Resolve、Lightroom、Capture One 或其他品牌无反相机的机内实时 LUT。
+> **真机验证说明（`physical_camera_verified = false`）**：所有固件光晕/LUT 执行、45.7 MP 机内 SOOC NV16 渲染与取景模拟均在 `qemu-aarch64` 用户态及 `z8-qemu` 全系统仿真环境中完成，当前未连接物理尼康 Z8 机身实测。
+>
+> **原厂固件零修改直用**：直接把任意 `.NP3`（`0310`）文件复制进存储卡 `NIKON/CUSTOMPC/` 目录，即可用于**尼康 EXPEED 7 原厂固件机身**（`Z6III`、`Z8 C3.00+`、`Z9 C5.10+`、`Zf C2.00+`、`Z50II`、`Z5II`、`ZR`）及 **Nikon NX Studio 1.7.0+**；也可将任意 `33³ .cube` 3D LUT 导入达芬奇、Lightroom、Capture One 等工具。*（若往 Z8 扩展存储卡导入 `.cube`，请使用 `z8-firmware/tools/import_luts_to_card.py` 将文件名主干控制在 `26` 字符以内。）*
 
 ---
 
-## 可视化效果实拍与物理验证展示（`v3.0.0`）
+## 可视化效果实拍与物理验证展示（`v3.1.0`）
 
-### 0. V4 (`v3.0.0`) 重磅升级：公开胶片官方物性数据表全面核对与 38 波段实测引擎（`presets/spectral-film-v4/`）
+### 0A. V5 (`v3.1.0`) 核心更新：彻底消除色彩断层、连续非过曝红晕 V4 与直出版原片预设（`presets/spectral-film-v5/`）
+
+1. **色彩断层（Color Banding）三层物理根因定位与消除（`presets/spectral-film-v5/`）**：
+   - **修复 Kodak `2383` 超色域负值 `x^0.26` 导数奇点**：V4 将投射到 sRGB 色域外的负值线性分量（`lin_raw < 0`）直接硬截断在 `1e-12`，再送入 `(.)^(1/1.74)` 与 `linear_to_srgb` 幂函数，导致斜率在零点处发散（高饱和天空/霓虹出现 `9.17–23.43 ADU` 断层阶跃）。V5 引入 C-infinity `log-sum-exp` 线性色域柔性压缩与正下限（`margin=0.018, soft_floor=0.0055`），使 `blue_to_white_sky` 从 **`23.43 → 2.54 ADU`**（降低 `9.2×`）、`pure_blue` 从 **`22.02 → 0.95 ADU`**（`23.1×`）、`neon_red_to_blk_sat` 从 **`7.75 → 0.47 ADU`**（`16.3×`）。
+   - **修复暗部高饱和 Jakob–Hanika 同色异谱跳变**：在 `upsample_srgb_to_spectrum()` 中加入暗部自适应 Tikhonov 正则项（`reg_vec = 2e-6 * exp(-y_init / 0.025) + 1e-8`），消除深暗纯红的红外长波端数值振荡（`Vision3_250D_DirectNeg` `red_neon`: `6.59 → 1.91 ADU`）。
+   - **ARM64 4:2:2 NV16 固件实际表现**：在 `qemu-aarch64` 调用原厂 `jpeg_cube_row_neon` 4:2:2 定点链路时，`blue_to_white_sky` 最大阶跃从 **`25.00 ADU`（V4+HalV3）降至 `13.00 ADU`（`V5 2383`），并在 `CS800T DirectNeg` 与 `Kodak Gold 200` 上降至 `4.00 ADU`**；光滑灰阶宏反转归零（`shadow_inversions_lt_m25 = 0`）。
+
+2. **连续非过曝光学红晕 V4（`z8-firmware/halation-v4/z8_halation_v4.h`）**：
+   - **消除 V3 暗部 LUT 反转**：以严格单调 256 项 BT.601 sRGB-to-Linear Q16 查找表 + 增量式 YCbCr（ΔY/ΔCb/ΔCr）输出 + **4×4 Bayer sub-LSB 有序抖动**替代 V3 分段 LUT 近似（`gray max_step_adu`: `10.0 → 3.0 ADU`，`shadow_inversions`: `1 → 0`）。
+   - **未过曝高亮区连续触发（`sRGB ~130–255`）**：在保留极亮过曝高光二次散射的同时，新增线性光第一区连续散射项（白灯边缘实测：**`sRGB 150` `+7.45 ADU`、`sRGB 175` `+10.67 ADU`、`sRGB 200` `+13.89 ADU`、`sRGB 225` `+20.48 ADU`、`sRGB 255` `+38.45 ADU`**；V3 在 `150/175/200` 处全为 `0.00 ADU`）；同时通过 **100% 局部平坦背景自减** 将大面积均匀 `sRGB 180` 亮面偏色彻底抑制为 **`[0.0, 0.0, 0.0] ADU`**，并保持 `100%` 纯蓝抑制。
+
+3. **新增直出版原始胶片负片风格套件（`presets-direct-negative/`, 共 5 套预设）**：
+   - 绕过 Kodak `2383` 剧场正片印片的高反差（`gamma ~ 4.45`）与暗部绿青偏色，基于中性窄带 RGB LED 扫描反演直出原片负片宽容度（覆盖 `CS800T Night/Day`、`Vision3 500T 5219 Night/Day`、`Vision3 250D 5207`），`sRGB 0.20` 暗部亮度从 `0.059–0.118` 开放至 **`0.254–0.346`**（**`2.93×–4.34×`** 暗部层次找回）。
+
+| V4+HalV3 vs V5+HalV4 抗断层验证对比（ARM64 NV16 光滑梯度 + 45.7 MP 实拍逆光亭台实测局部） |
+| :---: |
+| ![V5 抗断层验证图](docs/images/v5-banding-elimination-proof.jpg) |
+| **Halation V4 连续非过曝曝光阶梯（`sRGB 150..255`）、`[0.0, 0.0, 0.0]` 平坦场零偏色控制与 45.7 MP 实拍细节** |
+| ![Halation V4 曝光阶梯对比图](docs/images/v5-halation-v4-exposure-ladder.jpg) |
+| **Kodak `2383` 印片风 vs 直出原始负片（`presets-direct-negative/`，45.7 MP ARM64 SOOC）** |
+| ![2383 印片 vs 直出原片对比图](docs/images/v5-2383-vs-direct-negative.jpg) |
+| **45.7 MP 实拍夜景/日光原片局部展示与 `z8-qemu` 双方案实时取景模拟截图** |
+| ![V5 45.7MP 实拍与 z8-qemu 实时取景对比](docs/images/v5-real-45mp-sooc-showcase.jpg) |
+
+---
+
+### 0B. V4 (`v3.0.0`)：公开胶片官方物性数据表全面核对与 38 波段引擎（`presets/spectral-film-v4/`）
 针对早期自翻拍样本校准出的全部预设，使用**各厂家公开发布的官方技术数据表（38 波段 `380–750 nm`）**进行了系统核对，结合真实光学摄影镜头镀膜 UV 截止滤波（`T_LENS_UV`, `415 nm`）重构：
 
 - **Kodak `H-1-5219t`、`H-1-5207t`、`E-7022` (Gold 200)、`E-4050` (Portra 400)、`H-1-2383t` 正片**：修正 V3 中 `2383` 印片红敏峰值（`650 nm → 693.7 nm`, `R² = 0.072 → 1.0`）与绿敏窄峰（`FWHM 50 → 10 nm`）、`5219` 青色染料主峰（`655 → 684.7 nm`）、`Gold 200` 窄带感色峰（`FWHM 32/31 nm`, `R² = 0.699 → 1.0`）、`Portra 400` 超宽蓝宽容度（`Dspan_B = 2.18`）与肤色匹配斜率（`[0.545, 0.553]`），以及 `5207` `stops → log10(H)` 单位换算修正。
