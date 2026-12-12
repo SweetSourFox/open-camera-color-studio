@@ -2,6 +2,16 @@
 
 All notable releases of **Open Camera Color Studio** (100% Pure MIT) are documented in this file.
 
+## [`v3.2.1`] - 2026-12-12
+
+### Added & Fixed
+- **Halation V5.1 Hotfix (`z8-firmware/halation-v5/z8_halation_v5.h`) — Cool-White 6000K Streetlamp Crimson TIR & Blue LED Sign Preservation**:
+  - **Root-Cause Fix for Missing Red Halation Around Cool-White Streetlamps**: Cool-white 6000K LED streetlamps (`tainan_street` `(5116, 1588)`) cast a strong camera-lens blue flare veil (`B - R ≈ +45 to +59 ADU`) that masked purely additive red halation. Added point-contrast- (`add_r > 2 * amb_r`) and neutral-veil-gated (`lb < 4 * lg`) **Red→Blue/Green DIR interimage inhibition** (`dir_b_q8 <= 176/256`, `dir_g_q8 = 0.55 * dir_b_q8`) paired with tightened `CS800T` green scatter (`gain_g_q8 = 40`, `rg_bleed_q8 = 8`) and `340,000U` cubic super-white flux recovery (`wr_p0 = {120, 104, 32}`, `r2 = 3U`).
+  - **Verified on 45.7 MP *Tainan Night* & *Veggie Galaxy***:
+    - Tainan circled streetlamp `(5116, 1588)` at `r=70 px`: switches from cold blue veil to genuine crimson halo (`HalV5.1 R-B = +44.5 ADU`, `DirectNeg OUT R-B = +57.2 ADU`; `r=90 px`: `OUT R-B = +29.0 ADU`).
+    - Saturated cobalt-blue `"上琳媽媽"` LED sign (`lb >= 4*lg`): `veil_w = 0`, preserving pure blue (`B_shift = +0.32 ADU`).
+    - Smooth gray ramp improves further to `max_step_adu = 1.0 ADU`, `shadow_inversions = 0`; `4K 8×8` micro-light achieves `41.0 ADU` max (`30.60 ADU` mean); `veggie_galaxy` circled lights bloom `+134 / +144 / +184 / +159 ADU` (`p999`).
+
 ## [`v3.2.0`] - 2026-12-12
 
 ### Added & Fixed

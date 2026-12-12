@@ -1,15 +1,15 @@
 # Open Camera Color Studio
 
-**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.2.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
+**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.2.1`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.2.0-brightgreen.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v3.2.1-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-Anti--Banding_%2B_Direct--Negative-orange.svg)](presets/spectral-film-v5/)
-[![Halation V5](https://img.shields.io/badge/Z8_Halation_V5-3--Regime_Point_TIR-red.svg)](z8-firmware/halation-v5/)
+[![Halation V5.1](https://img.shields.io/badge/Z8_Halation_V5.1-Super--White_TIR_%2B_DIR-red.svg)](z8-firmware/halation-v5/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-Shadow--Weighted_11.5x-blue.svg)](z8-firmware/film-grain-v2/)
 [![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-Zero_Firmware_Mod-purple.svg)](presets/spectral-film-v5/presets/)
 
-**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Clean-Room Point-Source TIR Halation V5 (`z8_halation_v5.h`), and Shadow-Weighted Negative Film Grain V2 (`z8_film_grain_v2.h`)**
+**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Clean-Room Point-Source TIR Halation V5.1 (`z8_halation_v5.h`), and Shadow-Weighted Negative Film Grain V2 (`z8_film_grain_v2.h`)**
 
 > **Physical Hardware Status (`physical_camera_verified = false`)**: Firmware halation/grain/LUT integration, 45.7 MP SOOC NV16 renders, and live-view sessions were verified under `qemu-aarch64` user-mode and `z8-qemu` full-system emulation (no physical Nikon Z8 camera is attached).
 >
@@ -17,23 +17,23 @@
 
 ---
 
-## Visual Showcase & Physical Verification (`v3.2.0`)
+## Visual Showcase & Physical Verification (`v3.2.1`)
 
-### 0. What's New in V6 (`v3.2.0`): Point-Source TIR Halation V5 & Shadow-Weighted Film Grain V2
+### 0. What's New in V6 / V6.1 (`v3.2.1`): Point-Source TIR + DIR Halation V5.1 & Shadow-Weighted Film Grain V2
 
-1. **V5 Micro-Point-Source Super-White TIR Halation (`z8-firmware/halation-v5/z8_halation_v5.h`)**:
-   - **Solves Micro-Light Dilution & Highlight Clipping**: Increases Red halation resolution to `480×320` (`2.1×` finer block area within `512 KiB`), adds **peak-preserving sparse point-source downsampling**, and recovers **3-regime cubic super-white specular flux** (`sRGB 228–255`) while subtracting 100% flat-field self-scatter (`flat sRGB 180` = **`[0.0, 0.0, 0.0] ADU`**, pure Blue = **`[0.0, 0.0, 0.0]`**, `>99%` Cyan rejection).
-   - **Verified on 4K Micro-Lights & Full-Res 45.7 MP Scenes**: An `8×8 px` micro-bulb on a 4K canvas jumps from `5.0 → 39.0 ADU` max (`1.17 → 16.98 ADU` mean); in `veggie_galaxy`, streetlamps bloom `+24 → +89 ADU`, fairy-light bulbs `+14 → +84 ADU`, and clipped window fixtures `+53 → +119 ADU` / `+44 → +104 ADU`.
+1. **V5.1 Micro-Point-Source Super-White TIR & Neutral-Veil DIR Halation (`z8-firmware/halation-v5/z8_halation_v5.h`)**:
+   - **Solves Micro-Light Dilution, Highlight Clipping & Cool-White 6000K Streetlamp Blue Veils**: Increases Red halation resolution to `480×320` (`2.1×` finer block area within `512 KiB`), adds **peak-preserving sparse point-source downsampling**, **3-regime cubic super-white flux recovery (`sRGB 230–255`)**, and **point-contrast + neutral-veil-gated (`lb < 4*lg`) Red→Blue/Green DIR interimage inhibition** to replace digital lens blue flare around cool-white streetlamps with true crimson halation while protecting saturated cobalt-blue signs (`B_shift = +0.32 ADU`).
+   - **Verified on 4K Micro-Lights & Full-Res 45.7 MP Scenes**: An `8×8 px` micro-bulb on a 4K canvas jumps from `5.0 → 41.0 ADU` max (`1.17 → 30.60 ADU` mean); `veggie_galaxy` circled lights bloom `+134 / +144 / +184 / +159 ADU` (`p999`); Tainan cool-white LED streetlamp `(5116,1588)` turns from cold blue veil into crimson TIR (`r=70 px`: `HalV5.1 R-B = +44.5 ADU`, `DirectNeg OUT R-B = +57.2 ADU`; `r=90 px`: `+29.0 ADU`); smooth gray ramp holds `max_step = 1.0 ADU` (`shadow_inversions = 0`); `flat sRGB 180` = **`[0.0, 0.0, 0.0] ADU`**; pure Blue = **`[0.0, 0.0, 0.0]`**.
 
 2. **V2 Shadow-Weighted Color Negative Film Grain (`z8-firmware/film-grain-v2/z8_film_grain_v2.h`)**:
    - **Fixes Inverted Digital-Like Highlight Grain**: Real color negatives exhibit prominent granularity in **thin underexposed shadows** (amplified by scanner/print gain) and smooth, visually masked dye clouds in **dense highlights** — the opposite of stock `ZFG1` linear grain (`~6.8 ADU` even in `Y=170..220` highlights).
    - **Measured Luminance Profile (`str=4, sz=2`)**: Shadow (`Y=20–65`) mean `std = 5.88 ADU` vs Highlight (`Y=170–240`) **`0.51 ADU`** (**`11.49×` shadow-to-highlight ratio**), with prime `83×83` per-tile anti-tiling and shadow-only CMY dye chroma (`Y < 160`).
 
-| `veggie_galaxy` Full-Frame Upgrade: V5 (`HalV4 + Stock ZFG1`) vs V6 (`HalV5 + Shadow-Weighted NegGrain V2`) |
+| `veggie_galaxy` Full-Frame Upgrade: V5 (`HalV4 + Stock ZFG1`) vs V6.1 (`HalV5.1 + Shadow-Weighted NegGrain V2`) |
 | :---: |
 | ![V6 Full-Frame veggie_galaxy Before vs After](docs/images/v6-veggie-galaxy-fullframe-compare.jpg) |
-| **1:1 Crops of All 4 Night Lights (Streetlamp, Fairy-Light Orb, Window Fixtures) + Cobalt-Blue LED Rejection** |
-| ![Halation V5 4-Lights 1:1 Proof](docs/images/v6-four-circled-lights-halation-proof.jpg) |
+| **1:1 Crops of All 4 VeggieGalaxy Lights + Tainan Cool-White Streetlamp + Cobalt-Blue Sign Control** |
+| ![Halation V5.1 Lights 1:1 Proof](docs/images/v6-four-circled-lights-halation-proof.jpg) |
 | **Color Negative Grain Luminance Curve & 1:1 Shadow vs Bright Barrier Crops (`11.49×` Shadow/Highlight Ratio)** |
 | ![NegGrain V2 Shadow vs Highlight Proof](docs/images/v6-shadow-weighted-grain-v2-proof.jpg) |
 

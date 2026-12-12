@@ -348,14 +348,14 @@ static inline hz5_u32 hz5_eval_hal_driver_v5(hz5_u32 drv_q16, hz5_u32 knee_lo_q1
     }
     hz5_u32 sup = 0U;
     if (drv_q16 > knee_sup_q16 && sup_boost_q16 > 0U) {
-        /* Near-clipped highlights (sRGB 228..255): smooth cubic specular flux recovery */
+        /* Near-clipped highlights (sRGB 231..255): smooth cubic super-white flux recovery */
         hz5_u32 u = ((drv_q16 - knee_sup_q16) * 256U) / (65535U - knee_sup_q16 + 1U);
         if (u > 256U) u = 256U;
         hz5_u32 u3 = (u * u * u) >> 16; /* 0..256 */
         sup = (u3 * sup_boost_q16) >> 8;
     }
     hz5_u32 tot = cont + extra + sup;
-    return (tot > 260000U) ? 260000U : tot;
+    return (tot > 620000U) ? 620000U : tot;
 }
 
 static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
@@ -397,20 +397,20 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
     const hz5_u32 knee_lo_r = 6500U;
     const hz5_u32 knee_hi_r = 38000U;
     const hz5_u32 inv_span_hi_r = 2440U;
-    const hz5_u32 knee_sup_r = 49500U;  /* ~sRGB 228 */
+    const hz5_u32 knee_sup_r = 50500U;  /* ~sRGB 230 */
     static const hz5_u32 slope_cont_r[4] = { 0U, 17000U, 26500U, 35000U };
-    static const hz5_u32 bquad_hi_r[4]   = { 0U, 32000U, 45000U, 58000U };
-    static const hz5_u32 sup_boost_r[4]  = { 0U, 72000U, 115000U, 148000U };
+    static const hz5_u32 bquad_hi_r[4]   = { 0U, 36000U, 52000U, 64000U };
+    static const hz5_u32 sup_boost_r[4]  = { 0U, 200000U, 340000U, 440000U };
 
-    const hz5_u32 knee_lo_g = 14000U;
-    const hz5_u32 knee_hi_g = 46000U;
-    const hz5_u32 inv_span_hi_g = 3435U;
-    const hz5_u32 knee_sup_g = 52000U;
-    static const hz5_u32 slope_cont_g[4] = { 0U, 9500U, 14500U, 19500U };
-    static const hz5_u32 bquad_hi_g[4]   = { 0U, 22000U, 30000U, 38000U };
-    static const hz5_u32 sup_boost_g[4]  = { 0U, 22000U, 36000U, 48000U };
+    const hz5_u32 knee_lo_g = 15000U;
+    const hz5_u32 knee_hi_g = 47000U;
+    const hz5_u32 inv_span_hi_g = 3620U;
+    const hz5_u32 knee_sup_g = 55000U;
+    static const hz5_u32 slope_cont_g[4] = { 0U, 7000U, 10500U, 14000U };
+    static const hz5_u32 bquad_hi_g[4]   = { 0U, 12000U, 18000U, 24000U };
+    static const hz5_u32 sup_boost_g[4]  = { 0U, 0U, 0U, 0U };
 
-    static const hz5_u32 k_lvl[4] = { 0U, 640U, 1220U, 1740U };
+    static const hz5_u32 k_lvl[4] = { 0U, 720U, 1360U, 1920U };
     const hz5_u32 scr = slope_cont_r[level];
     const hz5_u32 bqr = bquad_hi_r[level];
     const hz5_u32 spr = sup_boost_r[level];
@@ -418,7 +418,7 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
     const hz5_u32 bqg = bquad_hi_g[level];
     const hz5_u32 spg = sup_boost_g[level];
 
-    /* Stage 1: Full-area integration for Red (b x b -> grid_r >> 2) and Green (2b x 2b -> grid_g >> 1) */
+    /* Stage 1: Full-area integration for Red (b x b -> grid_r >> 4 for 16x super-white headroom) */
     for (hz5_u32 gy1 = 0; gy1 < gh1; ++gy1) {
         for (hz5_u32 gx1 = 0; gx1 < gws1; ++gx1) ws->acc_g[gx1] = 0U;
 
@@ -457,9 +457,9 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
                         hz5_u32 ehal_g = hz5_eval_hal_driver_v5(l_grn_drv, knee_lo_g, scg, knee_hi_g, inv_span_hi_g, bqg, knee_sup_g, spg);
 
                         hz5_u32 gx = (x + k) / b;
-                        hz5_u16 er_q14 = (hz5_u16)(ehal_r >> 2); /* 0..65000 */
-                        ws->acc_r[gx] += (hz5_u32)er_q14;
-                        if (er_q14 > ws->max_r[gx]) ws->max_r[gx] = er_q14;
+                        hz5_u16 er_q12 = (hz5_u16)(ehal_r >> 4); /* 0..38750 */
+                        ws->acc_r[gx] += (hz5_u32)er_q12;
+                        if (er_q12 > ws->max_r[gx]) ws->max_r[gx] = er_q12;
                         if (l_red_drv >= 48000U) ws->hicnt_r[gx]++;
 
                         ws->acc_g[gx >> 1] += (ehal_g >> 1);
@@ -504,29 +504,29 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
     }
 
     /* Stage 2: Bimodal Film TIR + Multi-Bounce Asymmetric Pyramid */
-    static const hz5_u8 wr_p0[3] = { 108U, 96U, 52U };  /* ~42% tight TIR corona, ~38% mid TIR, ~20% wide veil */
+    static const hz5_u8 wr_p0[3] = { 120U, 104U, 32U };  /* crisp 8x8 inner peak + 126px TIR corona */
     static const hz5_u8 wg_p0[2] = { 216U, 40U };
-    static const hz5_u8 wr_p1[3] = { 120U, 92U, 44U };
+    static const hz5_u8 wr_p1[3] = { 132U, 90U, 34U };
     static const hz5_u8 wg_p1[2] = { 200U, 56U };
 
     hz5_u32 kq = k_lvl[level];
     hz5_u32 gain_r_q8 = (profile == 0U) ? 256U : 240U;
-    hz5_u32 gain_g_q8 = (profile == 0U) ? 116U : 156U;
+    hz5_u32 gain_g_q8 = (profile == 0U) ? 40U : 128U;
     hz5_u32 kg_r_base_q12 = (kq * gain_r_q8 + 128U) >> 8;
     hz5_u32 kg_g_base_q12 = (kq * gain_g_q8 + 128U) >> 8;
-    /* Compensate for >>2 (x4) on grid_r and >>1 (x2) on grid_g: clamp <= 65535 in Q16 */
-    hz5_u32 kg_r_pyr_q12 = kg_r_base_q12 << 2;
+    /* grid_r stores >>4: pyramid scales <<1 (zero uint16 overflow), Stage 3 shifts <<3 to restore exact flux */
+    hz5_u32 kg_r_pyr_q12 = kg_r_base_q12 << 1;
     hz5_u32 kg_g_pyr_q12 = kg_g_base_q12 << 1;
     hz5_u32 rg_bleed_q8;
 
     if (profile == 0U) {
-        hz5_build_red_pyramid_v5(ws, ws->grid_r, 1U, 3U, 6U, wr_p0, kg_r_pyr_q12);
+        hz5_build_red_pyramid_v5(ws, ws->grid_r, 2U, 3U, 6U, wr_p0, kg_r_pyr_q12);
         hz5_build_green_pyramid_v5(ws, ws->grid_g, 1U, 2U, wg_p0, kg_g_pyr_q12);
-        rg_bleed_q8 = 20U; /* ~7.8% crimson-orange core overlap */
+        rg_bleed_q8 = 8U; /* ~3.1% crisp crimson-red TIR selectivity */
     } else {
-        hz5_build_red_pyramid_v5(ws, ws->grid_r, 1U, 3U, 5U, wr_p1, kg_r_pyr_q12);
+        hz5_build_red_pyramid_v5(ws, ws->grid_r, 2U, 3U, 5U, wr_p1, kg_r_pyr_q12);
         hz5_build_green_pyramid_v5(ws, ws->grid_g, 1U, 2U, wg_p1, kg_g_pyr_q12);
-        rg_bleed_q8 = 38U; /* ~14.8% amber-orange */
+        rg_bleed_q8 = 32U; /* ~12.5% amber-orange */
     }
 
     /* Stage 3: Independent R/G Bilinear Upsample + Ambient Cancellation + Delta-Additive YCbCr */
@@ -560,17 +560,19 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
         for (hz5_u32 x = 0; x < width; x += 2U) {
             hz5_s32 dr_add[2] = {0, 0};
             hz5_s32 dg_add[2] = {0, 0};
+            hz5_s32 db_add[2] = {0, 0};
             hz5_s32 cb_in = (hz5_s32)cr[x] - 128;
             hz5_s32 cr_in = (hz5_s32)cr[x + 1U] - 128;
             hz5_s32 dr = (359 * cr_in + 128) >> 8;
             hz5_s32 dg = -((88 * cb_in + 183 * cr_in + 128) >> 8);
+            hz5_s32 db = (454 * cb_in + 128) >> 8;
 
             for (hz5_u32 k = 0; k < 2U; ++k) {
                 hz5_u32 px = x + k;
                 hz5_u16 gxr = ws->gx_arr_r[px];
                 hz5_u16 gxrn = ((hz5_u32)gxr + 1U < gw) ? (hz5_u16)(gxr + 1U) : gxr;
                 hz5_u32 fxr = ws->fx_arr_r[px];
-                hz5_u32 add_r = (((256U - fxr) * ws->vrow_r[gxr] + fxr * ws->vrow_r[gxrn]) + 128U) >> 8;
+                hz5_u32 add_r = ((((256U - fxr) * ws->vrow_r[gxr] + fxr * ws->vrow_r[gxrn]) + 128U) >> 8) << 3;
 
                 hz5_u16 gxg = ws->gx_arr_g[px];
                 hz5_u16 gxgn = ((hz5_u32)gxg + 1U < gw1) ? (hz5_u16)(gxg + 1U) : gxg;
@@ -582,52 +584,91 @@ static int z8_halation_v5_apply(hz5_u8 *y_plane, hz5_u8 *uv_plane,
                 hz5_s32 Y = (hz5_s32)yr[px];
                 hz5_u8 sr0 = hz5_clamp_u8(Y + dr);
                 hz5_u8 sg0 = hz5_clamp_u8(Y + dg);
+                hz5_u8 sb0 = hz5_clamp_u8(Y + db);
                 hz5_u32 lr = hz5_lin_q16(sr0);
                 hz5_u32 lg = hz5_lin_q16(sg0);
+                hz5_u32 lb = hz5_lin_q16(sb0);
 
-                /* Cancel 100% of flat-field self-scatter (preserves 100% edge/point-source halo into darker regions) */
+                /* Cancel 100% of flat-field self-scatter (flat sRGB 180 & smooth highlights stay neutral) */
                 hz5_u32 l_red_drv = (236U * lr + 20U * lg + 128U) >> 8;
                 hz5_u32 l_grn_drv = (46U * lr + 210U * lg + 128U) >> 8;
                 hz5_u32 flat_px_r = hz5_eval_hal_driver_v5(l_red_drv, knee_lo_r, scr, knee_hi_r, inv_span_hi_r, bqr, knee_sup_r, spr);
                 hz5_u32 flat_px_g = hz5_eval_hal_driver_v5(l_grn_drv, knee_lo_g, scg, knee_hi_g, inv_span_hi_g, bqg, knee_sup_g, spg);
                 hz5_u32 amb_r = (hz5_u32)(((hz5_u64)flat_px_r * (hz5_u64)kg_r_base_q12 + 2048ULL) >> 12);
                 hz5_u32 amb_g = (hz5_u32)(((hz5_u64)flat_px_g * (hz5_u64)kg_g_base_q12 + 2048ULL) >> 12);
+                hz5_u32 amb_rg = amb_r + (amb_r >> 1);
+                hz5_u32 amb_gg = amb_g + (amb_g >> 1);
 
-                hz5_u32 ex_r = (add_r > amb_r) ? (add_r - amb_r) : 0U;
-                hz5_u32 ex_g = (add_g > amb_g) ? (add_g - amb_g) : 0U;
+                hz5_u32 ex_r = (add_r > amb_rg) ? (add_r - amb_rg) : 0U;
+                hz5_u32 ex_g = (add_g > amb_gg) ? (add_g - amb_gg) : 0U;
                 if (ex_r < 96U && ex_g < 96U) continue;
 
-                /* Highlight shoulder compression so deep crimson saturation persists even on warm walls */
                 hz5_u32 head_r = 65535U - ((lr * 115U) >> 8);
                 hz5_u32 eff_r = (hz5_u32)(((hz5_u64)ex_r * head_r + 32768ULL) >> 16);
                 hz5_u32 bleed_g = (ex_r * rg_bleed_q8 + 128U) >> 8;
                 hz5_u32 head_g = 65535U - ((lg * 115U) >> 8);
                 hz5_u32 eff_g = (hz5_u32)(((hz5_u64)(ex_g + bleed_g) * head_g + 32768ULL) >> 16);
 
+                /* Physical Red->Blue/Green DIR interimage inhibition inside strong red TIR halos:
+                 * - Point-contrast gated (add_r > 2 * amb_r): zero effect on smooth white ramps/clouds.
+                 * - Neutral-veil gated (veil_w): suppresses cool-white lens flare (lb/lg < 2) into
+                 *   pure crimson red while preserving saturated cobalt-blue LED/neon signs (lb >= 4*lg). */
+                hz5_u32 lb_out = lb;
+                hz5_u32 lg_base = lg;
+                if (ex_r > 1200U && add_r > (amb_r << 1)) {
+                    hz5_u32 lg_lo = lg + (lg >> 1); /* 1.5 * lg */
+                    hz5_u32 lg_hi = lg << 2;        /* 4.0 * lg */
+                    hz5_u32 veil_w = 256U;
+                    if (lb >= lg_hi) {
+                        veil_w = 0U;
+                    } else if (lb > lg_lo) {
+                        hz5_u32 span = lg_hi - lg_lo;
+                        veil_w = span ? (((lg_hi - lb) * 256U + (span >> 1)) / span) : 0U;
+                    }
+                    if (veil_w > 0U) {
+                        hz5_u32 dir_b_q8 = (ex_r - 1200U) >> 6;
+                        if (dir_b_q8 > 176U) dir_b_q8 = 176U;
+                        dir_b_q8 = (dir_b_q8 * veil_w + 128U) >> 8;
+                        lb_out = (lb * (256U - dir_b_q8) + 128U) >> 8;
+                        hz5_u32 dir_g_q8 = (dir_b_q8 * 140U + 128U) >> 8;
+                        lg_base = (lg * (256U - dir_g_q8) + 128U) >> 8;
+                    }
+                }
+
                 hz5_s32 bv = by_row[px & 3U];
                 hz5_u32 r_step = (sr0 < 255U) ? (hz5_u32)(g_v5_srgb_to_lin_q16[sr0 + 1U] - lr) : 600U;
                 hz5_u32 g_step = (sg0 < 255U) ? (hz5_u32)(g_v5_srgb_to_lin_q16[sg0 + 1U] - lg) : 600U;
+                hz5_u32 b_step = (sb0 > 0U) ? (hz5_u32)(lb - g_v5_srgb_to_lin_q16[sb0 - 1U]) : 600U;
                 hz5_u8 sr_new = hz5_srgb_u8_dither(lr + eff_r, bv, (eff_r >= 96U) && (eff_r >= (r_step + (r_step >> 1))));
-                hz5_u8 sg_new = hz5_srgb_u8_dither(lg + eff_g, bv, (eff_g >= 96U) && (eff_g >= (g_step + (g_step >> 1))));
+                hz5_u32 lg_target = lg_base + eff_g;
+                hz5_u32 dg_abs = (lg_target > lg) ? (lg_target - lg) : (lg - lg_target);
+                hz5_u8 sg_new = hz5_srgb_u8_dither(lg_target, bv, (dg_abs >= 96U) && (dg_abs >= (g_step + (g_step >> 1))));
+                hz5_u32 db_supp = lb - lb_out;
+                hz5_u8 sb_new = (db_supp > 0U) ? hz5_srgb_u8_dither(lb_out, bv, (db_supp >= 96U) && (db_supp >= (b_step + (b_step >> 1)))) : sb0;
                 dr_add[k] = (sr_new > sr0) ? ((hz5_s32)sr_new - (hz5_s32)sr0) : 0;
-                dg_add[k] = (sg_new > sg0) ? ((hz5_s32)sg_new - (hz5_s32)sg0) : 0;
+                dg_add[k] = (hz5_s32)sg_new - (hz5_s32)sg0;
+                db_add[k] = (sb_new < sb0) ? ((hz5_s32)sb_new - (hz5_s32)sb0) : 0;
             }
 
-            if (dr_add[0] == 0 && dg_add[0] == 0 && dr_add[1] == 0 && dg_add[1] == 0) {
+            if (dr_add[0] == 0 && dg_add[0] == 0 && db_add[0] == 0 &&
+                dr_add[1] == 0 && dg_add[1] == 0 && db_add[1] == 0) {
                 continue;
             }
 
             for (hz5_u32 k = 0; k < 2U; ++k) {
-                if (dr_add[k] != 0 || dg_add[k] != 0) {
-                    hz5_s32 dy = (77 * dr_add[k] + 150 * dg_add[k] + 128) >> 8;
+                if (dr_add[k] != 0 || dg_add[k] != 0 || db_add[k] != 0) {
+                    hz5_s32 dy_num = 77 * dr_add[k] + 150 * dg_add[k] + 29 * db_add[k];
+                    hz5_s32 dy = (dy_num >= 0) ? ((dy_num + 128) >> 8) : -((-dy_num + 128) >> 8);
                     yr[x + k] = hz5_clamp_u8((hz5_s32)yr[x + k] + dy);
                 }
             }
-            hz5_s32 dr2 = (dr_add[0] + dr_add[1] + 1) >> 1;
-            hz5_s32 dg2 = (dg_add[0] + dg_add[1] + 1) >> 1;
-            hz5_s32 dcb = -((43 * dr2 + 85 * dg2 + 128) >> 8);
-            hz5_s32 ncr_num = 128 * dr2 - 107 * dg2;
-            hz5_s32 dcr = (ncr_num >= 0) ? ((ncr_num + 128) >> 8) : -((-ncr_num + 128) >> 8);
+            hz5_s32 dr2 = (dr_add[0] + dr_add[1]) / 2;
+            hz5_s32 dg2 = (dg_add[0] + dg_add[1]) / 2;
+            hz5_s32 db2 = (db_add[0] + db_add[1]) / 2;
+            hz5_s32 dcb_num = -43 * dr2 - 85 * dg2 + 128 * db2;
+            hz5_s32 dcr_num = 128 * dr2 - 107 * dg2 - 21 * db2;
+            hz5_s32 dcb = (dcb_num >= 0) ? ((dcb_num + 128) >> 8) : -((-dcb_num + 128) >> 8);
+            hz5_s32 dcr = (dcr_num >= 0) ? ((dcr_num + 128) >> 8) : -((-dcr_num + 128) >> 8);
             cr[x] = hz5_clamp_u8((hz5_s32)cr[x] + dcb);
             cr[x + 1U] = hz5_clamp_u8((hz5_s32)cr[x + 1U] + dcr);
         }

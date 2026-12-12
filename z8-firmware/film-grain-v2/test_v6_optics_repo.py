@@ -39,6 +39,11 @@ def test_halation_v5_and_grain_v2_metrics() -> None:
     assert vg["2_topright_fairy"]["v5_p999_dark_dR"] >= 45.0
     assert vg["3_mid_window_sign"]["v5_p999_dark_dR"] >= 90.0
     assert vg["4_right_win_lamp"]["v5_p999_dark_dR"] >= 80.0
+    tn = hv["tainan_circled_streetlamp_v51"]
+    assert tn["r70_mean_hal_r_minus_b"] >= 18.0
+    assert tn["r70_mean_out_r_minus_b"] >= 25.0
+    assert tn["r90_mean_out_r_minus_b"] >= 5.0
+    assert abs(hv["cobalt_sign_pure_blue_b_shift_adu"]) <= 8.0
 
     gv = json.loads((GRAIN_V2_DIR / "film_grain_v2_verification.json").read_text(encoding="utf-8"))
     assert gv["bitexact_x86_arm64"] is True
