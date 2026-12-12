@@ -1,24 +1,45 @@
 # Open Camera Color Studio
 
-**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.1.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
+**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.2.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.1.0-brightgreen.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v3.2.0-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-Anti--Banding_%2B_Direct--Negative-orange.svg)](presets/spectral-film-v5/)
-[![Halation V4](https://img.shields.io/badge/Z8_Halation_V4-Continuous_Non--Clipped-red.svg)](z8-firmware/halation-v4/)
+[![Halation V5](https://img.shields.io/badge/Z8_Halation_V5-3--Regime_Point_TIR-red.svg)](z8-firmware/halation-v5/)
+[![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-Shadow--Weighted_11.5x-blue.svg)](z8-firmware/film-grain-v2/)
 [![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-Zero_Firmware_Mod-purple.svg)](presets/spectral-film-v5/presets/)
 
-**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Clean-Room Continuous Optical Halation V4 (`z8_halation_v4.h`), and Empirical Grain Synthesizer**
+**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Clean-Room Point-Source TIR Halation V5 (`z8_halation_v5.h`), and Shadow-Weighted Negative Film Grain V2 (`z8_film_grain_v2.h`)**
 
-> **Physical Hardware Status (`physical_camera_verified = false`)**: Firmware halation/LUT integration, 45.7 MP SOOC NV16 renders, and live-view sessions were verified under `qemu-aarch64` user-mode and `z8-qemu` full-system emulation (no physical Nikon Z8 camera is attached).
+> **Physical Hardware Status (`physical_camera_verified = false`)**: Firmware halation/grain/LUT integration, 45.7 MP SOOC NV16 renders, and live-view sessions were verified under `qemu-aarch64` user-mode and `z8-qemu` full-system emulation (no physical Nikon Z8 camera is attached).
 >
 > **Zero Firmware Modification Required for Stock Cameras** — Copy any `.NP3` (`0310`) file directly onto an SD/CFexpress card (`NIKON/CUSTOMPC/`) for stock Nikon EXPEED 7 cameras (`Z6III`, `Z8 C3.00+`, `Z9 C5.10+`, `Zf C2.00+`, `Z50II`, `Z5II`, `ZR`) and **Nikon NX Studio 1.7.0+**, or load any `33³ .cube` 3D LUT into DaVinci Resolve, Lightroom, Capture One, or any camera LUT monitor. *(When importing `.cube` LUTs to a Z8 companion card, keep filename stems `<= 26` characters via `z8-firmware/tools/import_luts_to_card.py`.)*
 
 ---
 
-## Visual Showcase & Physical Verification (`v3.1.0`)
+## Visual Showcase & Physical Verification (`v3.2.0`)
 
-### 0A. What's New in V5 (`v3.1.0`): Banding Elimination, Continuous Halation V4 & Direct-Negative Suite (`presets/spectral-film-v5/`)
+### 0. What's New in V6 (`v3.2.0`): Point-Source TIR Halation V5 & Shadow-Weighted Film Grain V2
+
+1. **V5 Micro-Point-Source Super-White TIR Halation (`z8-firmware/halation-v5/z8_halation_v5.h`)**:
+   - **Solves Micro-Light Dilution & Highlight Clipping**: Increases Red halation resolution to `480×320` (`2.1×` finer block area within `512 KiB`), adds **peak-preserving sparse point-source downsampling**, and recovers **3-regime cubic super-white specular flux** (`sRGB 228–255`) while subtracting 100% flat-field self-scatter (`flat sRGB 180` = **`[0.0, 0.0, 0.0] ADU`**, pure Blue = **`[0.0, 0.0, 0.0]`**, `>99%` Cyan rejection).
+   - **Verified on 4K Micro-Lights & Full-Res 45.7 MP Scenes**: An `8×8 px` micro-bulb on a 4K canvas jumps from `5.0 → 39.0 ADU` max (`1.17 → 16.98 ADU` mean); in `veggie_galaxy`, streetlamps bloom `+24 → +89 ADU`, fairy-light bulbs `+14 → +84 ADU`, and clipped window fixtures `+53 → +119 ADU` / `+44 → +104 ADU`.
+
+2. **V2 Shadow-Weighted Color Negative Film Grain (`z8-firmware/film-grain-v2/z8_film_grain_v2.h`)**:
+   - **Fixes Inverted Digital-Like Highlight Grain**: Real color negatives exhibit prominent granularity in **thin underexposed shadows** (amplified by scanner/print gain) and smooth, visually masked dye clouds in **dense highlights** — the opposite of stock `ZFG1` linear grain (`~6.8 ADU` even in `Y=170..220` highlights).
+   - **Measured Luminance Profile (`str=4, sz=2`)**: Shadow (`Y=20–65`) mean `std = 5.88 ADU` vs Highlight (`Y=170–240`) **`0.51 ADU`** (**`11.49×` shadow-to-highlight ratio**), with prime `83×83` per-tile anti-tiling and shadow-only CMY dye chroma (`Y < 160`).
+
+| `veggie_galaxy` Full-Frame Upgrade: V5 (`HalV4 + Stock ZFG1`) vs V6 (`HalV5 + Shadow-Weighted NegGrain V2`) |
+| :---: |
+| ![V6 Full-Frame veggie_galaxy Before vs After](docs/images/v6-veggie-galaxy-fullframe-compare.jpg) |
+| **1:1 Crops of All 4 Night Lights (Streetlamp, Fairy-Light Orb, Window Fixtures) + Cobalt-Blue LED Rejection** |
+| ![Halation V5 4-Lights 1:1 Proof](docs/images/v6-four-circled-lights-halation-proof.jpg) |
+| **Color Negative Grain Luminance Curve & 1:1 Shadow vs Bright Barrier Crops (`11.49×` Shadow/Highlight Ratio)** |
+| ![NegGrain V2 Shadow vs Highlight Proof](docs/images/v6-shadow-weighted-grain-v2-proof.jpg) |
+
+---
+
+### 0A. V5 (`v3.1.0`): Banding Elimination, Continuous Halation V4 & Direct-Negative Suite (`presets/spectral-film-v5/`)
 
 1. **Root-Cause Color Banding (`色彩断层`) Forensics & Elimination (`presets/spectral-film-v5/`)**:
    - **Fixed Kodak `2383` Out-of-Gamut `x^0.26` Singularity**: V4 hard-clamped negative linear sRGB projections (`lin_raw < 0`) at `1e-12` before `(.)^(1/1.74) → sRGB`, producing infinite derivatives (`+9.17` to `+23.43 ADU` steps). V5 inserts C-infinity log-sum-exp linear-gamut soft compression + positive floor (`margin=0.018, soft_floor=0.0055`), cutting `blue_to_white_sky` from **`23.43 → 2.54 ADU`** (`9.2×`), `pure_blue` from **`22.02 → 0.95 ADU`** (`23.1×`), and `neon_red_to_blk_sat` from **`7.75 → 0.47 ADU`** (`16.3×`).

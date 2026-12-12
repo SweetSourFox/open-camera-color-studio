@@ -2,6 +2,18 @@
 
 All notable releases of **Open Camera Color Studio** (100% Pure MIT) are documented in this file.
 
+## [`v3.2.0`] - 2026-12-12
+
+### Added & Fixed
+- **Point-Source Super-White TIR Halation V5 (`z8-firmware/halation-v5/z8_halation_v5.h`)**:
+  - Upgraded asymmetric Red grid (`480×320`, `2.1×` finer block area within `512 KiB`) with **peak-preserving sparse point-source downsampling** + **3-regime cubic super-white flux recovery (`sRGB 228–255`)** and bimodal film TIR + multi-bounce PSF (`wr_p0 = {108, 96, 52}`).
+  - Eliminates micro-light dilution and clipped highlight halation dropouts: `8×8 px` 4K point light increases `5.0 → 39.0 ADU` max (`1.17 → 16.98 ADU` mean); `veggie_galaxy` streetlamp `+24 → +89 ADU`, micro fairy-light orb `+14 → +84 ADU`, clipped window fixtures `+53 → +119 ADU` & `+44 → +104 ADU`.
+  - Preserves `[0.0, 0.0, 0.0] ADU` flat-field cancellation (`sRGB 180`), `100%` Blue block, `>99%` Cyan red rejection, `max_step = 2.0 ADU` (`shadow_inversions = 0`), and bit-exact x86_64 == AArch64 parity.
+- **Shadow-Weighted Color Negative Film Grain V2 (`z8-firmware/film-grain-v2/z8_film_grain_v2.h`)**:
+  - Replaces flat-to-highlight linear grain (`~6.8 ADU` in `Y=170..220`) with a monotonic **shadow-weighted envelope** (`5.88 ADU` at `Y=20–65` vs `0.51 ADU` at `Y=170–240`, **`11.49×` shadow/highlight ratio**), prime `83×83` per-tile hash anti-tiling, and shadow-only CMY dye chroma (`Y < 160`).
+- **Verification & Proofs (`docs/images/v6-*`, `z8-firmware/film-grain-v2/test_v6_optics_repo.py`)**:
+  - Verified with 8 full-res 45.7 MP ARM64 SOOC renders (`physical_camera_verified = false`) and 3 visual proof sheets.
+
 ## [`v3.1.0`] - 2026-12-12
 
 ### Added & Fixed
