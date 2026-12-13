@@ -1,8 +1,8 @@
 # Clean-Room V4 Anti-Banding Continuous Optical Halation (`z8_halation_v4`)
 
-This directory contains **100% clean-room MIT-licensed C source** (`z8_halation_v4.h`,
+This directory contains **100% clean-room C source (`CC BY-NC-SA 4.0 + EXCEPTIONS.md`)** (`z8_halation_v4.h`,
 `z8_halation_v4.c`, and freestanding AArch64 runner `z8_arm64_sooc_runner_v4.c`).
-**Zero** Nikon firmware code, `.bin`/`.main` blobs, or GPL/CC BY-NC-SA sources are present here.
+**Zero** Nikon firmware code, `.bin`/`.main` blobs, or `GPL-3.0-only` sources are present here.
 
 ## What V4 Fixes Over V3 (`z8_halation_v3`)
 

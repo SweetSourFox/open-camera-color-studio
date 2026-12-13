@@ -1,4 +1,5 @@
-/* SPDX-License-Identifier: MIT
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+ * Licensed under CC BY-NC-SA 4.0 + EXCEPTIONS.md (commercial photography/grading permitted).
  * Freestanding AArch64 Linux user-mode SOOC runner for Nikon Z8 patched firmware
  * + Halation V6 (Strict Photoreal / Phoenix II / Cinematic Aura) + NegGrain V2.
  *

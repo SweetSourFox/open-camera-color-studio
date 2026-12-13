@@ -1,6 +1,10 @@
 # Changelog
 
-All notable releases of **Open Camera Color Studio** (100% Pure MIT) are documented in this file.
+All notable releases of **Open Camera Color Studio** (**CC BY-NC-SA 4.0 + `EXCEPTIONS.md`**; earlier releases `v1.0.0`–`v3.3.0` were published under MIT) are documented in this file.
+
+## [Unreleased]
+- **License Alignment (`CC BY-NC-SA 4.0` + `EXCEPTIONS.md`)**: Aligned repository licensing with companion firmware fork `SweetSourFox/fenestra-z8` by adopting unmodified `CC BY-NC-SA 4.0` (`LICENSE`) plus Commercial Photography & Post-Production Grading Permission (`EXCEPTIONS.md`). Commercial photography/grading outputs remain explicitly permitted with zero attribution required, while commercial resale of covered software, `.cube` LUTs, `.NP3` preset packs, or firmware kernels is prohibited. All upstream MIT (`ssssota`, `YCX81/lut-to-np3`, `JanLohse/spectral_film_lut`, OKLab) and CC BY 4.0 (`4300streetcar`) notices are preserved in `THIRD_PARTY_NOTICES.md`.
+- **Physical Film Stock Pairing Guide & HDR/HEIF Notes**: Added bilingual `docs/film-stock-pairing-guide.md` and `docs/film-stock-pairing-guide.zh-CN.md`.
 
 ## [`v3.3.0`] - 2026-12-13
 

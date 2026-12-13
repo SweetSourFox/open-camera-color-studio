@@ -1,9 +1,12 @@
 # Third-Party Notices & Open-Source Attributions
 
-This repository (`open-camera-color-studio`) is **100% MIT-licensed clean-room open-source software**
-containing **zero** proprietary camera firmware binaries, **zero** vendor encryption keys or XOR tables,
-**zero** copyrighted vendor LUT/grain assets, and **zero** source code copied from GPL or CC BY-NC-SA
-repositories.
+This repository (`open-camera-color-studio`) is clean-room software and preset assets licensed
+under **CC BY-NC-SA 4.0** with **Commercial Photography & Post-Production Grading Permission
+(`EXCEPTIONS.md`)** (aligned with our companion firmware fork `SweetSourFox/fenestra-z8`). It
+contains **zero** proprietary camera firmware binaries, **zero** vendor encryption keys or XOR
+tables, **zero** copyrighted vendor LUT/grain assets, and **zero** source code copied from
+`GPL-3.0-only` files. Earlier releases `v1.0.0`–`v3.3.0` remain governed by their original MIT
+terms for copies obtained under those tags.
 
 We gratefully acknowledge the following open-source projects, public technical datasheets, and
 color-science references that informed our interoperable formats and clean-room implementations:
@@ -41,11 +44,12 @@ color-science references that informed our interoperable formats and clean-room 
   <https://github.com/YCX81/fenestra-z8>  
   **License**: **CC BY-NC-SA 4.0 + Commercial Photography Permission (`EXCEPTIONS.md`)**, with
   per-file SPDX licenses including **`GPL-3.0-only`** (`work/lut_preview/layer0_provider.c`).  
-  **Strict Separation Notice**: **ZERO source code or diffs from `YCX81/fenestra-z8` are copied
-  into this MIT repository.** All Nikon Z8 C/H firmware modifications live strictly in the separate
-  native GitHub fork [`SweetSourFox/fenestra-z8` (`feat/red-halation-per-np3`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3),
+  **Strict Separation Notice**: **ZERO upstream firmware diffs or `GPL-3.0-only` files from
+  `YCX81/fenestra-z8` are copied into this repository.** All Nikon Z8 C/H firmware modifications
+  live in the separate native GitHub fork
+  [`SweetSourFox/fenestra-z8` (`feat/red-halation-per-np3`)](https://github.com/SweetSourFox/fenestra-z8/tree/feat/red-halation-per-np3),
   which preserves upstream `CC BY-NC-SA 4.0 + EXCEPTIONS.md` and `GPL-3.0-only` licensing intact.
-  The standalone MIT Python scripts in `z8-firmware/tools/` are written 100% from scratch and
+  The standalone Python scripts in `z8-firmware/tools/` are written 100% from scratch and
   interoperate only at the documented public container format boundary (`ZFG1`, `ZFR1`, `cube.c`
   constraints `<= 33³`, `<= 2 MiB`).
 - **`YCX81/z8-qemu`**  

@@ -1,4 +1,5 @@
-/* SPDX-License-Identifier: MIT
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+ * Licensed under CC BY-NC-SA 4.0 + EXCEPTIONS.md (commercial photography/grading permitted).
  * Clean-room standalone CLI wrapper for z8_halation_v6 (Host & ARM64 Scalar/NEON).
  * Usage:
  *   z8_halation_v6 <in.y> <in.uv> <out.y> <out.uv> <w> <h> <profile:0|1|2> <level:1|2|3> [is_nv12:0|1]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Portable Clean-Room V5 Anti-Banding 38-Band (380-750 nm) Spectral Film Builder (MIT).
+Portable Clean-Room V5 Anti-Banding 38-Band (380-750 nm) Spectral Film Builder (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 
 Builds all 17 quadrature 33^3 .cube LUTs + OKLab-weighted .NP3 (0310) profiles
 into presets/ (9), presets-direct-negative/ (5), and presets-cinema/ (3) relative to --out-root.

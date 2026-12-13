@@ -1,4 +1,5 @@
-/* SPDX-License-Identifier: MIT
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+ * Licensed under CC BY-NC-SA 4.0 + EXCEPTIONS.md (commercial photography/grading permitted).
  * Fast, freestanding AArch64 Linux user-mode runner for Nikon Z8 C 3.11 patched
  * firmware (main.main, build_id=0xd1a513f8) + V5 Optical Halation Kernel + V2
  * Shadow-Weighted Negative Film Grain executed under qemu-aarch64 (QEMU 11.1.1).

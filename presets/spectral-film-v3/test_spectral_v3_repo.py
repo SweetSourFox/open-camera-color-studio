@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone Clean-Room MIT Pytest Suite for V3 36-Band Spectral Film Suite.
+Standalone Clean-Room Pytest Suite for V3 36-Band Spectral Film Suite (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 Verifies optical/sensitometry physics, all 15 .cube 3D LUTs, and all 15 .NP3 (0310) profiles
 self-contained inside presets/spectral-film-v3/.
 """

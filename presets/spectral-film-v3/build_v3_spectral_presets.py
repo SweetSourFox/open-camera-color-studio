@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Portable Clean-Room V3 Spectral Film Simulation Suite Builder (MIT).
+Portable Clean-Room V3 Spectral Film Simulation Suite Builder (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 
 Builds all 15 quadrature 33^3 .cube LUTs + OKLab-weighted .NP3 (0310) profiles
 into presets/, presets-cinema/, and presets-scanner/ relative to this directory.
@@ -184,7 +184,7 @@ def build_v3_preset(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build V3 36-band Spectral film presets (MIT).")
+    ap = argparse.ArgumentParser(description="Build V3 36-band Spectral film presets (CC BY-NC-SA 4.0 + EXCEPTIONS.md).")
     ap.add_argument("--out-root", default=str(V3_DIR))
     args = ap.parse_args()
     root = Path(args.out_root)
@@ -194,7 +194,7 @@ def main() -> int:
 
     res_primary = {pid: build_v3_preset(pid, root / "presets") for pid in se.V3_PRESETS}
     (root / "presets/v3_spectral_presets.json").write_text(
-        json.dumps({"schema_version": "3.0.0", "license": "MIT", "spectral_upsampling_identity_dE00": id_de, "presets": res_primary}, indent=2) + "\n",
+        json.dumps({"schema_version": "3.0.0", "license": "CC-BY-NC-SA-4.0 + EXCEPTIONS.md", "spectral_upsampling_identity_dE00": id_de, "presets": res_primary}, indent=2) + "\n",
         encoding="utf-8",
     )
     res_cin = {pid: build_v3_preset(pid, root / "presets-cinema", "cinema_shoulder", None, "_Cinema") for pid in ("cs800t_night", "vision3_500t_night", "vision3_250d")}

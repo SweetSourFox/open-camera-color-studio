@@ -1,9 +1,9 @@
 # Clean-Room V6 Physical Optical Halation (`z8_halation_v6`)
 
-This directory contains **100% clean-room MIT-licensed source & verification artifacts**
+This directory contains **100% clean-room source & verification artifacts (`CC BY-NC-SA 4.0 + EXCEPTIONS.md`)**
 for Halation V6 (`z8_halation_v6.h`, `z8_halation_v6_kernels.h`, `z8_halation_v6.c`,
 `z8_arm64_sooc_runner_v6.c`, and P0 continuous HDR oracle `p0_halation_physics_oracle.py`).
-**Zero** Nikon firmware code, `.bin`/`.main` blobs, private RAWs, or GPL/CC BY-NC-SA sources are present.
+**Zero** Nikon firmware code, `.bin`/`.main` blobs, private RAWs, or `GPL-3.0-only` sources are present.
 
 > **Hardware Status (`physical_camera_verified = false`)**: All runtime benchmarks, 45.7 MP SOOC renders, and 5-session full-system LiveView checks were verified under `qemu-aarch64-static` and `z8-qemu` emulation; no physical Nikon Z8 camera is attached.
 

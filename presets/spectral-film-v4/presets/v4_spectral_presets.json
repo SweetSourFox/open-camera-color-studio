@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0.0",
   "engine": "38-band_tabulated_manufacturer_datasheets_2383_oklab",
-  "license": "MIT",
+  "license": "CC-BY-NC-SA-4.0 + EXCEPTIONS.md",
   "spectral_upsampling_identity_dE00": {
     "count": 2000,
     "mean": 0.005654885572964788,

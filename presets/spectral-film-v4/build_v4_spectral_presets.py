@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Portable Clean-Room V4 Tabulated-Datasheet 38-Band (380-750 nm) Spectral Film Builder (MIT).
+Portable Clean-Room V4 Tabulated-Datasheet 38-Band (380-750 nm) Spectral Film Builder (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 
 Builds all 15 quadrature 33^3 .cube LUTs + OKLab-weighted .NP3 (0310) profiles
 into presets/, presets-cinema/, and presets-scanner/ relative to --out-root.

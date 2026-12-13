@@ -1,4 +1,5 @@
-/* SPDX-License-Identifier: MIT
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+ * Licensed under CC BY-NC-SA 4.0 + EXCEPTIONS.md (commercial photography/grading permitted).
  * Host CLI wrapper for V3 Physical Dual-Channel Spectral Red Halation Kernel.
  */
 #include <stdio.h>

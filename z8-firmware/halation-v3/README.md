@@ -1,8 +1,8 @@
 # Clean-Room V3 Dual-Channel Spectral Red Halation Reference (`z8_halation_v3`)
 
-This directory contains **100% clean-room MIT-licensed C source** (`z8_halation_v3.h`,
+This directory contains **100% clean-room C source (`CC BY-NC-SA 4.0 + EXCEPTIONS.md`)** (`z8_halation_v3.h`,
 `z8_halation_v3.c`, and freestanding AArch64 test runner `z8_arm64_sooc_runner_v3.c`).
-**Zero** Nikon firmware code, `.bin`/`.main` blobs, or GPL/CC BY-NC-SA sources are present here.
+**Zero** Nikon firmware code, `.bin`/`.main` blobs, or `GPL-3.0-only` sources are present here.
 
 ## Physical Features
 - **Independent Red-Emulsion (`0.922*R + 0.078*G`, knee `36000`) & Green-Emulsion (`0.180*R + 0.820*G`, knee `46000`) Drivers**:

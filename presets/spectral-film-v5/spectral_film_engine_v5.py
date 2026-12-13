@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 V5 Anti-Banding 38-Band (380-750 nm) Published-Datasheet Spectral Film Engine
-& Direct-Out Original Negative Suite (MIT).
+& Direct-Out Original Negative Suite (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 
 Upgrades over V4:
   1. Smooth C-infinity Linear Wide-Gamut Soft Compression & Positive Floor:

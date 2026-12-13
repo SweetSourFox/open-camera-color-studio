@@ -1,6 +1,6 @@
 {
   "schema_version": "4.0.0",
-  "license": "MIT",
+  "license": "CC-BY-NC-SA-4.0 + EXCEPTIONS.md",
   "kodak_2383_print_film_audit": {
     "citation": "Kodak Vision Color Print Film 2383 (H-1-2383t)",
     "v4_sens_peaks_fwhm_nm": {

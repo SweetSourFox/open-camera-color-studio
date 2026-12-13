@@ -1,6 +1,6 @@
 # Clean-Room V2 Shadow-Weighted Negative Film Grain (`z8_film_grain_v2`)
 
-This directory contains **100% clean-room MIT-licensed C source** (`z8_film_grain_v2.h` and `z8_film_grain_v2.c`) parsing standard `27,588`-byte `ZFG1` `83×83` empirical Wiener NPS grain tables.
+This directory contains **100% clean-room C source (`CC BY-NC-SA 4.0 + EXCEPTIONS.md`)** (`z8_film_grain_v2.h` and `z8_film_grain_v2.c`) parsing standard `27,588`-byte `ZFG1` `83×83` empirical Wiener NPS grain tables.
 
 ## Physical Modeling Over Stock Linear `ZFG1` Grain
 - **Color Negative Exposure-Grain Physics**: Scanned/printed color negative film exhibits strong grain in **thin shadows** (where low silver/dye density requires scanner/print gain amplification) and clean, visually masked smoothness in **dense highlights**.

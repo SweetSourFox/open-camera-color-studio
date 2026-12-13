@@ -2,7 +2,7 @@
 """
 Clean-Room Tabulated Manufacturer Physical Datasheet Curves (38 bands: 380-750 nm).
 
-Provenance (100% MIT / Public Manufacturer Datasheets):
+Provenance (Clean-Room CC BY-NC-SA 4.0 + EXCEPTIONS.md / Public Manufacturer Datasheets & Upstream MIT References):
   - Kodak Vision3 500T 5219 (H-1-5219t), Vision3 250D 5207 (H-1-5207t, stops->log10H),
     Gold 200 (E-7022), Portra 400 (E-4050), Vision Color Print 2383 (H-1-2383t):
     digitized from official Kodak publications via MIT-licensed JanLohse/spectral_film_lut.

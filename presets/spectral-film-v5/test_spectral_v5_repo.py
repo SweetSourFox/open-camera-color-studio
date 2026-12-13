@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone Clean-Room MIT Pytest Suite for V5 Anti-Banding 38-Band Spectral Film Suite,
+Standalone Clean-Room Pytest Suite for V5 Anti-Banding 38-Band Spectral Film Suite (CC BY-NC-SA 4.0 + EXCEPTIONS.md),
 Continuous Optical Halation V4 metrics, and Direct-Out Original Negative Suite.
 """
 from __future__ import annotations

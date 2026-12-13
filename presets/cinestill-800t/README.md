@@ -1,6 +1,6 @@
-# Clean-Room Open-Source CineStill 800T Preset (MIT)
+# Clean-Room Open CineStill 800T Preset (`CC BY-NC-SA 4.0 + EXCEPTIONS.md`)
 
-**Standalone, camera-agnostic `33³ .cube` 3D LUTs and Universal Nikon Flexible Color `.NP3` (`0310`) profiles built directly from public Eastman Kodak film sensitometry — zero camera-to-camera conversion, zero proprietary vendor LUTs, 100% MIT License.**
+**Standalone, camera-agnostic `33³ .cube` 3D LUTs and Universal Nikon Flexible Color `.NP3` (`0310`) profiles built directly from public Eastman Kodak film sensitometry — zero camera-to-camera conversion, zero proprietary vendor LUTs, licensed under `CC BY-NC-SA 4.0 + EXCEPTIONS.md` (commercial photography/grading permitted).**
 
 ![CineStill 800T Open Clean-Room Preset — Synthetic Reference Strip & Sensitometry Diagnostics](../../docs/assets/cs800t-open-preset-preview.png)
 

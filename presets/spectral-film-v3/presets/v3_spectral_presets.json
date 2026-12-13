@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0.0",
   "engine": "36-band_spectral_carey_lea_hanson_mask_headroom_oklab",
-  "license": "MIT",
+  "license": "CC-BY-NC-SA-4.0 + EXCEPTIONS.md",
   "spectral_upsampling_identity_dE00": {
     "count": 2000,
     "mean": 0.004673095450362067,

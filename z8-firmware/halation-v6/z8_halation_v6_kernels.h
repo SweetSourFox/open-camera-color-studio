@@ -1,4 +1,5 @@
-/* SPDX-License-Identifier: MIT
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+ * Licensed under CC BY-NC-SA 4.0 + EXCEPTIONS.md (commercial photography/grading permitted).
  * Clean-Room V6 Physical Optical Halation — Scalar & AArch64 NEON Bit-Exact Kernels.
  * Freestanding C11, zero floating-point instructions, zero .data/.bss,
  * SCTLR_EL1.A (-mstrict-align) safe via ld1/st1 helpers.

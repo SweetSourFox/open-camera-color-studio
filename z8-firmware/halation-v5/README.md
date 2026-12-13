@@ -1,8 +1,8 @@
 # Clean-Room V5.2 Real-Film PSF-Calibrated Optical Halation (`z8_halation_v5`)
 
-This directory contains **100% clean-room MIT-licensed C source** (`z8_halation_v5.h`,
+This directory contains **100% clean-room C source (`CC BY-NC-SA 4.0 + EXCEPTIONS.md`)** (`z8_halation_v5.h`,
 `z8_halation_v5.c`, and freestanding AArch64 runner `z8_arm64_sooc_runner_v5.c`).
-**Zero** Nikon firmware code, `.bin`/`.main` blobs, private RAWs, or GPL/CC BY-NC-SA sources are present.
+**Zero** Nikon firmware code, `.bin`/`.main` blobs, private RAWs, or `GPL-3.0-only` sources are present.
 
 ## What V5.2 (`v3.2.2`) Fixes Over V4 & V5.1
 1. **Empirical 35mm CineStill 800T PSF Alignment (`50% @ 0.90%W`, `10% @ 2.70%W`, `6%W = 0.00 ADU`)**:

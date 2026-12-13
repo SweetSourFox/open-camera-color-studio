@@ -1,15 +1,15 @@
 # Open Camera Color Studio
 
-**English** | [简体中文](README.zh-CN.md) · [Physical Film Pairing Guide (`LUT ↔ Halation ↔ Grain`)](docs/film-stock-pairing-guide.md) · [Changelog (`v3.3.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
+**English** | [简体中文](README.zh-CN.md) · [Physical Film Pairing Guide (`LUT ↔ Halation ↔ Grain`)](docs/film-stock-pairing-guide.md) · [Commercial Photography Permission (`EXCEPTIONS.md`)](EXCEPTIONS.md) · [Changelog (`v3.3.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: CC BY-NC-SA 4.0 + EXCEPTIONS.md](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0_%2B_EXCEPTIONS.md-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v3.3.0-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-Anti--Banding_%2B_Direct--Negative-orange.svg)](presets/spectral-film-v5/)
 [![Halation V6](https://img.shields.io/badge/Z8_Halation_V6-Dual_CS800T_PSF_%2B_NEON_2.6x-red.svg)](z8-firmware/halation-v6/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-Shadow--Weighted_11.5x-blue.svg)](z8-firmware/film-grain-v2/)
 [![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-Zero_Firmware_Mod-purple.svg)](presets/spectral-film-v5/presets/)
 
-**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Clean-Room Dual-Profile Optical Halation V6 (`z8_halation_v6.h`, NEON + 2-Core SMP), and Shadow-Weighted Negative Film Grain V2 (`z8_film_grain_v2.h`)**
+**Clean-Room Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Dual-Profile Optical Halation V6 (`z8_halation_v6.h`, NEON + 2-Core SMP), and Shadow-Weighted Negative Film Grain V2 (`z8_film_grain_v2.h`) — Licensed under `CC BY-NC-SA 4.0` + [`EXCEPTIONS.md`](EXCEPTIONS.md) (Commercial Photography & Color Grading Explicitly Permitted)**
 
 > **Physical Hardware Status (`physical_camera_verified = false`)**: Firmware halation/grain/LUT integration, 45.7 MP SOOC NV16 renders, and live-view sessions were verified under `qemu-aarch64` user-mode and `z8-qemu` full-system emulation (no physical Nikon Z8 camera is attached).
 >
@@ -290,20 +290,21 @@ open-camera-color-studio/
 ├── README.md                                # English Homepage
 ├── README.zh-CN.md                          # Simplified Chinese Documentation
 ├── CHANGELOG.md                             # Version history (v1.0.0 -> v3.3.0)
-├── LICENSE                                  # 100% Pure MIT License
-├── THIRD_PARTY_NOTICES.md                   # Open-source & CC BY 4.0 attributions
+├── LICENSE                                  # CC BY-NC-SA 4.0 International License
+├── EXCEPTIONS.md                            # Commercial Photography & Color Grading Permission
+├── THIRD_PARTY_NOTICES.md                   # Upstream MIT & CC BY 4.0 attributions
 ├── calibrator/                              # Camera-agnostic 3D LUT & Universal .NP3 (0310) Studio
 │   ├── color_math.py, np3_format.py, calibrate_lut.py, gui_server.py, web/
 │   └── tests/                               # 20 automated pytest verification cases (incl. Halation V6)
 ├── presets/
-│   ├── cinestill-800t/                      # V1 Clean-room MIT CineStill 800T Open Preset (8 tests)
+│   ├── cinestill-800t/                      # V1 Clean-room CineStill 800T Open Preset (8 tests)
 │   ├── spectral-film-v3/                    # V3 36-band Spectral Film Suite (7 Stocks / 15 Presets, 3 tests)
 │   ├── spectral-film-v4/                    # V4 38-band Official Datasheet Suite (7 Stocks / 15 Presets, 3 tests)
 │   └── spectral-film-v5/                    # V5 Anti-Banding & Direct-Negative Suite (17 Presets, 2 tests)
 │       ├── datasheet_curves.py, spectral_film_engine_v5.py, build_v5_spectral_presets.py
 │       ├── v4_vs_v5_banding_and_directneg_benchmark.json, test_spectral_v5_repo.py
 │       └── presets/, presets-cinema/, presets-direct-negative/
-├── z8-firmware/                             # Clean-room MIT companion C/Python tools & verification
+├── z8-firmware/                             # Clean-room companion C/Python tools & verification
 │   ├── halation-v3/, halation-v4/           # Historical clean-room integer halation kernels
 │   ├── halation-v5/                         # V5.2 Real-Film PSF kernel, SOOC runner & z8-qemu telemetry
 │   ├── halation-v6/                         # V6 Dual CS800T (Strict + Aura) NEON+SMP kernels & P0 oracle
@@ -314,10 +315,13 @@ open-camera-color-studio/
 
 ---
 
-## External Firmware Companion Fork & Clean-Room Boundaries
+## License, Commercial Photography Permission & Companion Firmware Fork
 
-> **Strict License Separation**:  
-> This repository is **100% Pure MIT** and contains **zero** camera firmware binaries (`main.main`, `Z_8_*.bin`), zero `*.BIN` grain blobs, zero proprietary camera RAWs, and zero `CC BY-NC-SA 4.0` or `GPL-3.0-only` code.  
-> All Nikon Z8 C 3.11 firmware patches (Per-NP3 `hdf_style`, `832 B dma_buf` fix, compiled Halation V6 dual-profile NEON+SMP `z8_hdf_v6_halation.h`, and Shadow-Weighted NegGrain V2 across LiveView / EVF / 45.7 MP JPEG) live exclusively in the separate native fork **[`SweetSourFox/fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8)**, which preserves upstream `CC BY-NC-SA 4.0 + EXCEPTIONS.md` and `GPL-3.0-only` licensing.
+> **License Alignment (`CC BY-NC-SA 4.0` + [`EXCEPTIONS.md`](EXCEPTIONS.md))**:  
+> This repository uses the same **`CC BY-NC-SA 4.0` + [`EXCEPTIONS.md`](EXCEPTIONS.md)** license model as our companion firmware fork **[`SweetSourFox/fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8)**:
+> - **Commercial photography, filmmaking, and color grading are explicitly permitted**: Using this software, `.cube` LUTs, or `.NP3` profiles in cameras or post-production apps (NX Studio, DaVinci Resolve, Lightroom, Capture One) to produce paid photos/videos is free and requires zero attribution on media outputs.
+> - **No commercial resale of software or preset packs**: Selling, renting, charging for access to, or commercially distributing the software, `.cube` LUTs, `.NP3` profiles, firmware kernels, or paid preset/installation services is **not** permitted.
+> - **Clean-room asset boundary**: This repository still contains **zero** camera firmware binaries (`main.main`, `Z_8_*.bin`), zero `*.BIN` grain blobs, zero proprietary camera RAWs, and zero `GPL-3.0-only` source files (such as `layer0_provider.c`, which lives strictly in `SweetSourFox/fenestra-z8`).
+> - **Prior releases**: Copies obtained under earlier tags `v1.0.0`–`v3.3.0` remain governed by their original MIT terms.
 
-See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for full technical citations and **CC BY 4.0** Wikimedia Commons photo attributions (`4300streetcar`).
+See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream MIT references, technical citations, and **CC BY 4.0** Wikimedia Commons photo attributions (`4300streetcar`).

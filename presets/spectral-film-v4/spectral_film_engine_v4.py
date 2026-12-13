@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-V4 Published-Datasheet-Calibrated 38-Band (380-750 nm) Physical Film Engine & OKLab .NP3 Fitter (MIT).
+V4 Published-Datasheet-Calibrated 38-Band (380-750 nm) Physical Film Engine & OKLab .NP3 Fitter (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 
 Upgrades over V3:
   1. 38-band 380-750 nm grid (capturing Kodak 5219's 684.7 nm Cyan dye & 2383's 693.7 nm Red sensitivity).

@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """
 Render a visually verified synthetic reference strip & sensitometry diagnostic PNG
-for the clean-room MIT CineStill 800T presets (CS800T_Night & CS800T_Day).
+for the clean-room CineStill 800T presets (CS800T_Night & CS800T_Day).
 
 Output:
   docs/assets/cs800t-open-preset-preview.png
 
 Explicitly labeled as a SYNTHETIC REFERENCE CHART (not a real camera capture).
-License: MIT
+License: CC BY-NC-SA 4.0 + EXCEPTIONS.md
 """
 
 from __future__ import annotations
@@ -312,7 +312,7 @@ def main() -> int:
         0.515,
         0.936,
         "SYNTHETIC REFERENCE CHART (NOT REAL CAMERA CAPTURE)  |  "
-        "Kodak Vision3 500T (5219) C-41 + 2383 Print Math  |  MIT Clean-Room (Zero Camera-to-Camera Conversion)",
+        "Kodak Vision3 500T (5219) C-41 + 2383 Print Math  |  Clean-Room Open Film Math (Zero Camera-to-Camera Conversion)",
         ha="center",
         va="top",
         fontsize=10.2,

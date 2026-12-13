@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Clean-Room Open-Source CineStill 800T Film Simulation Preset Generator (MIT).
+Clean-Room CineStill 800T Film Simulation Preset Generator (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 
 Generates standalone, camera-agnostic 33^3 Adobe .cube 3D LUTs and universal
 Nikon Flexible Color (.NP3, version 0310) Picture Controls directly from public
@@ -31,8 +31,8 @@ Public Sensitometry & Open-Source References:
      (Copyright (c) 2025 TOMIKAWA Sotaro, MIT License) — .NP3 (0310) binary layout
      reused via Open Camera Color Studio's np3_format.py and color_math.py.
 
-License: MIT (100% clean-room implementation; zero GPL/CC-BY-NC-SA/proprietary
-code, firmware tables, or commercial LUTs are copied or embedded).
+License: CC BY-NC-SA 4.0 + EXCEPTIONS.md (100% clean-room implementation; zero GPL or
+proprietary code, firmware tables, or commercial LUTs are copied or embedded).
 """
 
 from __future__ import annotations
@@ -767,7 +767,7 @@ def build_variant_assets(
         lut_3d=lut_3d,
         title=f"{spec.display_name} [{shoulder_mode}]",
         comments=[
-            f"Clean-room MIT CineStill 800T ({variant_key}, {shoulder_mode})",
+            f"Clean-room CineStill 800T ({variant_key}, {shoulder_mode})",
             "Sensitometry: Kodak Vision3 500T 5219 (H-1-5219t) + Kodak 2383 Print (H-1-2383t)",
             "Zero camera-to-camera conversion; zero proprietary vendor LUTs or firmware data",
         ],
@@ -777,7 +777,7 @@ def build_variant_assets(
         raise RuntimeError(f"{cube_path} failed strict embedded cube validation: {cube_rep.errors}")
 
     # Fit universal Nikon Flexible Color .NP3 (0310) directly to the 33^3 LUT
-    np3_comment = f"MIT Open CS800T ({variant_key}/{shoulder_mode}) 5219+2383"
+    np3_comment = f"Open CS800T ({variant_key}/{shoulder_mode}) 5219+2383"
     profile, np3_bytes, np3_fit_rep = fit_np3_from_lut(
         lut_3d=lut_3d,
         np3_path=np3_path,
@@ -865,7 +865,7 @@ def build_all_presets(
     manifest = {
         "schema_version": "1.0.0",
         "generator": "build_cinestill_800t_preset.py",
-        "license": "MIT",
+        "license": "CC-BY-NC-SA-4.0 + EXCEPTIONS.md",
         "provenance": "100% clean-room open film science (zero vendor LUTs, zero camera-to-camera conversion)",
         "sensitometry_sources": [
             {
@@ -912,7 +912,7 @@ def build_all_presets(
 
 def _parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build clean-room MIT CineStill 800T 33^3 .cube LUTs and Nikon Flexible Color .NP3 (0310) presets."
+        description="Build clean-room CineStill 800T 33^3 .cube LUTs and Nikon Flexible Color .NP3 (0310) presets."
     )
     default_out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "presets")
     parser.add_argument("--out-dir", default=default_out, help="Output directory for .cube, .NP3, and JSON")

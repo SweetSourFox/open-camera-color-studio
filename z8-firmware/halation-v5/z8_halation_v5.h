@@ -1,4 +1,5 @@
-/* SPDX-License-Identifier: MIT
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+ * Licensed under CC BY-NC-SA 4.0 + EXCEPTIONS.md (commercial photography/grading permitted).
  * Clean-Room V5 Optical Film Halation Kernel (z8_halation_v5)
  * Header-only, freestanding C (zero libc headers, zero floating-point instructions),
  * <= 512 KiB caller workspace, full-range BT.601 NV16 4:2:2 in/out.

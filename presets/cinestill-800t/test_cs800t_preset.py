@@ -17,7 +17,7 @@ Verifies:
 5. Four-region CIEDE2000 fidelity bounds for .NP3 (0310) approximation vs 33^3 .cube.
 6. Structured JSON manifest completeness (camera WB, EV, ADL, Z8 Red Halation & ZFG1 grain).
 
-License: MIT
+License: CC BY-NC-SA 4.0 + EXCEPTIONS.md
 """
 
 from __future__ import annotations
@@ -244,7 +244,7 @@ def test_manifest_and_np3_fidelity_bounds():
     manifest_path = PRESETS_OUT / "cs800t_presets.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
-    assert manifest["license"] == "MIT"
+    assert manifest["license"] == "CC-BY-NC-SA-4.0 + EXCEPTIONS.md"
     assert "zero camera-to-camera conversion" in manifest["provenance"]
     assert len(manifest["sensitometry_sources"]) >= 3
     assert set(manifest["presets"].keys()) == {"night", "day"}

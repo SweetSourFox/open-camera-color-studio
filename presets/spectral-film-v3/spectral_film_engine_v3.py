@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-V3 Clean-Room 36-Band (380-730 nm) Physical Film Optics, Sensitometry & OKLab .NP3 Fitter (MIT).
+V3 Clean-Room 36-Band (380-730 nm) Physical Film Optics, Sensitometry & OKLab .NP3 Fitter (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 
 Physical upgrades over V2:
   1. Carey Lea Silver Yellow Filter Pre-Filtration (496 nm optical cutoff):

@@ -1,4 +1,5 @@
-/* SPDX-License-Identifier: MIT
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+ * Licensed under CC BY-NC-SA 4.0 + EXCEPTIONS.md (commercial photography/grading permitted).
  * Clean-Room V6 Physical Optical Halation Orchestrator
  *   - 4-Scale Isotropic Sum-of-Gaussians (SoG) + Non-Negative Fresnel TIR Ring
  *   - Local-Contrast Source Limiter + Spectral Warm Gate (Pure Blue Protected)

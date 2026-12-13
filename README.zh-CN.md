@@ -1,15 +1,15 @@
 # Open Camera Color Studio
 
-[English](README.md) | **简体中文** · [物理胶片配方对照指南 (`LUT ↔ 红晕 ↔ 颗粒`)](docs/film-stock-pairing-guide.zh-CN.md) · [更新日志 (`v3.3.0`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
+[English](README.md) | **简体中文** · [物理胶片配方对照指南 (`LUT ↔ 红晕 ↔ 颗粒`)](docs/film-stock-pairing-guide.zh-CN.md) · [商业摄影例外许可 (`EXCEPTIONS.md`)](EXCEPTIONS.md) · [更新日志 (`v3.3.0`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: CC BY-NC-SA 4.0 + EXCEPTIONS.md](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0_%2B_EXCEPTIONS.md-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v3.3.0-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-去色彩断层_%2B_直出原片负片-orange.svg)](presets/spectral-film-v5/)
 [![Halation V6](https://img.shields.io/badge/Z8_Halation_V6-双版CS800T_PSF_%2B_NEON_2.6倍加速-red.svg)](z8-firmware/halation-v6/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-暗部加权11.5倍物理颗粒-blue.svg)](z8-firmware/film-grain-v2/)
 [![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-原厂固件免改直用-purple.svg)](presets/spectral-film-v5/presets/)
 
-**100% 纯净 MIT 许可 · 跨品牌相机 3D LUT 色彩校准器 · 通用尼康灵活优化校准 `.NP3` (`0310`) 工作台 · V5 抗色彩断层胶片与直出原片套件（17 预设）· Halation V6 双版光晕引擎（`z8_halation_v6.h`，ARM64 NEON + 双核 SMP）· 暗部加权物理负片颗粒内核（`z8_film_grain_v2.h`）**
+**`CC BY-NC-SA 4.0` + [`EXCEPTIONS.md`](EXCEPTIONS.md)（商业摄影与调色明确豁免）· 跨品牌相机 3D LUT 色彩校准器 · 通用尼康灵活优化校准 `.NP3` (`0310`) 工作台 · V5 抗色彩断层胶片与直出原片套件（17 预设）· Halation V6 双版光晕引擎（`z8_halation_v6.h`，ARM64 NEON + 双核 SMP）· 暗部加权物理负片颗粒内核（`z8_film_grain_v2.h`）**
 
 > **真机验证说明（`physical_camera_verified = false`）**：所有固件光晕/颗粒/LUT 执行、45.7 MP 机内 SOOC NV16 渲染与取景模拟均在 `qemu-aarch64` 用户态及 `z8-qemu` 全系统仿真环境中完成，当前未连接物理尼康 Z8 机身实测。
 >
@@ -256,7 +256,7 @@ python3 calibrator/calibrate_lut.py \
 python3 presets/spectral-film-v5/build_v5_spectral_presets.py --out-root presets/spectral-film-v5
 ```
 
-### 4. 编译 MIT 净室版 Halation V6 C 参考内核（`z8-firmware/halation-v6/`）
+### 4. 编译净室版 Halation V6 C 参考内核（`z8-firmware/halation-v6/`）
 ```bash
 cd z8-firmware/halation-v6
 clang -O2 -Wall -Wextra -Werror -DHZ6_CLI_HOST=1 z8_halation_v6.c -o /tmp/z8_halation_v6_host
@@ -283,10 +283,12 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider
 
 ---
 
-## 配套 Z8 固件分支与严格许可证边界
+## 许可协议、商业摄影豁免与配套 Z8 固件分支
 
-> **许可证隔离声明**：  
-> 本仓库严格保持 **100% 纯净 MIT 许可**，**不含**任何原厂固件二进制（`main.main`、`Z_8_*.bin`）、`*.BIN` 颗粒文件、私有相机 RAW 像素或任何 `CC BY-NC-SA 4.0` / `GPL-3.0-only` 代码。  
-> 所有尼康 Z8 C3.11 固件层面集成（单槽 NP3 绑定 `hdf_style`、`832 B dma_buf` 修复、直编 Halation V6 双模式 NEON+SMP `z8_hdf_v6_halation.h` 及暗部加权负片颗粒 V2）全部独立维护于外部衍生仓库 **[`SweetSourFox/fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8)**，完整遵循上游 `CC BY-NC-SA 4.0 + EXCEPTIONS.md` 与 `GPL-3.0-only` 协议。
+> **与 `fenestra-z8` 统一采用 `CC BY-NC-SA 4.0` + [`EXCEPTIONS.md`](EXCEPTIONS.md)**：  
+> - **明确允许商业摄影与后期调色**：您可免费将本仓库工具、`.cube` 3D LUT 与 `.NP3` 预设用于机内直出或后期调色（NX Studio / 达芬奇 / Lightroom / Capture One）进行商业拍摄与视频制作，成片不受协议传染、无需署名。
+> - **禁止倒卖与商业再分发**：**不允许**出售、出租、收费分发本仓库代码、`.cube` LUT、`.NP3` 预设包、固件内核，或向第三方提供有偿预设打包、安装与刷机服务。
+> - **净室与边界声明**：本仓库仍**不含**任何原厂固件二进制（`main.main`、`Z_8_*.bin`）、`*.BIN` 颗粒文件、私有相机 RAW 像素或任何 `GPL-3.0-only` 代码（如 `layer0_provider.c` 仍独立维护于外部衍生仓库 **[`SweetSourFox/fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8)**）。
+> - **历史版本说明**：此前已发布的 `v1.0.0` ~ `v3.3.0` 版本仍适用当时授予的 MIT 许可，本协议自切换提交起对后续内容与版本生效。
 
-技术来源与 Wikimedia Commons **CC BY 4.0** 实拍测试原图完整署名见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+上游 MIT 参考项目、技术来源与 Wikimedia Commons **CC BY 4.0** 实拍测试原图完整署名见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。

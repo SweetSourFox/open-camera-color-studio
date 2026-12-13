@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Clean-Room Empirical-NPS Stock-Class ZFG1 Binary Grain Synthesizer (MIT).
+Clean-Room Empirical-NPS Stock-Class ZFG1 Binary Grain Synthesizer (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 
 Reads empirical 1D radial Wiener Noise Power Spectra from film_grain_nps_report.json
 and builds 3 stock-class 27,588-byte ZFG1 v1 binary maps strictly compatible with

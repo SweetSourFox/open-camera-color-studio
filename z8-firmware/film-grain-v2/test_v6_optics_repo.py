@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone Clean-Room MIT Pytest Suite for Halation V5 & Shadow-Weighted Film Grain V2.
+Standalone Clean-Room Pytest Suite for Halation V5 & Shadow-Weighted Film Grain V2 (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 Compiles z8_halation_v5.c and z8_film_grain_v2.c cleanly and asserts verification telemetry.
 """
 from __future__ import annotations

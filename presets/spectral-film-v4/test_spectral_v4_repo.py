@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone Clean-Room MIT Pytest Suite for V4 Tabulated-Datasheet 38-Band Spectral Film Suite.
+Standalone Clean-Room Pytest Suite for V4 Tabulated-Datasheet 38-Band Spectral Film Suite (CC BY-NC-SA 4.0 + EXCEPTIONS.md).
 Self-contained inside presets/spectral-film-v4/.
 """
 from __future__ import annotations

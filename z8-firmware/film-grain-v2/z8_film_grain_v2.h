@@ -1,4 +1,5 @@
-/* SPDX-License-Identifier: MIT
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+ * Licensed under CC BY-NC-SA 4.0 + EXCEPTIONS.md (commercial photography/grading permitted).
  * Clean-Room V2 Shadow-Weighted Negative Film Grain Kernel (z8_film_grain_v2)
  * Header-only, freestanding C (zero libc headers, zero floating-point instructions),
  * reads standard 27,588-byte ZFG1 v1 binary grain tables (32B header + 2x 83x83 int16_t Wiener NPS maps).
