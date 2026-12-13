@@ -5,31 +5,31 @@
     "cs800t_night": {
       "v5": {
         "gray": {
-          "analytic_max_step_adu": 1.879,
-          "analytic_p99_step_adu": 1.835,
-          "lut33_max_step_adu": 1.791,
-          "lut33_p99_step_adu": 1.788,
+          "analytic_max_step_adu": 1.535,
+          "analytic_p99_step_adu": 1.528,
+          "lut33_max_step_adu": 1.508,
+          "lut33_p99_step_adu": 1.508,
           "lut33_primary_reversals": 0
         },
         "red_neon": {
-          "analytic_max_step_adu": 3.679,
-          "analytic_p99_step_adu": 3.332,
-          "lut33_max_step_adu": 3.672,
-          "lut33_p99_step_adu": 3.243,
+          "analytic_max_step_adu": 2.996,
+          "analytic_p99_step_adu": 2.96,
+          "lut33_max_step_adu": 2.98,
+          "lut33_p99_step_adu": 2.98,
           "lut33_primary_reversals": 0
         },
         "sky_blue": {
-          "analytic_max_step_adu": 2.379,
-          "analytic_p99_step_adu": 1.29,
-          "lut33_max_step_adu": 1.518,
-          "lut33_p99_step_adu": 1.279,
+          "analytic_max_step_adu": 2.04,
+          "analytic_p99_step_adu": 2.004,
+          "lut33_max_step_adu": 2.342,
+          "lut33_p99_step_adu": 2.311,
           "lut33_primary_reversals": 0
         },
         "sunset": {
-          "analytic_max_step_adu": 1.925,
-          "analytic_p99_step_adu": 1.888,
-          "lut33_max_step_adu": 1.99,
-          "lut33_p99_step_adu": 1.885,
+          "analytic_max_step_adu": 1.635,
+          "analytic_p99_step_adu": 1.632,
+          "lut33_max_step_adu": 1.855,
+          "lut33_p99_step_adu": 1.623,
           "lut33_primary_reversals": 0
         }
       },
@@ -61,31 +61,31 @@
     "cs800t_day": {
       "v5": {
         "gray": {
-          "analytic_max_step_adu": 2.071,
-          "analytic_p99_step_adu": 2.052,
-          "lut33_max_step_adu": 2.059,
-          "lut33_p99_step_adu": 1.994,
+          "analytic_max_step_adu": 1.733,
+          "analytic_p99_step_adu": 1.724,
+          "lut33_max_step_adu": 1.714,
+          "lut33_p99_step_adu": 1.714,
           "lut33_primary_reversals": 0
         },
         "red_neon": {
-          "analytic_max_step_adu": 2.692,
-          "analytic_p99_step_adu": 2.577,
-          "lut33_max_step_adu": 2.739,
-          "lut33_p99_step_adu": 2.479,
+          "analytic_max_step_adu": 2.516,
+          "analytic_p99_step_adu": 2.495,
+          "lut33_max_step_adu": 2.486,
+          "lut33_p99_step_adu": 2.486,
           "lut33_primary_reversals": 0
         },
         "sky_blue": {
-          "analytic_max_step_adu": 1.779,
-          "analytic_p99_step_adu": 1.172,
-          "lut33_max_step_adu": 1.213,
-          "lut33_p99_step_adu": 1.169,
+          "analytic_max_step_adu": 2.422,
+          "analytic_p99_step_adu": 2.258,
+          "lut33_max_step_adu": 2.515,
+          "lut33_p99_step_adu": 2.514,
           "lut33_primary_reversals": 0
         },
         "sunset": {
-          "analytic_max_step_adu": 1.687,
-          "analytic_p99_step_adu": 1.676,
-          "lut33_max_step_adu": 1.748,
-          "lut33_p99_step_adu": 1.684,
+          "analytic_max_step_adu": 1.393,
+          "analytic_p99_step_adu": 1.392,
+          "lut33_max_step_adu": 1.534,
+          "lut33_p99_step_adu": 1.423,
           "lut33_primary_reversals": 0
         }
       },
@@ -117,31 +117,31 @@
     "vision3_500t_night": {
       "v5": {
         "gray": {
-          "analytic_max_step_adu": 1.689,
-          "analytic_p99_step_adu": 1.661,
-          "lut33_max_step_adu": 1.63,
-          "lut33_p99_step_adu": 1.629,
+          "analytic_max_step_adu": 1.541,
+          "analytic_p99_step_adu": 1.533,
+          "lut33_max_step_adu": 1.519,
+          "lut33_p99_step_adu": 1.519,
           "lut33_primary_reversals": 0
         },
         "red_neon": {
-          "analytic_max_step_adu": 2.669,
-          "analytic_p99_step_adu": 2.584,
-          "lut33_max_step_adu": 2.68,
-          "lut33_p99_step_adu": 2.537,
+          "analytic_max_step_adu": 2.584,
+          "analytic_p99_step_adu": 2.559,
+          "lut33_max_step_adu": 2.594,
+          "lut33_p99_step_adu": 2.594,
           "lut33_primary_reversals": 0
         },
         "sky_blue": {
-          "analytic_max_step_adu": 3.181,
-          "analytic_p99_step_adu": 1.493,
-          "lut33_max_step_adu": 1.6,
-          "lut33_p99_step_adu": 1.517,
+          "analytic_max_step_adu": 1.69,
+          "analytic_p99_step_adu": 1.686,
+          "lut33_max_step_adu": 1.729,
+          "lut33_p99_step_adu": 1.7,
           "lut33_primary_reversals": 0
         },
         "sunset": {
-          "analytic_max_step_adu": 1.536,
-          "analytic_p99_step_adu": 1.523,
-          "lut33_max_step_adu": 1.607,
-          "lut33_p99_step_adu": 1.541,
+          "analytic_max_step_adu": 1.484,
+          "analytic_p99_step_adu": 1.481,
+          "lut33_max_step_adu": 1.651,
+          "lut33_p99_step_adu": 1.47,
           "lut33_primary_reversals": 0
         }
       },
@@ -173,31 +173,31 @@
     "vision3_500t_day": {
       "v5": {
         "gray": {
-          "analytic_max_step_adu": 1.858,
-          "analytic_p99_step_adu": 1.833,
-          "lut33_max_step_adu": 1.845,
-          "lut33_p99_step_adu": 1.806,
+          "analytic_max_step_adu": 1.726,
+          "analytic_p99_step_adu": 1.72,
+          "lut33_max_step_adu": 1.714,
+          "lut33_p99_step_adu": 1.714,
           "lut33_primary_reversals": 0
         },
         "red_neon": {
-          "analytic_max_step_adu": 2.187,
-          "analytic_p99_step_adu": 2.127,
-          "lut33_max_step_adu": 2.185,
-          "lut33_p99_step_adu": 2.1,
+          "analytic_max_step_adu": 2.307,
+          "analytic_p99_step_adu": 2.292,
+          "lut33_max_step_adu": 2.293,
+          "lut33_p99_step_adu": 2.293,
           "lut33_primary_reversals": 0
         },
         "sky_blue": {
-          "analytic_max_step_adu": 1.811,
-          "analytic_p99_step_adu": 1.122,
-          "lut33_max_step_adu": 1.236,
-          "lut33_p99_step_adu": 1.139,
+          "analytic_max_step_adu": 1.707,
+          "analytic_p99_step_adu": 1.704,
+          "lut33_max_step_adu": 1.724,
+          "lut33_p99_step_adu": 1.717,
           "lut33_primary_reversals": 0
         },
         "sunset": {
-          "analytic_max_step_adu": 1.407,
-          "analytic_p99_step_adu": 1.391,
-          "lut33_max_step_adu": 1.427,
-          "lut33_p99_step_adu": 1.405,
+          "analytic_max_step_adu": 1.342,
+          "analytic_p99_step_adu": 1.34,
+          "lut33_max_step_adu": 1.476,
+          "lut33_p99_step_adu": 1.35,
           "lut33_primary_reversals": 0
         }
       },
@@ -229,31 +229,31 @@
     "vision3_250d": {
       "v5": {
         "gray": {
-          "analytic_max_step_adu": 1.666,
-          "analytic_p99_step_adu": 1.646,
-          "lut33_max_step_adu": 1.614,
-          "lut33_p99_step_adu": 1.614,
+          "analytic_max_step_adu": 1.51,
+          "analytic_p99_step_adu": 1.504,
+          "lut33_max_step_adu": 1.497,
+          "lut33_p99_step_adu": 1.497,
           "lut33_primary_reversals": 0
         },
         "red_neon": {
-          "analytic_max_step_adu": 2.549,
-          "analytic_p99_step_adu": 2.482,
-          "lut33_max_step_adu": 2.551,
-          "lut33_p99_step_adu": 2.455,
+          "analytic_max_step_adu": 2.535,
+          "analytic_p99_step_adu": 2.505,
+          "lut33_max_step_adu": 2.522,
+          "lut33_p99_step_adu": 2.522,
           "lut33_primary_reversals": 0
         },
         "sky_blue": {
-          "analytic_max_step_adu": 3.264,
-          "analytic_p99_step_adu": 1.52,
-          "lut33_max_step_adu": 1.662,
-          "lut33_p99_step_adu": 1.551,
+          "analytic_max_step_adu": 1.674,
+          "analytic_p99_step_adu": 1.671,
+          "lut33_max_step_adu": 1.724,
+          "lut33_p99_step_adu": 1.698,
           "lut33_primary_reversals": 0
         },
         "sunset": {
-          "analytic_max_step_adu": 1.549,
-          "analytic_p99_step_adu": 1.54,
-          "lut33_max_step_adu": 1.618,
-          "lut33_p99_step_adu": 1.558,
+          "analytic_max_step_adu": 1.482,
+          "analytic_p99_step_adu": 1.481,
+          "lut33_max_step_adu": 1.655,
+          "lut33_p99_step_adu": 1.476,
           "lut33_primary_reversals": 0
         }
       },
@@ -511,25 +511,25 @@
     "cs800t_night_directneg": {
       "print_2383_preset": "cs800t_night",
       "print_2383_tone_luma": {
-        "sh20": 0.0586,
-        "mid50": 0.5516,
-        "hi80": 0.8864
+        "sh20": 0.1842,
+        "mid50": 0.5816,
+        "hi80": 0.865
       },
       "direct_neg_tone_luma": {
-        "sh20": 0.2542,
+        "sh20": 0.2545,
         "mid50": 0.5644,
         "hi80": 0.8192
       },
-      "shadow_lift_ratio_at_srgb20": 4.34,
+      "shadow_lift_ratio_at_srgb20": 1.38,
       "print_2383_midtone_lab": [
-        58.5,
-        1.63,
-        -2.75
+        66.79,
+        0.08,
+        -0.99
       ],
       "direct_neg_midtone_lab": [
-        59.76,
-        -0.45,
-        1.6
+        65.29,
+        -0.08,
+        0.42
       ],
       "direct_neg_ramp_smoothness": {
         "gray": {
@@ -565,25 +565,25 @@
     "cs800t_day_directneg": {
       "print_2383_preset": "cs800t_day",
       "print_2383_tone_luma": {
-        "sh20": 0.0722,
-        "mid50": 0.5631,
-        "hi80": 0.8908
+        "sh20": 0.2023,
+        "mid50": 0.5895,
+        "hi80": 0.8721
       },
       "direct_neg_tone_luma": {
-        "sh20": 0.2764,
+        "sh20": 0.2767,
         "mid50": 0.5867,
         "hi80": 0.8419
       },
-      "shadow_lift_ratio_at_srgb20": 3.83,
+      "shadow_lift_ratio_at_srgb20": 1.37,
       "print_2383_midtone_lab": [
-        59.89,
-        -3.93,
-        -14.05
+        67.44,
+        -1.74,
+        -3.47
       ],
       "direct_neg_midtone_lab": [
-        62.0,
-        -2.61,
-        -6.44
+        67.13,
+        -1.04,
+        -1.74
       ],
       "direct_neg_ramp_smoothness": {
         "gray": {
@@ -619,25 +619,25 @@
     "vision3_500t_night_directneg": {
       "print_2383_preset": "vision3_500t_night",
       "print_2383_tone_luma": {
-        "sh20": 0.0933,
-        "mid50": 0.5782,
-        "hi80": 0.8755
+        "sh20": 0.207,
+        "mid50": 0.5919,
+        "hi80": 0.8627
       },
       "direct_neg_tone_luma": {
-        "sh20": 0.3278,
+        "sh20": 0.3282,
         "mid50": 0.6203,
-        "hi80": 0.841
+        "hi80": 0.8411
       },
-      "shadow_lift_ratio_at_srgb20": 3.51,
+      "shadow_lift_ratio_at_srgb20": 1.59,
       "print_2383_midtone_lab": [
-        61.11,
-        -0.37,
-        -2.72
+        67.62,
+        -0.18,
+        -1.07
       ],
       "direct_neg_midtone_lab": [
-        65.18,
-        0.65,
-        0.51
+        70.01,
+        0.21,
+        0.14
       ],
       "direct_neg_ramp_smoothness": {
         "gray": {
@@ -673,25 +673,25 @@
     "vision3_500t_day_directneg": {
       "print_2383_preset": "vision3_500t_day",
       "print_2383_tone_luma": {
-        "sh20": 0.1179,
-        "mid50": 0.5929,
-        "hi80": 0.8829
+        "sh20": 0.2252,
+        "mid50": 0.6023,
+        "hi80": 0.8724
       },
       "direct_neg_tone_luma": {
-        "sh20": 0.3456,
+        "sh20": 0.3459,
         "mid50": 0.6385,
         "hi80": 0.8623
       },
-      "shadow_lift_ratio_at_srgb20": 2.93,
+      "shadow_lift_ratio_at_srgb20": 1.54,
       "print_2383_midtone_lab": [
-        62.77,
-        -4.96,
-        -12.37
+        68.5,
+        -1.88,
+        -3.34
       ],
       "direct_neg_midtone_lab": [
-        66.96,
-        -1.3,
-        -6.43
+        71.47,
+        -0.64,
+        -1.73
       ],
       "direct_neg_ramp_smoothness": {
         "gray": {
@@ -727,25 +727,25 @@
     "vision3_250d_directneg": {
       "print_2383_preset": "vision3_250d",
       "print_2383_tone_luma": {
-        "sh20": 0.0936,
-        "mid50": 0.5769,
-        "hi80": 0.8741
+        "sh20": 0.2099,
+        "mid50": 0.5931,
+        "hi80": 0.8623
       },
       "direct_neg_tone_luma": {
-        "sh20": 0.33,
+        "sh20": 0.3304,
         "mid50": 0.62,
         "hi80": 0.8395
       },
-      "shadow_lift_ratio_at_srgb20": 3.53,
+      "shadow_lift_ratio_at_srgb20": 1.57,
       "print_2383_midtone_lab": [
-        60.98,
-        -0.25,
-        -0.27
+        67.72,
+        -0.09,
+        -0.46
       ],
       "direct_neg_midtone_lab": [
-        65.15,
-        1.14,
-        1.0
+        70.0,
+        0.37,
+        0.27
       ],
       "direct_neg_ramp_smoothness": {
         "gray": {

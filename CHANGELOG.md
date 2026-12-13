@@ -2,6 +2,14 @@
 
 All notable releases of **Open Camera Color Studio** (100% Pure MIT) are documented in this file.
 
+## [`v3.2.4`] - 2026-12-13
+
+### Fixed & Verified
+- **Kodak `2383` Positive Print Black-Crush Root-Cause Fix (`presets/spectral-film-v5/spectral_film_engine_v5.py`)**:
+  - Replaced `KODAK_2383_PRINT_AIM = [1.56, 1.52, 1.48]` (~1.6 EV too dark) with Kodak official `H-1-2383t` **`KODAK_2383_LAD = [1.09, 1.06, 1.03]`**, set `surround_gamma_comp = 1.00` for display-referred input, tuned `dye_density_scale = 1.08` and `print_exposure_scale = 0.56–0.68`, and added realistic `0.35%` 35mm theatrical projection flare (`proj_flare = 0.0035`) with crisp linear soft-floor `0.0020`.
+  - Restores clean 2383 shadow separation (`sRGB 0.20` luma `0.059–0.118 -> 0.184–0.225`; 45.7 MP *Tainan Night* shadow facade `11.8 -> 28.1 ADU` `2.38×`; *Veggie Galaxy* brick/foliage `61.7 -> 73.4 ADU`) while keeping `DirectNeg` scans `1.37×–1.59×` more open.
+  - Rebuilt all 17 V5 `.cube` / `.NP3 (0310)` presets, updated `test_spectral_v5_repo.py` and `v4_vs_v5_banding_and_directneg_benchmark.json`, re-rendered 45.7 MP SOOC proofs (`docs/images/v6-2383-lad-fix-compare.jpg`), and re-verified 4 full-system `z8-qemu` live sessions (`docs/images/v6-z8-qemu-live-v52-compare.jpg`, `z8_qemu_v52_live_telemetry.json`, `max_dR = +196.0 ADU`, `panics = 0`, `z8_unk = 0`, `physical_camera_verified = false`).
+
 ## [`v3.2.3`] - 2026-12-13
 
 ### Added & Verified

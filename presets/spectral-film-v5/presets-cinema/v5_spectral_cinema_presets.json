@@ -1,14 +1,10 @@
 {
+  "schema_version": "5.0.0",
   "presets": {
     "cs800t_night": {
       "preset_id": "cs800t_night",
       "stock_family": "CineStill 800T",
       "display_name": "CineStill 800T Night V5 (Anti-Banding 2383 Print)",
-      "datasheet_citation": "Kodak H-1-5219t + C-41 (CD-4) + Kodak H-1-2383t",
-      "shoulder_mode": "cinema_shoulder",
-      "readout_mode": "2383_print",
-      "scene_illuminant": "3200K",
-      "film_balance_illuminant": "3200K",
       "files": {
         "cube_33": "CS800T_Night_V5_Cinema_33.cube",
         "np3_0310": "CS800T_Night_V5_Cinema.NP3"
@@ -31,57 +27,22 @@
         ],
         "has_nan_or_inf": false,
         "min_value": 0.0,
-        "max_value": 0.931497,
-        "gray_axis_max_second_diff": 0.015421000000000004,
+        "max_value": 0.934709,
+        "gray_axis_max_second_diff": 0.012499000000000024,
         "gray_axis_monotonic_luma": true,
-        "gray_axis_min_luma_step": 0.00012663099999998817,
-        "gray_axis_max_chroma_rgb_spread": 0.036250000000000004,
-        "grid_monotonic_inversion_ratio": 0.0005165289256198347,
+        "gray_axis_min_luma_step": 0.0024927822000000016,
+        "gray_axis_max_chroma_rgb_spread": 0.06107000000000001,
+        "grid_monotonic_inversion_ratio": 2.869605142332415e-05,
         "errors": [],
         "embedded_cube_c_compatible": true
       },
       "lut_vs_analytic_deltaE00": {
         "count": 2000,
-        "mean": 0.021929743218170757,
-        "median": 0.014067142759485333,
-        "p95": 0.06393296468957235,
-        "p99": 0.13095304332256033,
-        "max": 0.5352808359268101
-      },
-      "ramp_smoothness_320steps": {
-        "gray": {
-          "analytic_max_step_adu": 1.779,
-          "analytic_p99_step_adu": 1.739,
-          "lut33_max_step_adu": 1.696,
-          "lut33_p99_step_adu": 1.692,
-          "lut33_primary_reversals": 0
-        },
-        "red_neon": {
-          "analytic_max_step_adu": 3.489,
-          "analytic_p99_step_adu": 3.16,
-          "lut33_max_step_adu": 3.483,
-          "lut33_p99_step_adu": 3.077,
-          "lut33_primary_reversals": 0
-        },
-        "sky_blue": {
-          "analytic_max_step_adu": 1.983,
-          "analytic_p99_step_adu": 1.181,
-          "lut33_max_step_adu": 1.303,
-          "lut33_p99_step_adu": 1.155,
-          "lut33_primary_reversals": 0
-        },
-        "sunset": {
-          "analytic_max_step_adu": 1.825,
-          "analytic_p99_step_adu": 1.79,
-          "lut33_max_step_adu": 1.886,
-          "lut33_p99_step_adu": 1.787,
-          "lut33_primary_reversals": 0
-        }
-      },
-      "tone_luma_at_20_50_80": {
-        "sh20": 0.0808,
-        "mid50": 0.5479,
-        "hi80": 0.8375
+        "mean": 0.016051547413930372,
+        "median": 0.009696918076367692,
+        "p95": 0.049944294936980896,
+        "p99": 0.10912458617112734,
+        "max": 0.36823367101898663
       },
       "np3_validation": {
         "valid": true,
@@ -101,43 +62,43 @@
       "np3_fit_diagnostics": {
         "profile_name": "CS800T Night V5 Cin",
         "byte_size": 1030,
-        "black_anchor_y": 0.0667,
-        "lut_black_y": 0.0612,
-        "white_anchor_y": 0.9176,
+        "black_anchor_y": 0.0627,
+        "lut_black_y": 0.0562,
+        "white_anchor_y": 0.9098,
         "lut_white_y": 0.9107,
         "curve_sign_flips_gt_0008": 1,
         "subdomains_vs_cube_fit_grid": {
           "all": {
             "count": 1978,
-            "mean": 4.457001812531123,
-            "median": 3.962114553715754,
-            "p95": 9.344999609474986,
-            "p99": 12.352088989833149,
-            "max": 19.80633154633738
+            "mean": 3.941086694488771,
+            "median": 3.562163860173571,
+            "p95": 7.534046088670526,
+            "p99": 10.120256700729167,
+            "max": 15.271476404014223
           },
           "skin": {
             "count": 40,
-            "mean": 4.242462318004305,
-            "median": 4.256857358456456,
-            "p95": 7.354392973167542,
-            "p99": 8.984068239304431,
-            "max": 9.729424042254882
+            "mean": 2.804842890135613,
+            "median": 2.880898989686089,
+            "p95": 4.720054130102003,
+            "p99": 6.012531882903135,
+            "max": 6.042144060799616
           },
           "gray": {
             "count": 75,
-            "mean": 3.4443022259700973,
-            "median": 2.9393957035763436,
-            "p95": 6.62648186704107,
-            "p99": 7.640451778106052,
-            "max": 8.367368987347312
+            "mean": 3.591575150855104,
+            "median": 3.3119425045957325,
+            "p95": 6.731407157881889,
+            "p99": 7.541111757335674,
+            "max": 7.541111757335674
           },
           "high_sat": {
             "count": 1265,
-            "mean": 4.661704651264871,
-            "median": 4.183704344415284,
-            "p95": 9.616839876526791,
-            "p99": 12.93961614847921,
-            "max": 19.80633154633738
+            "mean": 4.122173038967175,
+            "median": 3.8428529766199415,
+            "p95": 7.882964733505612,
+            "p99": 10.005206508820585,
+            "max": 15.271476404014223
           }
         },
         "validation": {
@@ -159,217 +120,43 @@
       "np3_vs_cube_deltaE00_random_2000": {
         "all": {
           "count": 2000,
-          "mean": 4.250907117839275,
-          "median": 3.90169833927209,
-          "p95": 8.464614787760263,
-          "p99": 12.128227203623434,
-          "max": 17.151714844251405
+          "mean": 3.799002322516231,
+          "median": 3.5219813179685406,
+          "p95": 7.076574641726297,
+          "p99": 9.331531553591743,
+          "max": 12.151750820493854
         },
         "skin": {
           "count": 33,
-          "mean": 3.631627914645501,
-          "median": 3.7296412532241554,
-          "p95": 5.99856286436429,
-          "p99": 8.006588486621624,
-          "max": 8.91111427999172
+          "mean": 2.762251465484609,
+          "median": 2.6376179219799507,
+          "p95": 5.120059973934769,
+          "p99": 6.041049654062804,
+          "max": 6.077990406933958
         },
         "gray": {
           "count": 30,
-          "mean": 3.0426363180574763,
-          "median": 2.8243667065293536,
-          "p95": 5.806881195666543,
-          "p99": 7.156189416933109,
-          "max": 7.468956444938382
+          "mean": 3.8581159224921806,
+          "median": 3.784966226186497,
+          "p95": 7.029648970791044,
+          "p99": 7.188582113621795,
+          "max": 7.196461636872587
         },
         "high_sat": {
           "count": 1273,
-          "mean": 4.3022755011104366,
-          "median": 4.033186278949144,
-          "p95": 8.424929307409533,
-          "p99": 12.333402781666917,
-          "max": 17.151714844251405
+          "mean": 3.925921309169661,
+          "median": 3.672148677675654,
+          "p95": 7.40319934576852,
+          "p99": 9.78522158286355,
+          "max": 12.151750820493854
         }
       },
-      "physical_signatures": {
-        "black_point_rgb": [
-          0.0463,
-          0.0636,
-          0.0808
-        ],
-        "white_point_rgb": [
-          0.9205,
-          0.9101,
-          0.8877
-        ],
-        "peak_white_luma": 0.9107,
-        "shadow_gray_rgb": [
-          0.0606,
-          0.078,
-          0.0943
-        ],
-        "shadow_gray_lab": [
-          6.03,
-          -0.69,
-          -3.36
-        ],
-        "midtone_gray_rgb": [
-          0.5506,
-          0.5453,
-          0.5658
-        ],
-        "midtone_gray_lab": [
-          58.14,
-          1.54,
-          -2.61
-        ],
-        "highlight_gray_rgb": [
-          0.8981,
-          0.8803,
-          0.8639
-        ],
-        "highlight_gray_lab": [
-          89.58,
-          0.81,
-          2.58
-        ],
-        "contrast_span_sh_to_hi_L": 83.55,
-        "global_mean_chroma_ratio": 0.7184,
-        "hue_ring_max_dE00_step": 4.991,
-        "gray_strictly_monotonic": true,
-        "color_probes": {
-          "crimson_red": {
-            "in_rgb": [
-              0.82,
-              0.14,
-              0.16
-            ],
-            "out_rgb": [
-              0.794,
-              0.3194,
-              0.302
-            ],
-            "oklch_delta_L": 0.0383,
-            "oklch_chroma_ratio": 0.752,
-            "oklch_delta_hue_deg": -1.09
-          },
-          "tungsten_amber": {
-            "in_rgb": [
-              0.95,
-              0.68,
-              0.28
-            ],
-            "out_rgb": [
-              0.9119,
-              0.7049,
-              0.2871
-            ],
-            "oklch_delta_L": 0.0018,
-            "oklch_chroma_ratio": 0.9655,
-            "oklch_delta_hue_deg": 8.31
-          },
-          "light_skin": {
-            "in_rgb": [
-              0.76,
-              0.58,
-              0.49
-            ],
-            "out_rgb": [
-              0.8639,
-              0.6714,
-              0.5726
-            ],
-            "oklch_delta_L": 0.0767,
-            "oklch_chroma_ratio": 1.0479,
-            "oklch_delta_hue_deg": 0.69
-          },
-          "dark_skin": {
-            "in_rgb": [
-              0.45,
-              0.32,
-              0.26
-            ],
-            "out_rgb": [
-              0.4898,
-              0.3197,
-              0.2654
-            ],
-            "oklch_delta_L": 0.0128,
-            "oklch_chroma_ratio": 1.2347,
-            "oklch_delta_hue_deg": -7.32
-          },
-          "foliage_green": {
-            "in_rgb": [
-              0.22,
-              0.52,
-              0.24
-            ],
-            "out_rgb": [
-              0.1872,
-              0.3336,
-              0.2647
-            ],
-            "oklch_delta_L": -0.1338,
-            "oklch_chroma_ratio": 0.403,
-            "oklch_delta_hue_deg": 17.84
-          },
-          "neon_cyan": {
-            "in_rgb": [
-              0.12,
-              0.76,
-              0.8
-            ],
-            "out_rgb": [
-              0.06,
-              0.676,
-              0.7464
-            ],
-            "oklch_delta_L": -0.0594,
-            "oklch_chroma_ratio": 0.9477,
-            "oklch_delta_hue_deg": 6.3
-          },
-          "cobalt_blue": {
-            "in_rgb": [
-              0.16,
-              0.32,
-              0.78
-            ],
-            "out_rgb": [
-              0.1431,
-              0.3248,
-              0.5705
-            ],
-            "oklch_delta_L": -0.0401,
-            "oklch_chroma_ratio": 0.6096,
-            "oklch_delta_hue_deg": -8.35
-          }
-        }
-      },
-      "recommended_settings": {
-        "in_camera_white_balance": "3200K-3800K manual",
-        "z8_halation_v4": {
-          "enabled": true,
-          "profile": 0,
-          "profile_name": "CS800T Continuous Non-Clipped Crimson",
-          "level": 2
-        },
-        "z8_zfg1_grain": {
-          "enabled": true,
-          "bin": "ZF_GRAIN_CINEMA_500T.BIN",
-          "strength": 4,
-          "size": 2
-        }
-      },
-      "build_seconds": 27.52
+      "build_seconds": 22.13
     },
     "vision3_500t_night": {
       "preset_id": "vision3_500t_night",
       "stock_family": "Kodak Vision3 500T (5219)",
       "display_name": "Kodak Vision3 500T 5219 Night V5 (Anti-Banding 2383 Print)",
-      "datasheet_citation": "Kodak Vision3 500T 5219 (H-1-5219t) + Kodak 2383 (H-1-2383t)",
-      "shoulder_mode": "cinema_shoulder",
-      "readout_mode": "2383_print",
-      "scene_illuminant": "3200K",
-      "film_balance_illuminant": "3200K",
       "files": {
         "cube_33": "Vision3_500T_Night_V5_Cinema_33.cube",
         "np3_0310": "Vision3_500T_Night_V5_Cinema.NP3"
@@ -391,58 +178,23 @@
           1.0
         ],
         "has_nan_or_inf": false,
-        "min_value": 0.036706,
-        "max_value": 0.92302,
-        "gray_axis_max_second_diff": 0.012562000000000004,
+        "min_value": 0.0,
+        "max_value": 0.92535,
+        "gray_axis_max_second_diff": 0.011252000000000012,
         "gray_axis_monotonic_luma": true,
-        "gray_axis_min_luma_step": 0.0003937882000000087,
-        "gray_axis_max_chroma_rgb_spread": 0.035314999999999985,
-        "grid_monotonic_inversion_ratio": 6.695745332108968e-05,
+        "gray_axis_min_luma_step": 0.004070414800000005,
+        "gray_axis_max_chroma_rgb_spread": 0.06183099999999997,
+        "grid_monotonic_inversion_ratio": 0.0,
         "errors": [],
         "embedded_cube_c_compatible": true
       },
       "lut_vs_analytic_deltaE00": {
         "count": 2000,
-        "mean": 0.018067928247950615,
-        "median": 0.011730220201898317,
-        "p95": 0.04903061345377879,
-        "p99": 0.12535474917929054,
-        "max": 0.4901605670977404
-      },
-      "ramp_smoothness_320steps": {
-        "gray": {
-          "analytic_max_step_adu": 1.601,
-          "analytic_p99_step_adu": 1.576,
-          "lut33_max_step_adu": 1.545,
-          "lut33_p99_step_adu": 1.544,
-          "lut33_primary_reversals": 0
-        },
-        "red_neon": {
-          "analytic_max_step_adu": 2.53,
-          "analytic_p99_step_adu": 2.449,
-          "lut33_max_step_adu": 2.54,
-          "lut33_p99_step_adu": 2.405,
-          "lut33_primary_reversals": 0
-        },
-        "sky_blue": {
-          "analytic_max_step_adu": 2.952,
-          "analytic_p99_step_adu": 1.275,
-          "lut33_max_step_adu": 1.384,
-          "lut33_p99_step_adu": 1.278,
-          "lut33_primary_reversals": 0
-        },
-        "sunset": {
-          "analytic_max_step_adu": 1.455,
-          "analytic_p99_step_adu": 1.443,
-          "lut33_max_step_adu": 1.523,
-          "lut33_p99_step_adu": 1.461,
-          "lut33_primary_reversals": 0
-        }
-      },
-      "tone_luma_at_20_50_80": {
-        "sh20": 0.1137,
-        "mid50": 0.5732,
-        "hi80": 0.8294
+        "mean": 0.014596065471704013,
+        "median": 0.008644432330018645,
+        "p95": 0.04479815386507027,
+        "p99": 0.12401687814449848,
+        "max": 0.2452372982523935
       },
       "np3_validation": {
         "valid": true,
@@ -462,43 +214,43 @@
       "np3_fit_diagnostics": {
         "profile_name": "V3 500T Night V5 Ci",
         "byte_size": 1042,
-        "black_anchor_y": 0.0706,
-        "lut_black_y": 0.0627,
-        "white_anchor_y": 0.9216,
+        "black_anchor_y": 0.0667,
+        "lut_black_y": 0.0603,
+        "white_anchor_y": 0.9137,
         "lut_white_y": 0.9088,
         "curve_sign_flips_gt_0008": 1,
         "subdomains_vs_cube_fit_grid": {
           "all": {
             "count": 1978,
-            "mean": 4.230663075686792,
-            "median": 3.8341906710247167,
-            "p95": 8.338098635305311,
-            "p99": 11.790844448202682,
-            "max": 16.82428225843911
+            "mean": 3.797135317833404,
+            "median": 3.5001140799531747,
+            "p95": 7.276822053201675,
+            "p99": 9.891571437245366,
+            "max": 13.821834987467145
           },
           "skin": {
             "count": 40,
-            "mean": 3.8355945636272084,
-            "median": 3.9299708317217172,
-            "p95": 5.956427827260363,
-            "p99": 7.134469517809683,
-            "max": 7.1689752085503144
+            "mean": 2.7097342476168236,
+            "median": 2.669827975557367,
+            "p95": 4.685294801413475,
+            "p99": 5.734413356598623,
+            "max": 5.816677847780049
           },
           "gray": {
             "count": 75,
-            "mean": 3.846412504504383,
-            "median": 3.3442716385245155,
-            "p95": 6.552329752707438,
-            "p99": 7.331994725675886,
-            "max": 7.373999545747868
+            "mean": 3.5791251467034204,
+            "median": 3.5365327927475065,
+            "p95": 6.099698636315228,
+            "p99": 6.736512197864075,
+            "max": 6.736512197864075
           },
           "high_sat": {
             "count": 1265,
-            "mean": 4.381272609643653,
-            "median": 4.053371106382591,
-            "p95": 8.432221075764847,
-            "p99": 11.248171716190098,
-            "max": 16.82428225843911
+            "mean": 4.028979933630032,
+            "median": 3.7621180064335795,
+            "p95": 7.61301745604665,
+            "p99": 10.058027318787198,
+            "max": 13.821834987467145
           }
         },
         "validation": {
@@ -520,217 +272,43 @@
       "np3_vs_cube_deltaE00_random_2000": {
         "all": {
           "count": 2000,
-          "mean": 4.007745090639388,
-          "median": 3.6453632026629137,
-          "p95": 8.000038575812635,
-          "p99": 9.837908783850075,
-          "max": 13.372165624224014
+          "mean": 3.5625849945987764,
+          "median": 3.30641649633462,
+          "p95": 6.756746664735062,
+          "p99": 8.639696744646946,
+          "max": 10.210292989286751
         },
         "skin": {
           "count": 53,
-          "mean": 3.3370746739896933,
-          "median": 3.4907760889020922,
-          "p95": 5.081462701742652,
-          "p99": 6.385441478442678,
-          "max": 7.23269210334599
+          "mean": 2.4384718343305756,
+          "median": 2.376993194813945,
+          "p95": 4.2538842544452455,
+          "p99": 4.87148512447272,
+          "max": 5.346925368042648
         },
         "gray": {
           "count": 28,
-          "mean": 4.406456615842961,
-          "median": 4.356629971908982,
-          "p95": 7.503629013374817,
-          "p99": 9.471533992921291,
-          "max": 10.096270262047003
+          "mean": 3.991908655810814,
+          "median": 3.0183360990407495,
+          "p95": 7.50537676207888,
+          "p99": 9.297997347371668,
+          "max": 9.89521272661911
         },
         "high_sat": {
           "count": 1257,
-          "mean": 4.124170724236944,
-          "median": 3.796029924496052,
-          "p95": 8.064761805016328,
-          "p99": 9.967223855834979,
-          "max": 13.372165624224014
+          "mean": 3.799478667467488,
+          "median": 3.536833611988911,
+          "p95": 6.936403643142689,
+          "p99": 8.971649726112835,
+          "max": 10.210292989286751
         }
       },
-      "physical_signatures": {
-        "black_point_rgb": [
-          0.0514,
-          0.0649,
-          0.0741
-        ],
-        "white_point_rgb": [
-          0.911,
-          0.9089,
-          0.9012
-        ],
-        "peak_white_luma": 0.9088,
-        "shadow_gray_rgb": [
-          0.0896,
-          0.1048,
-          0.1124
-        ],
-        "shadow_gray_lab": [
-          9.31,
-          -1.28,
-          -1.95
-        ],
-        "midtone_gray_rgb": [
-          0.5616,
-          0.5748,
-          0.5909
-        ],
-        "midtone_gray_lab": [
-          60.62,
-          -0.4,
-          -2.58
-        ],
-        "highlight_gray_rgb": [
-          0.8846,
-          0.8768,
-          0.872
-        ],
-        "highlight_gray_lab": [
-          89.15,
-          0.45,
-          0.83
-        ],
-        "contrast_span_sh_to_hi_L": 79.84,
-        "global_mean_chroma_ratio": 0.6282,
-        "hue_ring_max_dE00_step": 4.356,
-        "gray_strictly_monotonic": true,
-        "color_probes": {
-          "crimson_red": {
-            "in_rgb": [
-              0.82,
-              0.14,
-              0.16
-            ],
-            "out_rgb": [
-              0.7987,
-              0.3808,
-              0.321
-            ],
-            "oklch_delta_L": 0.0629,
-            "oklch_chroma_ratio": 0.6712,
-            "oklch_delta_hue_deg": 3.74
-          },
-          "tungsten_amber": {
-            "in_rgb": [
-              0.95,
-              0.68,
-              0.28
-            ],
-            "out_rgb": [
-              0.9002,
-              0.7206,
-              0.3947
-            ],
-            "oklch_delta_L": 0.0095,
-            "oklch_chroma_ratio": 0.8145,
-            "oklch_delta_hue_deg": 7.24
-          },
-          "light_skin": {
-            "in_rgb": [
-              0.76,
-              0.58,
-              0.49
-            ],
-            "out_rgb": [
-              0.8376,
-              0.6836,
-              0.6075
-            ],
-            "oklch_delta_L": 0.078,
-            "oklch_chroma_ratio": 0.8277,
-            "oklch_delta_hue_deg": -0.05
-          },
-          "dark_skin": {
-            "in_rgb": [
-              0.45,
-              0.32,
-              0.26
-            ],
-            "out_rgb": [
-              0.5057,
-              0.374,
-              0.31
-            ],
-            "oklch_delta_L": 0.0485,
-            "oklch_chroma_ratio": 0.998,
-            "oklch_delta_hue_deg": 1.27
-          },
-          "foliage_green": {
-            "in_rgb": [
-              0.22,
-              0.52,
-              0.24
-            ],
-            "out_rgb": [
-              0.2325,
-              0.3947,
-              0.3195
-            ],
-            "oklch_delta_L": -0.0808,
-            "oklch_chroma_ratio": 0.4337,
-            "oklch_delta_hue_deg": 18.41
-          },
-          "neon_cyan": {
-            "in_rgb": [
-              0.12,
-              0.76,
-              0.8
-            ],
-            "out_rgb": [
-              0.16,
-              0.6963,
-              0.7626
-            ],
-            "oklch_delta_L": -0.0419,
-            "oklch_chroma_ratio": 0.9195,
-            "oklch_delta_hue_deg": 5.92
-          },
-          "cobalt_blue": {
-            "in_rgb": [
-              0.16,
-              0.32,
-              0.78
-            ],
-            "out_rgb": [
-              0.1669,
-              0.382,
-              0.5957
-            ],
-            "oklch_delta_L": 0.0009,
-            "oklch_chroma_ratio": 0.5587,
-            "oklch_delta_hue_deg": -14.41
-          }
-        }
-      },
-      "recommended_settings": {
-        "in_camera_white_balance": "3200K-3600K manual",
-        "z8_halation_v4": {
-          "enabled": false,
-          "profile": 0,
-          "profile_name": "OFF (Remjet Intact)",
-          "level": 0
-        },
-        "z8_zfg1_grain": {
-          "enabled": true,
-          "bin": "ZF_GRAIN_CINEMA_500T.BIN",
-          "strength": 3,
-          "size": 2
-        }
-      },
-      "build_seconds": 26.65
+      "build_seconds": 22.06
     },
     "vision3_250d": {
       "preset_id": "vision3_250d",
       "stock_family": "Kodak Vision3 250D (5207)",
       "display_name": "Kodak Vision3 250D 5207 V5 (Anti-Banding 2383 Print)",
-      "datasheet_citation": "Kodak Vision3 250D 5207 (H-1-5207t) + Kodak 2383 (H-1-2383t)",
-      "shoulder_mode": "cinema_shoulder",
-      "readout_mode": "2383_print",
-      "scene_illuminant": "D55",
-      "film_balance_illuminant": "D55",
       "files": {
         "cube_33": "Vision3_250D_5207_V5_Cinema_33.cube",
         "np3_0310": "Vision3_250D_5207_V5_Cinema.NP3"
@@ -752,58 +330,23 @@
           1.0
         ],
         "has_nan_or_inf": false,
-        "min_value": 0.055171,
-        "max_value": 0.926831,
-        "gray_axis_max_second_diff": 0.01185700000000002,
+        "min_value": 0.0,
+        "max_value": 0.929777,
+        "gray_axis_max_second_diff": 0.011922999999999975,
         "gray_axis_monotonic_luma": true,
-        "gray_axis_min_luma_step": 0.00038867300000000604,
-        "gray_axis_max_chroma_rgb_spread": 0.020923000000000025,
-        "grid_monotonic_inversion_ratio": 4.782675237220692e-05,
+        "gray_axis_min_luma_step": 0.004152429799999982,
+        "gray_axis_max_chroma_rgb_spread": 0.03385200000000005,
+        "grid_monotonic_inversion_ratio": 1.9130700948882767e-05,
         "errors": [],
         "embedded_cube_c_compatible": true
       },
       "lut_vs_analytic_deltaE00": {
         "count": 2000,
-        "mean": 0.0193914127119686,
-        "median": 0.011701727204619757,
-        "p95": 0.05537221729851865,
-        "p99": 0.15877670085368745,
-        "max": 0.49634957376034217
-      },
-      "ramp_smoothness_320steps": {
-        "gray": {
-          "analytic_max_step_adu": 1.579,
-          "analytic_p99_step_adu": 1.56,
-          "lut33_max_step_adu": 1.53,
-          "lut33_p99_step_adu": 1.53,
-          "lut33_primary_reversals": 0
-        },
-        "red_neon": {
-          "analytic_max_step_adu": 2.422,
-          "analytic_p99_step_adu": 2.358,
-          "lut33_max_step_adu": 2.423,
-          "lut33_p99_step_adu": 2.331,
-          "lut33_primary_reversals": 0
-        },
-        "sky_blue": {
-          "analytic_max_step_adu": 3.036,
-          "analytic_p99_step_adu": 1.327,
-          "lut33_max_step_adu": 1.403,
-          "lut33_p99_step_adu": 1.322,
-          "lut33_primary_reversals": 0
-        },
-        "sunset": {
-          "analytic_max_step_adu": 1.47,
-          "analytic_p99_step_adu": 1.462,
-          "lut33_max_step_adu": 1.535,
-          "lut33_p99_step_adu": 1.479,
-          "lut33_primary_reversals": 0
-        }
-      },
-      "tone_luma_at_20_50_80": {
-        "sh20": 0.114,
-        "mid50": 0.5721,
-        "hi80": 0.8285
+        "mean": 0.015543874380664506,
+        "median": 0.008520928041323905,
+        "p95": 0.04840083312120933,
+        "p99": 0.13925201706631052,
+        "max": 0.41191392368908997
       },
       "np3_validation": {
         "valid": true,
@@ -824,42 +367,42 @@
         "profile_name": "V3 250D 5207 V5 Cin",
         "byte_size": 1042,
         "black_anchor_y": 0.0706,
-        "lut_black_y": 0.0622,
-        "white_anchor_y": 0.9176,
+        "lut_black_y": 0.0623,
+        "white_anchor_y": 0.9059,
         "lut_white_y": 0.9098,
         "curve_sign_flips_gt_0008": 1,
         "subdomains_vs_cube_fit_grid": {
           "all": {
             "count": 1978,
-            "mean": 3.910072164793573,
-            "median": 3.399998391400823,
-            "p95": 7.855361763330182,
-            "p99": 11.709033029826347,
-            "max": 17.68531410347994
+            "mean": 3.4845555722797847,
+            "median": 3.1302577819214017,
+            "p95": 6.794238537683274,
+            "p99": 10.321731644121076,
+            "max": 15.351538371565837
           },
           "skin": {
             "count": 40,
-            "mean": 3.4784017346718046,
-            "median": 3.5441810721788514,
-            "p95": 5.978829963300176,
-            "p99": 6.241049847239825,
-            "max": 6.325653675053092
+            "mean": 2.4604999905462512,
+            "median": 2.385878919425818,
+            "p95": 3.866277499696063,
+            "p99": 5.428360760717664,
+            "max": 5.700319672114091
           },
           "gray": {
             "count": 75,
-            "mean": 3.6667997098775413,
-            "median": 3.0820325289967814,
-            "p95": 6.6872260038912446,
-            "p99": 7.488445014213477,
-            "max": 7.641218937149021
+            "mean": 3.7490552806609383,
+            "median": 3.5638654099141354,
+            "p95": 6.64838525736431,
+            "p99": 7.244524341297184,
+            "max": 7.244524341297184
           },
           "high_sat": {
             "count": 1265,
-            "mean": 3.9462381201941596,
-            "median": 3.496455439390443,
-            "p95": 7.8050836426855525,
-            "p99": 11.341904825427957,
-            "max": 17.68531410347994
+            "mean": 3.5770836043700096,
+            "median": 3.214088586427492,
+            "p95": 6.81567856238417,
+            "p99": 10.409882090017625,
+            "max": 15.351538371565837
           }
         },
         "validation": {
@@ -881,207 +424,38 @@
       "np3_vs_cube_deltaE00_random_2000": {
         "all": {
           "count": 2000,
-          "mean": 3.857406527968438,
-          "median": 3.4034904693469286,
-          "p95": 7.7397093762463705,
-          "p99": 10.806233187843576,
-          "max": 16.86897715720073
+          "mean": 3.336403039293784,
+          "median": 2.97236278054684,
+          "p95": 6.587796055435746,
+          "p99": 9.615286150737758,
+          "max": 14.687619200401365
         },
         "skin": {
           "count": 37,
-          "mean": 3.4143697383033724,
-          "median": 3.3536111603547174,
-          "p95": 5.225866166227013,
-          "p99": 5.872741598729151,
-          "max": 5.885591672360664
+          "mean": 2.403166176181999,
+          "median": 2.378985954940944,
+          "p95": 4.214482690399058,
+          "p99": 5.134689161223011,
+          "max": 5.410528543810119
         },
         "gray": {
           "count": 29,
-          "mean": 3.917840540370187,
-          "median": 3.436917526793447,
-          "p95": 6.80198389934538,
-          "p99": 7.146723086674496,
-          "max": 7.250073022122616
+          "mean": 3.5970723888183698,
+          "median": 3.364057258630692,
+          "p95": 7.197952538055847,
+          "p99": 8.442061870975927,
+          "max": 8.507288175943431
         },
         "high_sat": {
           "count": 1268,
-          "mean": 3.9367168670033608,
-          "median": 3.5018982145308737,
-          "p95": 7.838550778888117,
-          "p99": 11.046865991168465,
-          "max": 16.86897715720073
+          "mean": 3.5131089904234507,
+          "median": 3.0884370817652735,
+          "p95": 6.937042553003084,
+          "p99": 9.96998464743687,
+          "max": 14.687619200401365
         }
       },
-      "physical_signatures": {
-        "black_point_rgb": [
-          0.0598,
-          0.0635,
-          0.057
-        ],
-        "white_point_rgb": [
-          0.9144,
-          0.9097,
-          0.8974
-        ],
-        "peak_white_luma": 0.9098,
-        "shadow_gray_rgb": [
-          0.0982,
-          0.1041,
-          0.0969
-        ],
-        "shadow_gray_lab": [
-          9.31,
-          -1.19,
-          1.03
-        ],
-        "midtone_gray_rgb": [
-          0.57,
-          0.5727,
-          0.5726
-        ],
-        "midtone_gray_lab": [
-          60.51,
-          -0.26,
-          -0.07
-        ],
-        "highlight_gray_rgb": [
-          0.8874,
-          0.8767,
-          0.8671
-        ],
-        "highlight_gray_lab": [
-          89.16,
-          0.49,
-          1.52
-        ],
-        "contrast_span_sh_to_hi_L": 79.85,
-        "global_mean_chroma_ratio": 0.6511,
-        "hue_ring_max_dE00_step": 4.36,
-        "gray_strictly_monotonic": true,
-        "color_probes": {
-          "crimson_red": {
-            "in_rgb": [
-              0.82,
-              0.14,
-              0.16
-            ],
-            "out_rgb": [
-              0.8057,
-              0.3712,
-              0.3056
-            ],
-            "oklch_delta_L": 0.0612,
-            "oklch_chroma_ratio": 0.6985,
-            "oklch_delta_hue_deg": 4.28
-          },
-          "tungsten_amber": {
-            "in_rgb": [
-              0.95,
-              0.68,
-              0.28
-            ],
-            "out_rgb": [
-              0.9072,
-              0.7201,
-              0.3809
-            ],
-            "oklch_delta_L": 0.0106,
-            "oklch_chroma_ratio": 0.8416,
-            "oklch_delta_hue_deg": 7.04
-          },
-          "light_skin": {
-            "in_rgb": [
-              0.76,
-              0.58,
-              0.49
-            ],
-            "out_rgb": [
-              0.8443,
-              0.6795,
-              0.6009
-            ],
-            "oklch_delta_L": 0.0773,
-            "oklch_chroma_ratio": 0.8797,
-            "oklch_delta_hue_deg": -0.94
-          },
-          "dark_skin": {
-            "in_rgb": [
-              0.45,
-              0.32,
-              0.26
-            ],
-            "out_rgb": [
-              0.5178,
-              0.3711,
-              0.2916
-            ],
-            "oklch_delta_L": 0.0495,
-            "oklch_chroma_ratio": 1.1405,
-            "oklch_delta_hue_deg": 3.74
-          },
-          "foliage_green": {
-            "in_rgb": [
-              0.22,
-              0.52,
-              0.24
-            ],
-            "out_rgb": [
-              0.2479,
-              0.4021,
-              0.2952
-            ],
-            "oklch_delta_L": -0.0752,
-            "oklch_chroma_ratio": 0.4828,
-            "oklch_delta_hue_deg": 8.47
-          },
-          "neon_cyan": {
-            "in_rgb": [
-              0.12,
-              0.76,
-              0.8
-            ],
-            "out_rgb": [
-              0.1683,
-              0.6971,
-              0.7403
-            ],
-            "oklch_delta_L": -0.0433,
-            "oklch_chroma_ratio": 0.9037,
-            "oklch_delta_hue_deg": 1.59
-          },
-          "cobalt_blue": {
-            "in_rgb": [
-              0.16,
-              0.32,
-              0.78
-            ],
-            "out_rgb": [
-              0.1784,
-              0.3803,
-              0.5734
-            ],
-            "oklch_delta_L": -0.0023,
-            "oklch_chroma_ratio": 0.5146,
-            "oklch_delta_hue_deg": -15.58
-          }
-        }
-      },
-      "recommended_settings": {
-        "in_camera_white_balance": "5200K-5500K Daylight",
-        "z8_halation_v4": {
-          "enabled": false,
-          "profile": 0,
-          "profile_name": "OFF (Remjet Intact)",
-          "level": 0
-        },
-        "z8_zfg1_grain": {
-          "enabled": true,
-          "bin": "ZF_GRAIN_FINE_T.BIN",
-          "strength": 2,
-          "size": 1
-        }
-      },
-      "build_seconds": 27.22
+      "build_seconds": 22.31
     }
   }
 }

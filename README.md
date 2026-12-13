@@ -1,9 +1,9 @@
 # Open Camera Color Studio
 
-**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.2.3`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8 v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2)
+**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.2.4`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8 v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.2.3-brightgreen.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v3.2.4-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-Anti--Banding_%2B_Direct--Negative-orange.svg)](presets/spectral-film-v5/)
 [![Halation V5.2](https://img.shields.io/badge/Z8_Halation_V5.2-Real--Film_PSF_%2B_Veil_DIR-red.svg)](z8-firmware/halation-v5/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-Shadow--Weighted_11.5x-blue.svg)](z8-firmware/film-grain-v2/)
@@ -17,9 +17,18 @@
 
 ---
 
-## Visual Showcase & Physical Verification (`v3.2.3`)
+## Visual Showcase & Physical Verification (`v3.2.4`)
 
-### 0. What's New in V6.2 (`v3.2.2` → `v3.2.3`): Real-Film PSF Halation V5.2, NegGrain V2 & Full-System `z8-qemu` Live Proof
+### 0. What's New in V6.2 / `v3.2.4`: Kodak 2383 Official LAD Fix, Halation V5.2, NegGrain V2 & `z8-qemu` Live Proof
+
+0. **Kodak `2383` Print Shadow-Crush Fix (`v3.2.4`, [`presets/spectral-film-v5/spectral_film_engine_v5.py`](presets/spectral-film-v5/spectral_film_engine_v5.py))**:
+   - **Root Cause Found**: Prior V5 builds had `KODAK_2383_PRINT_AIM = [1.56, 1.52, 1.48]` (1.6 EV darker than official Kodak `H-1-2383t` **`LAD = [1.09, 1.06, 1.03]`**), compounded by `surround_gamma_comp = 1.74–1.78` on already display-referred sRGB input and missing theatrical projection flare — crushing `sRGB 0.00–0.20` shadows down into `ADU 10–15` (`Tainan Night` dark facade `11.8 ADU`).
+   - **Official `LAD = [1.09, 1.06, 1.03]` + `0.35%` Projection Flare Calibration**: Restores authentic 35mm theatrical contrast (`sRGB 0.20 -> 0.184–0.225` vs crushed `0.059–0.118`; *Tainan Night* dark facade ROI `11.8 -> 28.1 ADU` `2.38×`; *Veggie Galaxy* brick/foliage `61.7 -> 73.4 ADU`) while keeping Direct-Negative scans (`0.254–0.346`) distinctly more open (`1.37×–1.59×`).
+   - **Rebuilt All 17 `.cube` + `.NP3` Presets**: Every rebuilt `33³ .cube` & OKLab `.NP3 (0310)` passes `embedded_cube_c_compatible = true`, smooth ramps (`<= 4.8 ADU/step`, `0` primary reversals), and all `36/36` pytest checks.
+
+| Kodak `2383` Print Before vs After Official `H-1-2383t` LAD Fix (`45.7 MP ARM64 SOOC`: Old `LAD=1.56` vs Fixed `LAD=1.09` vs `DirectNeg`) |
+| :---: |
+| ![Kodak 2383 Official LAD Fix 45.7 MP Compare](docs/images/v6-2383-lad-fix-compare.jpg) |
 
 1. **V5.2 Real-Film PSF-Calibrated TIR & Gentle Veil DIR Halation (`z8-firmware/halation-v5/z8_halation_v5.h`)**:
    - **Calibrated to Empirical 35mm CineStill 800T Backscatter (`50% @ 0.90%W`, `10% @ 2.70%W`, `6%W = 0.00 ADU`)**: Replaces V5.1's wider `3×` fog spread (`r2=3U, r3=6U`) with a tight 3-scale optical pyramid (`r1=1U, r2=2U, r3=2U`, `wr_p0 = {124, 108, 24}`), specular-selective `knee_sup_r = 53000U` (`~sRGB 234`), and gentle neutral-veil DIR inhibition (`dir_b_q8 <= 136/256`). Eliminates red wash over walls/foliage while preserving punchy halos on bright specular sources.
@@ -39,7 +48,7 @@
 | **Full-System `z8-qemu` (QEMU 11.1.1, Firmware Build `0x4f732c06`) 4-Session Live-View Real-Machine Proof (`z8_unk=0`, `panics=0`, [`z8_qemu_v52_live_telemetry.json`](z8-firmware/halation-v5/z8_qemu_v52_live_telemetry.json))** |
 | ![Full-System z8-qemu V5.2 Live-View Proof](docs/images/v6-z8-qemu-live-v52-compare.jpg) |
 
-- **Full-System `z8-qemu` Live-View Real-Machine Telemetry (`physical_camera_verified = false`)**: Verified in companion firmware [`SweetSourFox/fenestra-z8` (`v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2) across 4 live sessions (`veggie_v62_hal_off` `18/17`, `veggie_v62_hal_v52` `4/3` with `max_dR = +125.0 ADU`, `p995_dR = +50.0 ADU`, `deep_sky_mean_abs_dR = 3.62 ADU`, `tainan_v62_hal_v52` `3/3` with cobalt-blue preserved, and `veggie_v62_2383_hal_v52` `4/3`, all `z8_unknown_io_count = 0`, `panics = 0`, `err_nz = false`), plus ARM64 vs host bit-exact parity (`Y=True, UV=True`) and `0.221 s` `1024×682` LiveView runtime under QEMU TCG.
+- **Full-System `z8-qemu` Live-View Real-Machine Telemetry (`physical_camera_verified = false`)**: Verified in companion firmware [`SweetSourFox/fenestra-z8` (`v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2) across 4 live sessions with the rebuilt `LAD=1.09` 2383 & DirectNeg LUTs (`veggie_v62_hal_off` `18/16`, `veggie_v62_hal_v52` `4/3` with `max_dR = +196.0 ADU`, `p995_dR = +51.0 ADU`, `deep_sky_mean_abs_dR = 3.51 ADU`, `tainan_v62_hal_v52` `3/3` with cobalt-blue preserved, and `veggie_v62_2383_hal_v52` `4/3` with recovered brick/foliage shadows, all `z8_unknown_io_count = 0`, `panics = 0`, `err_nz = false`), plus ARM64 vs host bit-exact parity (`Y=True, UV=True`) and `0.221 s` `1024×682` LiveView runtime under QEMU TCG.
 
 ---
 
@@ -55,7 +64,7 @@
    - **Triggers Below Clipping (`sRGB ~130–255`)**: Adds **Regime-1 continuous linear scatter** on top of Regime-2 specular headroom (`+7.45 ADU` @ `150`, **`+10.67 ADU` @ `175`**, `+13.89 ADU` @ `200`, `+20.48 ADU` @ `225`, `+38.45 ADU` @ `255` white edges), while **100% flat-field ambient cancellation** keeps uniform `sRGB 180` frames at **`[0.0, 0.0, 0.0] ADU`** shift with `100%` Blue rejection.
 
 3. **New Direct-Out Original Negative Suite (`presets-direct-negative/`, 5 Presets)**:
-   - Bypasses Kodak `2383` theatrical print density/crossover to reproduce unprinted camera negative stock latitude (`CS800T Night/Day`, `Vision3 500T 5219 Night/Day`, `Vision3 250D 5207`) matching neutral narrow-band LED scans (`sRGB 0.20` shadow luminance opens **`2.93×–4.34×`**, from `0.059–0.118` to **`0.254–0.346`**).
+   - Bypasses Kodak `2383` theatrical print density/crossover to reproduce unprinted camera negative stock latitude (`CS800T Night/Day`, `Vision3 500T 5219 Night/Day`, `Vision3 250D 5207`) matching neutral narrow-band LED scans (`sRGB 0.20` shadow luminance **`0.254–0.346`**, remaining `1.37×–1.59×` more open than `v3.2.4` corrected `2383` `0.184–0.225`).
 
 | V4+HalV3 vs V5+HalV4 Anti-Banding Proof (ARM64 NV16 Ramps + Real 45.7 MP Backlit Foliage/Sky Edge) |
 | :---: |
@@ -240,7 +249,7 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider
 open-camera-color-studio/
 ├── README.md                                # English Homepage
 ├── README.zh-CN.md                          # Simplified Chinese Documentation
-├── CHANGELOG.md                             # Version history (v1.0.0 -> v3.2.3)
+├── CHANGELOG.md                             # Version history (v1.0.0 -> v3.2.4)
 ├── LICENSE                                  # 100% Pure MIT License
 ├── THIRD_PARTY_NOTICES.md                   # Open-source & CC BY 4.0 attributions
 ├── calibrator/                              # Camera-agnostic 3D LUT & Universal .NP3 (0310) Studio

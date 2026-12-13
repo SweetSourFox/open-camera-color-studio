@@ -3,9 +3,9 @@
   "physical_camera_verified": false,
   "firmware_main_sha256": "45f00b99ad6b73d4b744e08df79c2198ab13353d7e6796b98f84250b760991a0",
   "live_hal_v52_vs_off_delta": {
-    "max_dR_adu": 125.0,
-    "p995_dR_adu": 50.0,
-    "deep_sky_mean_abs_dR_adu": 3.62
+    "max_dR_adu": 196.0,
+    "p995_dR_adu": 51.0,
+    "deep_sky_mean_abs_dR_adu": 3.51
   },
   "sessions": {
     "veggie_v62_hal_off": {
@@ -18,7 +18,7 @@
       "booted": true,
       "ready": true,
       "lut_active": true,
-      "layer0_disp_sub": 17,
+      "layer0_disp_sub": 16,
       "layer0_grades": 18,
       "z8_unknown_io_count": 0,
       "panics": 0,

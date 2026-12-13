@@ -42,14 +42,15 @@ def test_v5_anti_banding_ramps_and_direct_negative_shadow_lift() -> None:
             max_step = float(np.abs(np.diff(v5.eval_spectral_film_v5(r, pid) * 255.0, axis=0)).max())
             assert max_step <= 4.8, f"{pid} {rn} exceeded smooth Float64 bound: {max_step:.2f} ADU"
 
-    # Direct-Negative shadow lift vs 2383 Print at sRGB 0.20 neutral patch
+    # Both 2383 Print (no shadow crush) and Direct-Negative (even more open shadow latitude) at sRGB 0.20
     p20 = np.array([[0.20, 0.20, 0.20]], dtype=np.float64)
     for p2383, pdir in [("cs800t_night", "cs800t_night_directneg"), ("vision3_250d", "vision3_250d_directneg")]:
         o_p = v5.eval_spectral_film_v5(p20, p2383)[0]
         o_d = v5.eval_spectral_film_v5(p20, pdir)[0]
         y_p = float(0.2126 * o_p[0] + 0.7152 * o_p[1] + 0.0722 * o_p[2])
         y_d = float(0.2126 * o_d[0] + 0.7152 * o_d[1] + 0.0722 * o_d[2])
-        assert y_d / max(y_p, 1e-6) >= 2.8 and y_d >= 0.24
+        assert 0.16 <= y_p <= 0.24, f"{p2383} sRGB 0.20 out of range: {y_p}"
+        assert y_d / max(y_p, 1e-6) >= 1.30 and y_d >= 0.24
 
 
 def test_all_17_v5_cubes_and_oklab_np3_profiles() -> None:

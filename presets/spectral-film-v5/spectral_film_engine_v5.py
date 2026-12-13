@@ -337,7 +337,7 @@ _DYE_MAP = {
 
 _HD_2383_INTERP = _build_hd_interpolators(dc.HD_X_2383, dc.HD_D_2383)
 _HD_2383_DMIN = dc.HD_D_2383[0].copy()
-KODAK_2383_PRINT_AIM = np.array([1.56, 1.52, 1.48], dtype=np.float64)
+KODAK_2383_PRINT_AIM = dc.KODAK_2383_LAD.copy()
 
 
 def _solve_2383_neutral_lad_factors() -> Tuple[np.ndarray, np.ndarray]:
@@ -433,11 +433,11 @@ V5_PRESETS: Dict[str, V5SpectralSpec] = {
         flare_floor=0.0085,
         exposure_bias_ev=0.02,
         dir_matrix=((1.22, -0.12, -0.10), (-0.10, 1.20, -0.10), (-0.08, -0.10, 1.18)),
-        dye_density_scale=1.18,
+        dye_density_scale=1.08,
         readout_mode="2383_print",
-        print_exposure_scale=0.88,
+        print_exposure_scale=0.58,
         print_lad_offset_rgb=(-0.014, 0.000, -0.010),
-        surround_gamma_comp=1.74,
+        surround_gamma_comp=1.00,
         scanner_gamma_rgb=(1.22, 1.18, 1.18),
         scanner_crossover_matrix=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)),
         scanner_split_shadow_rgb=(-0.014, 0.004, 0.022),
@@ -470,11 +470,11 @@ V5_PRESETS: Dict[str, V5SpectralSpec] = {
         flare_floor=0.010,
         exposure_bias_ev=0.04,
         dir_matrix=((1.18, -0.10, -0.08), (-0.08, 1.18, -0.10), (-0.07, -0.09, 1.16)),
-        dye_density_scale=1.15,
+        dye_density_scale=1.08,
         readout_mode="2383_print",
-        print_exposure_scale=0.84,
+        print_exposure_scale=0.56,
         print_lad_offset_rgb=(0.022, 0.000, -0.024),
-        surround_gamma_comp=1.74,
+        surround_gamma_comp=1.00,
         scanner_gamma_rgb=(1.18, 1.14, 1.14),
         scanner_crossover_matrix=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)),
         scanner_split_shadow_rgb=(-0.012, 0.005, 0.020),
@@ -507,11 +507,11 @@ V5_PRESETS: Dict[str, V5SpectralSpec] = {
         flare_floor=0.007,
         exposure_bias_ev=0.03,
         dir_matrix=((1.14, -0.08, -0.06), (-0.06, 1.14, -0.08), (-0.06, -0.07, 1.13)),
-        dye_density_scale=1.14,
+        dye_density_scale=1.08,
         readout_mode="2383_print",
-        print_exposure_scale=0.90,
+        print_exposure_scale=0.68,
         print_lad_offset_rgb=(-0.010, 0.000, -0.008),
-        surround_gamma_comp=1.78,
+        surround_gamma_comp=1.00,
         scanner_gamma_rgb=(1.10, 1.08, 1.08),
         scanner_crossover_matrix=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)),
         scanner_split_shadow_rgb=(-0.010, 0.004, 0.014),
@@ -544,11 +544,11 @@ V5_PRESETS: Dict[str, V5SpectralSpec] = {
         flare_floor=0.008,
         exposure_bias_ev=0.04,
         dir_matrix=((1.14, -0.08, -0.06), (-0.06, 1.14, -0.08), (-0.06, -0.07, 1.13)),
-        dye_density_scale=1.12,
+        dye_density_scale=1.08,
         readout_mode="2383_print",
-        print_exposure_scale=0.86,
+        print_exposure_scale=0.66,
         print_lad_offset_rgb=(0.018, 0.000, -0.022),
-        surround_gamma_comp=1.78,
+        surround_gamma_comp=1.00,
         scanner_gamma_rgb=(1.08, 1.06, 1.06),
         scanner_crossover_matrix=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)),
         scanner_split_shadow_rgb=(-0.010, 0.006, 0.016),
@@ -581,11 +581,11 @@ V5_PRESETS: Dict[str, V5SpectralSpec] = {
         flare_floor=0.0065,
         exposure_bias_ev=0.03,
         dir_matrix=((1.14, -0.07, -0.07), (-0.07, 1.14, -0.07), (-0.07, -0.07, 1.14)),
-        dye_density_scale=1.14,
+        dye_density_scale=1.08,
         readout_mode="2383_print",
-        print_exposure_scale=0.90,
+        print_exposure_scale=0.68,
         print_lad_offset_rgb=(0.004, 0.000, -0.008),
-        surround_gamma_comp=1.76,
+        surround_gamma_comp=1.00,
         scanner_gamma_rgb=(1.10, 1.08, 1.08),
         scanner_crossover_matrix=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)),
         scanner_split_shadow_rgb=(-0.002, 0.002, -0.004),
@@ -1088,9 +1088,10 @@ def eval_spectral_film_v5(
         net_b = np.maximum(dp_b - _HD_2383_DMIN, 0.0) * _2383_DYE_ETA
         net_w = np.maximum(dp_w - _HD_2383_DMIN, 0.0) * _2383_DYE_ETA
 
-        T_2383 = 10.0 ** (-np.clip(dc.DMIN_SD_2383[None, :] + net_2383 @ dc.DYE_KODAK_2383.T, 0.0, 5.5))
-        T_2383_b = 10.0 ** (-np.clip(dc.DMIN_SD_2383 + net_b @ dc.DYE_KODAK_2383.T, 0.0, 5.5))
-        T_2383_w = 10.0 ** (-np.clip(dc.DMIN_SD_2383 + net_w @ dc.DYE_KODAK_2383.T, 0.0, 5.5))
+        proj_flare = 0.0035
+        T_2383 = 10.0 ** (-np.clip(dc.DMIN_SD_2383[None, :] + net_2383 @ dc.DYE_KODAK_2383.T, 0.0, 5.5)) * (1.0 - proj_flare) + proj_flare
+        T_2383_b = 10.0 ** (-np.clip(dc.DMIN_SD_2383 + net_b @ dc.DYE_KODAK_2383.T, 0.0, 5.5)) * (1.0 - proj_flare) + proj_flare
+        T_2383_w = 10.0 ** (-np.clip(dc.DMIN_SD_2383 + net_w @ dc.DYE_KODAK_2383.T, 0.0, 5.5)) * (1.0 - proj_flare) + proj_flare
 
         lin_raw = ((T_2383 @ W_PROJ_TO_XYZ_RAW) @ M_BRADFORD_PROJ_TO_D65.T) @ M_XYZ_TO_SRGB.T
         lin_b = ((T_2383_b @ W_PROJ_TO_XYZ_RAW) @ M_BRADFORD_PROJ_TO_D65.T) @ M_XYZ_TO_SRGB.T
@@ -1098,15 +1099,15 @@ def eval_spectral_film_v5(
 
         # ANTI-BANDING CORE FIX: smooth luminance-preserving linear gamut soft-compression
         # + positive C-infinity floor BEFORE 1/surround_gamma and sRGB power curves!
-        lin_safe = _soft_compress_linear_gamut(lin_raw, margin=0.018, soft_floor=0.0055)
-        lin_b_safe = _soft_compress_linear_gamut(lin_b, margin=0.018, soft_floor=0.0055)[0]
-        lin_w_safe = _soft_compress_linear_gamut(lin_w, margin=0.018, soft_floor=0.0055)[0]
+        lin_safe = _soft_compress_linear_gamut(lin_raw, margin=0.016, soft_floor=0.0020)
+        lin_b_safe = _soft_compress_linear_gamut(lin_b, margin=0.016, soft_floor=0.0020)[0]
+        lin_w_safe = _soft_compress_linear_gamut(lin_w, margin=0.016, soft_floor=0.0020)[0]
 
         surr_exp = 1.0 / spec.surround_gamma_comp
         t_surr = np.power(lin_safe, surr_exp)
         t_b_vec = np.power(lin_b_safe, surr_exp)
         t_w_vec = np.power(lin_w_safe, surr_exp)
-        t_view = _softplus((t_surr - t_b_vec[None, :]) / np.maximum(t_w_vec - t_b_vec, 1e-6)[None, :], 0.003)
+        t_view = _softplus((t_surr - t_b_vec[None, :]) / np.maximum(t_w_vec - t_b_vec, 1e-6)[None, :], 0.0012)
     else:
         # Path B: Virtual 455/525/630 nm Narrow-Band RGB LED Scanner ("rgb_led_scanner" or "direct_negative")
         E_scan = np.maximum(T_neg @ LED_SCANNER_FILTERS, 1e-9)

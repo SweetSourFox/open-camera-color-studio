@@ -1,9 +1,9 @@
 # Open Camera Color Studio
 
-[English](README.md) | **简体中文** · [更新日志 (`v3.2.3`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8 v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2)
+[English](README.md) | **简体中文** · [更新日志 (`v3.2.4`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8 v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.2.3-brightgreen.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v3.2.4-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-去色彩断层_%2B_直出原片负片-orange.svg)](presets/spectral-film-v5/)
 [![Halation V5.2](https://img.shields.io/badge/Z8_Halation_V5.2-真实胶片PSF_%2B_DIR克制光晕-red.svg)](z8-firmware/halation-v5/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-暗部加权11.5倍物理颗粒-blue.svg)](z8-firmware/film-grain-v2/)
@@ -17,9 +17,18 @@
 
 ---
 
-## 可视化效果实拍与物理验证展示（`v3.2.3`）
+## 可视化效果实拍与物理验证展示（`v3.2.4`）
 
-### 0. V6.2 (`v3.2.2` → `v3.2.3`) 核心升级：真实 CineStill 800T 紧焦红晕 V5.2 · 暗部加权颗粒 V2 · `z8-qemu` 全系统真机仿真验证
+### 0. V6.2 / `v3.2.4` 核心升级：修正 Kodak 2383 官方 LAD 暗部死黑、紧焦红晕 V5.2 与 `z8-qemu` 全系统真机仿真
+
+0. **Kodak `2383` 正片印片暗部死黑根因修复（`v3.2.4`，[`presets/spectral-film-v5/spectral_film_engine_v5.py`](presets/spectral-film-v5/spectral_film_engine_v5.py)）**：
+   - **问题根因**：此前 `KODAK_2383_PRINT_AIM = [1.56, 1.52, 1.48]` 比柯达 `H-1-2383t` 官方中灰目标密度 **`LAD = [1.09, 1.06, 1.03]`** 暗了约 `1.6 EV`，且把显示域输入当作高动态场景光叠乘了 `surround_gamma_comp = 1.74–1.78` 并缺少放映机眩光托底，导致 `sRGB 0.00–0.20` 整段暗部塌进 `ADU 10–15`（台南建筑立面均值仅 `11.8 ADU`）。
+   - **官方 `LAD = [1.09, 1.06, 1.03]` + `0.35%` 银幕放映眩光重校准**：恢复真实 35mm 影院级阶调（`sRGB 0.20 -> 0.184–0.225`，对比修复前 `0.059–0.118`；*台南夜市* 暗部立面 `11.8 -> 28.1 ADU` 提升 `2.38×`；*Veggie Galaxy* 砖墙与树叶 `61.7 -> 73.4 ADU`），同时比通透的 `DirectNeg` 直出负片（`0.254–0.346`）仍保持更沉稳的正片戏剧反差（差值 `1.37×–1.59×`）。
+   - **全部 17 组预设重建通过验证**：所有重编译后的 `33³ .cube` 与 OKLab `.NP3 (0310)` 均严格满足嵌入式 `cube.c`、`<= 4.8 ADU/step` 零反转平滑度，以及全部 `36/36` `pytest` 用例。
+
+| Kodak `2383` 官方 `LAD=[1.09, 1.06, 1.03]` 修复前后 45.7 MP ARM64 SOOC 对照（旧版 `LAD=1.56` vs 修复 `LAD=1.09` vs `DirectNeg`） |
+| :---: |
+| ![Kodak 2383 官方 LAD 修复 45.7 MP 实拍对比](docs/images/v6-2383-lad-fix-compare.jpg) |
 
 1. **V5.2 真实 35mm CineStill 800T 实拍 PSF 标定与克制中性光雾 DIR（`z8-firmware/halation-v5/z8_halation_v5.h`）**：
    - **彻底解决 V5.1 过宽泛红雾与墙体/树冠过曝串色**：实测多组真实 CineStill 800T 实拍负片后，发现真胶片光晕半高宽集中在 **`0.65%W – 1.85%W`**，至 **`2.8% – 4.1%W`** 已衰减 90% 并迅速归零（V5.1 偏大 `3×`）。V5.2 将三尺度光学金字塔收紧为 `r1=1U, r2=2U, r3=2U`（`wr_p0 = {124, 108, 24}`），提高第 3 区超白起始点至 `knee_sup_r = 53000U`（约 `sRGB 234`），并将冷白眩光 DIR 抑制温柔收敛至 `dir_b_q8 <= 136/256`、`dir_g_q8 = 39% * dir_b`，使红晕干脆利落、丝滑收敛。
@@ -39,7 +48,7 @@
 | **全系统 `z8-qemu`（QEMU 11.1.1，固件 Build `0x4f732c06`）四场景实时取景整机验证（`z8_unk=0`，`panics=0`，[`z8_qemu_v52_live_telemetry.json`](z8-firmware/halation-v5/z8_qemu_v52_live_telemetry.json)）** |
 | ![z8-qemu V5.2 实时取景四场景对照](docs/images/v6-z8-qemu-live-v52-compare.jpg) |
 
-- **全系统 `z8-qemu` 实时取景真机仿真遥测（`physical_camera_verified = false`）**：已在配套衍生固件仓库 [`SweetSourFox/fenestra-z8`（`v71.7-r31-halation-v5.2`）](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2) 中完成 4 组完整整机实时取景会话验证（`veggie_v62_hal_off` `18/17`、`veggie_v62_hal_v52` `4/3` 且实时 `max_dR = +125.0 ADU`、`p995_dR = +50.0 ADU`、深空 `mean_abs_dR = 3.62 ADU`、`tainan_v62_hal_v52` `3/3` 且钴蓝灯无偏红、`veggie_v62_2383_hal_v52` `4/3`，四组均实现 `z8_unknown_io_count = 0`、`panics = 0`、`err_nz = false`），同时 ARM64 vs Host 达成 `Y=True, UV=True` 逐像素 0 误差、`1024×682` 单帧耗时 `0.221 s`。
+- **全系统 `z8-qemu` 实时取景真机仿真遥测（`physical_camera_verified = false`）**：已在配套衍生固件仓库 [`SweetSourFox/fenestra-z8`（`v71.7-r31-halation-v5.2`）](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2) 中完成 4 组使用修复后 `LAD=1.09` 2383 与 DirectNeg LUT 的完整整机实时取景会话验证（`veggie_v62_hal_off` `18/16`、`veggie_v62_hal_v52` `4/3` 且实时 `max_dR = +196.0 ADU`、`p995_dR = +51.0 ADU`、深空 `mean_abs_dR = 3.51 ADU`、`tainan_v62_hal_v52` `3/3` 且钴蓝灯无偏红、`veggie_v62_2383_hal_v52` `4/3` 砖墙与树叶暗部阴影彻底恢复，四组均实现 `z8_unknown_io_count = 0`、`panics = 0`、`err_nz = false`），同时 ARM64 vs Host 达成 `Y=True, UV=True` 逐像素 0 误差、`1024×682` 单帧耗时 `0.221 s`。
 
 ---
 
@@ -55,7 +64,7 @@
    - **未过曝高亮区连续触发（`sRGB ~130–255`）**：在保留极亮过曝高光二次散射的同时，新增线性光第一区连续散射项（白灯边缘实测：**`sRGB 150` `+7.45 ADU`、`sRGB 175` `+10.67 ADU`、`sRGB 200` `+13.89 ADU`、`sRGB 225` `+20.48 ADU`、`sRGB 255` `+38.45 ADU`**；V3 在 `150/175/200` 处全为 `0.00 ADU`）；同时通过 **100% 局部平坦背景自减** 将大面积均匀 `sRGB 180` 亮面偏色彻底抑制为 **`[0.0, 0.0, 0.0] ADU`**，并保持 `100%` 纯蓝抑制。
 
 3. **新增直出版原始胶片负片风格套件（`presets-direct-negative/`, 共 5 套预设）**：
-   - 绕过 Kodak `2383` 剧场正片印片的高反差（`gamma ~ 4.45`）与暗部绿青偏色，基于中性窄带 RGB LED 扫描反演直出原片负片宽容度（覆盖 `CS800T Night/Day`、`Vision3 500T 5219 Night/Day`、`Vision3 250D 5207`），`sRGB 0.20` 暗部亮度从 `0.059–0.118` 开放至 **`0.254–0.346`**（**`2.93×–4.34×`** 暗部层次找回）。
+   - 绕过 Kodak `2383` 剧场正片印片的高反差，基于中性窄带 RGB LED 扫描反演直出原片负片宽容度（覆盖 `CS800T Night/Day`、`Vision3 500T 5219 Night/Day`、`Vision3 250D 5207`），`sRGB 0.20` 暗部亮度达 **`0.254–0.346`**（相比 `v3.2.4` 修正后的 `2383` `0.184–0.225` 仍更开放 **`1.37×–1.59×`** 暗部层次）。
 
 | V4+HalV3 vs V5+HalV4 抗断层验证对比（ARM64 NV16 光滑梯度 + 45.7 MP 实拍逆光亭台实测局部） |
 | :---: |
