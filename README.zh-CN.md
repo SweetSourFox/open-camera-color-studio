@@ -1,6 +1,6 @@
 # Open Camera Color Studio
 
-[English](README.md) | **简体中文** · [更新日志 (`v3.3.0`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
+[English](README.md) | **简体中文** · [物理胶片配方对照指南 (`LUT ↔ 红晕 ↔ 颗粒`)](docs/film-stock-pairing-guide.zh-CN.md) · [更新日志 (`v3.3.0`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v3.3.0-brightgreen.svg)](CHANGELOG.md)
@@ -40,6 +40,20 @@
 | ![V6 45.7MP 写实 vs 电影 vs V5.2 对照](docs/images/v7-halation-v6-strict-vs-aura-vs-v52-45mp.jpg) |
 | **5 会话全系统 `z8-qemu`（QEMU 11.1.1）双模式实时取景整机验证（`z8_unk=0`，`panics=0`，`physical_camera_verified=false`）** |
 | ![z8-qemu V6 双模式实时取景验证图](docs/images/v7-z8-qemu-live-v6-compare.jpg) |
+
+### 物理胶片直出配方速查表（LUT ↔ 红晕 ↔ 颗粒）
+
+完整对照表（含全部 V5 预设 + 富士/黑白 19 组日常卡 LUT + `XM6` vs `仅 ARM` NegGrain V2 说明及 HDR/HEIF 兼容表）见 [`docs/film-stock-pairing-guide.zh-CN.md`](docs/film-stock-pairing-guide.zh-CN.md)：
+
+| 胶片类别 / `.cube` 预设 | 推荐光学柔焦 (`HDF 风格` + 强度) | 推荐颗粒 (`强度 / 尺寸 / 锐度`) | 物理依据简述 |
+| :--- | :--- | :---: | :--- |
+| **CineStill 800T 夜景** (`CS800T_Night_*_33.cube`) | **`红晕·写实`** + **`中`** *(氛围拖尾可用 **`红晕·电影`**)* | **`3–4` / `中` / `清晰`** | 剥离 Remjet 层产生真实绯红背向散射；选 `仅 ARM` 可启用 `11.5×` 暗部加权 NegGrain V2。 |
+| **CineStill 800T 日光** (`CS800T_Day_*_33.cube`) | **`红晕·写实`** + **`弱`** | **`3` / `中` / `清晰`** | 抑制亮天空大面积泛红，保留日光逆光锐利边缘晕光。 |
+| **Harman Phoenix II 200** (`Harman_Phoenix_II_V5_33.cube`) | **`红晕·写实`** + **`弱`** (日光) / **`中`** (夜景) | **`4–5` / `中` 或 `大` / `清晰`** | 透明片基无防光晕染料层，晶体颗粒感较粗。 |
+| **Kodak Vision3 500T / 250D** & **Fuji Eterna** | **`关闭`** *(仅模拟镜头滤镜时可选 `黑柔` `弱`)* | **`2–3` / `小–中` / `清晰`** | **自带碳黑 Remjet 层吸收杂散光，真实底片绝无红晕。** |
+| **Kodak Portra 400 / Gold 200 / Fuji Pro 400H** | **`关闭`** | **`1–3` / `小` (`Gold`: `小–中`) / `清晰`** | 具备高效 C-41 防光晕层；Portra 400 为超细颗粒（`1–2 / 小`）。 |
+| **ORWO Wolfen NC500** (`ORWO_NC500_V5_33.cube`) | **`关闭`** | **`4` / `中` / `清晰`** | 带有染料防光晕层，呈复古电影乳剂粗颗粒质感。 |
+| **富士反转正片 & ACROS 100 黑白** | **`关闭`** | **`关闭–2` / `小` / `清晰`** | E-6 反转片与超微粒黑白无彩色红晕、粒子极细腻。 |
 
 ---
 
@@ -265,6 +279,7 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider
 | **Nikon NX Studio (`v1.7.0+`)** | `.NP3` (`0310`) | **是（原生支持）** | 支持导入查看、RAW 预览与无损套用导出 |
 | **尼康 EXPEED 6（`Z6 / Z7 / Z6II / Z7II / Z5 / Zfc / Z30 / Z50`）** | `33³ / 65³ .cube` | 建议后期套用 | 机身仅支持 `.NP3 0300`（无调色混合器与 3 向分级） |
 | **索尼 / 佳能 / 富士 / 徕卡 / 松下 / DaVinci Resolve / Lightroom** | `17³ / 33³ / 65³ .cube` | **是（通用工业标准）** | 严格符合嵌入式 `cube.c` 约束（`<= 33³`, `<= 2 MiB`） |
+| **尼康 Z8 HLG / 10-bit HEIF (`.HIF`)** *(配套固件)* | — | **暂不支持（安全旁路）** | 固件渲染管线为 8-bit SDR `Rec.709/sRGB`（`NV16`/`NV12`）；10-bit `.HIF` 会安全无损旁路，NEF RAW 始终 `0-diff` |
 
 ---
 

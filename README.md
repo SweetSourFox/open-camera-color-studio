@@ -1,6 +1,6 @@
 # Open Camera Color Studio
 
-**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.3.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
+**English** | [简体中文](README.zh-CN.md) · [Physical Film Pairing Guide (`LUT ↔ Halation ↔ Grain`)](docs/film-stock-pairing-guide.md) · [Changelog (`v3.3.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v3.3.0-brightgreen.svg)](CHANGELOG.md)
@@ -40,6 +40,20 @@
 | ![V6 45.7MP Strict vs Aura vs V5.2](docs/images/v7-halation-v6-strict-vs-aura-vs-v52-45mp.jpg) |
 | **5-Session Full-System `z8-qemu` (QEMU 11.1.1) Real-Machine Live-View Proof (`z8_unk=0`, `panics=0`, `physical_camera_verified=false`)** |
 | ![z8-qemu V6 Dual-Profile Live Proof](docs/images/v7-z8-qemu-live-v6-compare.jpg) |
+
+### Quick-Reference Film Pairing (LUT ↔ Halation ↔ Grain)
+
+For physically authentic SOOC film results (full table covering all V5 presets + Fuji/B&W LUTs + exposure/HDR notes in [`docs/film-stock-pairing-guide.md`](docs/film-stock-pairing-guide.md)):
+
+| Film Stock / `.cube` Preset Family | Recommended Halation (`HDF Style` + Level) | Grain (`Strength / Size / Sharpness`) | Physical Note |
+| :--- | :--- | :---: | :--- |
+| **CineStill 800T Night** (`CS800T_Night_*_33.cube`) | **`Halation Real`** + **`Medium`** *(or `Halation Aura` for stylized tails)* | **`3–4` / `Medium` / `Sharp`** | No Remjet backing → real crimson backscatter (`0.65%–1.85%W`); `ARM Only` uses 11.5× shadow-weighted NegGrain V2. |
+| **CineStill 800T Day** (`CS800T_Day_*_33.cube`) | **`Halation Real`** + **`Weak`** | **`3` / `Medium` / `Sharp`** | Subtle backlit rim halation without blooming bright skies. |
+| **Harman Phoenix II 200** (`Harman_Phoenix_II_V5_33.cube`) | **`Halation Real`** + **`Weak`** (day) / **`Medium`** (night) | **`4–5` / `Medium` or `Large` / `Sharp`** | Clear base lacks anti-halation dye layer; coarser classic crystals. |
+| **Kodak Vision3 500T / 250D** & **Fuji Eterna** | **`Off`** *(optional lens filter: `Black Mist Weak`)* | **`2–3` / `Small–Medium` / `Sharp`** | **Remjet carbon backing absorbs >99% reflection — zero real red halation.** |
+| **Kodak Portra 400 / Gold 200 / Fuji Pro 400H** | **`Off`** | **`1–3` / `Small` (`Gold`: `Small–Med`) / `Sharp`** | C-41 dye anti-halation layer; Portra 400 is finest-grain (`1–2 / Small`). |
+| **ORWO Wolfen NC500** (`ORWO_NC500_V5_33.cube`) | **`Off`** | **`4` / `Medium` / `Sharp`** | Vintage cine-derived coarse emulsion with anti-halation dye layer. |
+| **Fuji E-6 Slides & ACROS 100** | **`Off`** | **`Off–2` / `Small` / `Sharp`** | Reversal & Super Fine-Σ monochrome films have ultra-fine grain and zero color halation. |
 
 ---
 
@@ -265,6 +279,7 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider
 | **Nikon NX Studio (`v1.7.0+`)** | `.NP3` (`0310`) | **Yes (Native)** | Full RAW preview & export support |
 | **Nikon EXPEED 6 (`Z6 / Z7 / Z6II / Z7II / Z5 / Zfc / Z30 / Z50`)** | `33³ / 65³ .cube` | In post (`.NP3 0300` lacks Blender) | Load `33³ .cube` in Lightroom / Capture One / DaVinci Resolve |
 | **Sony / Canon / Fujifilm / Leica / Panasonic / DaVinci Resolve** | `17³ / 33³ / 65³ .cube` | **Yes (Standard Adobe Cube)** | Strict `embedded_cube_c_compatible` (`<= 33³`, `<= 2 MiB`) also honored |
+| **Nikon Z8 HLG / 10-bit HEIF (`.HIF`)** *(companion FW)* | — | **Not supported (Safe Bypass)** | Pipeline runs in 8-bit SDR `Rec.709/sRGB` (`NV16`/`NV12`); 10-bit `.HIF` cleanly bypasses (`0-touch`); 14-bit NEF always `0-diff` |
 
 ---
 
