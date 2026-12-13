@@ -5,13 +5,15 @@ Fujifilm Film Simulation + Red Halation + Open-Source ZFG1 Grain Deliverables.
 
 Validates:
   - main.main                (exact 81,807,709 B size + optional SHA-256)
+  - Z_8_*.bin                (exact 99,051,117 B update package size + SHA-256)
+  - *.zplugin                (SAPLUGIN v6 magic, header geometry, Nikon/Z8 identity, SHA-256)
   - *.cube 3D LUTs           (1:1 cube.c rules: <= 2 MiB, LUT_3D_SIZE 2..33,
                               DOMAIN_MIN/MAX, finite triplets in [0,1], exact N^3 count)
   - *.NP3 Picture Controls   (NCP header magic, 0310/0300 version tag, valid size)
   - ZF_GRAIN*.BIN            (ZFG1 magic, v1, 32 B header, 83x83x2 int16 = 27,588 B,
                               IEEE CRC32 of maps and header, exact zero-mean maps)
   - FLMREC{0,1}.CFG          (ZFR1 magic, v1, 776 B, IEEE CRC32, valid slot entries
-                              with hdf_style <= 3 fail-closed check)
+                              with hdf_style <= 4 fail-closed check)
   - SHA256SUMS.txt           (optional checksum manifest verification)
 
 Zero third-party dependencies (Python 3.9+ stdlib only). Never writes to any card.
@@ -27,6 +29,10 @@ import zlib
 from pathlib import Path
 
 MAIN_EXACT_BYTES = 81807709
+PKG_BIN_EXACT_BYTES = 99051117
+ZPLUGIN_MAGIC = b"ZPLUGIN\x00"
+ZPLUGIN_HEADER = struct.Struct("<8s4H4I32s32s4Q32s32s32s32s")
+ZPLUGIN_RECORD_BYTES = 32
 CUBE_MAX_GRID = 33
 CUBE_MAX_BYTES = 2 * 1024 * 1024
 ZFG1_EXACT_BYTES = 27588
@@ -36,7 +42,8 @@ ZFG1_PAYLOAD_BYTES = 2 * ZFG1_MAP_DIM * ZFG1_MAP_DIM * 2  # 27,556 B
 FLMREC_EXACT_BYTES = 776
 FLMREC_MAGIC = 0x3152465A  # 'ZFR1'
 FLMREC_SLOTS = 95
-HDF_STYLE_MAX = 3
+# 0=Standard, 1=Black Mist, 2=White Mist, 3=Halation Real, 4=Halation Aura (>=5 fail-closed)
+HDF_STYLE_MAX = 4
 
 
 def sha256_file(path: Path) -> str:
@@ -53,6 +60,71 @@ def verify_main(path: Path) -> tuple[bool, str]:
         return False, f"invalid size {sz} (expected {MAIN_EXACT_BYTES})"
     digest = sha256_file(path)
     return True, f"size={sz:,} B sha256={digest}"
+
+
+def verify_z8_package_bin(path: Path) -> tuple[bool, str]:
+    sz = path.stat().st_size
+    if sz != PKG_BIN_EXACT_BYTES:
+        return False, f"invalid package size {sz} (expected {PKG_BIN_EXACT_BYTES})"
+    digest = sha256_file(path)
+    return True, f"size={sz:,} B sha256={digest}"
+
+
+def _decode_cstr(raw: bytes) -> str | None:
+    nul = raw.find(b"\x00")
+    if nul <= 0 or any(raw[nul:]):
+        return None
+    try:
+        return raw[:nul].decode("ascii")
+    except UnicodeDecodeError:
+        return None
+
+
+def verify_zplugin(path: Path) -> tuple[bool, str]:
+    sz = path.stat().st_size
+    if sz < ZPLUGIN_HEADER.size:
+        return False, f"file too small ({sz} < {ZPLUGIN_HEADER.size})"
+    with path.open("rb") as f:
+        hdr = f.read(ZPLUGIN_HEADER.size)
+    (
+        magic,
+        version,
+        header_size,
+        record_size,
+        reserved,
+        count,
+        region_id,
+        fw_ver,
+        flags,
+        vendor_raw,
+        model_raw,
+        region_len,
+        record_off,
+        data_off,
+        file_len,
+        _pkg_hash,
+        _orig_hash,
+        _res_hash,
+        _body_hash,
+    ) = ZPLUGIN_HEADER.unpack(hdr)
+    if magic != ZPLUGIN_MAGIC:
+        return False, f"invalid magic {magic!r}"
+    if version != 6 or header_size != ZPLUGIN_HEADER.size or record_size != ZPLUGIN_RECORD_BYTES:
+        return False, f"unsupported SAPLUGIN header (ver={version} hdr={header_size} rec={record_size})"
+    if reserved != 0 or flags != 0:
+        return False, f"non-zero reserved/flags ({reserved}/{flags})"
+    vendor = _decode_cstr(vendor_raw)
+    model = _decode_cstr(model_raw)
+    if vendor != "Nikon" or model != "Z8":
+        return False, f"unexpected target ({vendor}/{model}, expected Nikon/Z8)"
+    if count == 0 or record_off != header_size or data_off != record_off + count * record_size:
+        return False, f"invalid record table layout (count={count} rec_off={record_off} data_off={data_off})"
+    if file_len != sz or data_off > file_len:
+        return False, f"file length mismatch (header={file_len} actual={sz})"
+    if region_id == 1 and region_len != MAIN_EXACT_BYTES:
+        return False, f"nor-eg region_len {region_len} != {MAIN_EXACT_BYTES}"
+    digest = sha256_file(path)
+    return True, f"SAPLUGIN v6 {vendor}/{model} fw=0x{fw_ver:x} region={region_id} records={count} size={sz:,} B sha256={digest}"
 
 
 def verify_cube(path: Path) -> tuple[bool, str]:
@@ -278,6 +350,14 @@ def main() -> int:
             continue
         if name_u == "MAIN.MAIN":
             ok, msg = verify_main(p)
+            checks.append((rel, ok, msg))
+            manifest_entries.append((sha256_file(p), rel))
+        elif name_u.startswith("Z_8_") and name_u.endswith(".BIN"):
+            ok, msg = verify_z8_package_bin(p)
+            checks.append((rel, ok, msg))
+            manifest_entries.append((sha256_file(p), rel))
+        elif p.suffix.lower() == ".zplugin":
+            ok, msg = verify_zplugin(p)
             checks.append((rel, ok, msg))
             manifest_entries.append((sha256_file(p), rel))
         elif p.suffix.lower() == ".cube":

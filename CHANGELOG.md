@@ -2,6 +2,22 @@
 
 All notable releases of **Open Camera Color Studio** (100% Pure MIT) are documented in this file.
 
+## [`v3.3.0`] - 2026-12-13
+
+### Added & Verified
+- **Halation V6.1 + V6.2 LivePerf Dual-Profile Physical Optical Halation, $C^\infty$ Smooth Anti-Hard-Edge DIR, ARM64 NEON + SMP & Z8 Card Audit (`z8-firmware/halation-v6/`, `calibrator/tests/test_halation_v6.py`, `z8-firmware/tools/`)**:
+  - **P0 Continuous HDR Physics Oracle (`p0_halation_physics_oracle.py`) + Dual Explicitly Labeled CS800T Profiles**:
+    - **`CS800T Strict Photoreal` (`写实直出版`, `profile=0`, firmware `style=3` `"Halation Real"`)**: 4-scale isotropic Sum-of-Gaussians pyramid (`{76, 108, 48, 24}`) + non-negative Fresnel TIR ring + local-contrast source limiter + spectral warm gate + exposure-domain H&D negative superposition (`4K bulb r50 = 1.64%W`, `r10 = 3.40%W`, `r06 = 3.74%W`, `far 6%W = 1.0 ADU`). Cuts *Tainan Night* cobalt-blue sign spill (`61.81 → 36.02 ADU`) while keeping crimson halation on cool-white 6000K lamps (`r70 R-B = +13.5 ADU`).
+    - **`CS800T Cinematic Aura` (`电影氛围远尾版`, `profile=2`, firmware `style=4` `"Halation Aura"`)**: Monotonic exponential 4-scale tail (`{56, 88, 68, 44}`, `r2/r3 = 3/3` still; `4K bulb r50 = 1.78%W`, `r10 = 3.69%W`, `r06 = 6.15%W`, `far 6%W = 4.00 ADU`; Tainan `r70 R-B = +16.0 ADU`; `veggie` sky `1.626 ADU` vs flat shelf `4.435`) for glowing halation skirts (`veggie` mid-window sign `max_dR`: `33.0 → 45.0 ADU`) with zero flat-wall bleed and zero pure-blue spill.
+    - **V6.1 Smooth $C^\infty$ DIR Continuity Fix**: Eliminated binary DIR step gates (`add_r > 2*amb_r`, `dh_r > 256`), `ex_r < 32` truncation, `<< 2` 4-ADU quantization, and Bayer underflow below source pixels — removing all hard cookie-cutter contours across Tainan asphalt roads/walls/skies and Veggie concrete barriers (`shadow_inversions = 0`, `radial_continuity dark_night max_step = (3.5, 1.75, 2.0)` / `(3.25, 2.0, 2.0)`).
+    - **Deferred**: P3 Classic C-41 micro-halation is explicitly deferred to a future release.
+  - **P4 + V6.2 LiveView Fixed-Point Acceleration (`3.31×–3.52×` Over V6.1, `Host == ARM64 Scalar == ARM64 NEON` Bit-Exact)**:
+    - Integer fixed-point NEON (`0` FP arithmetic ops, `0` Q-spills, `0` `.data`/`.bss`, `<= 512 KiB` workspace, zero UB via `bayer_val * 8`): Still NV16 preserves bit-exact `0-diff` parity vs V6.1 (Barrett `53000` multiply-shift + early dark/DIR skips).
+    - LiveView (`is_nv12 && width <= 1280`) compact `.halv6_ro` LUTs + direct row-pair S1 + chroma vertical lerp (`dY <= 0.227 / dUV <= 0.165` ADU vs V6.1): `1024×682` LCD TCG **`105.80 → 31.25 ms` (`3.39×` Strict)** and **`123.24 → 35.01 ms` (`3.52×` Aura)**; `1280×856` EVF TCG **`170.66 → 50.96 ms` (`3.35×` Strict)** and **`193.23 → 58.35 ms` (`3.31×` Aura)**.
+  - **5-Session Full-System `z8-qemu` Verification (`physical_camera_verified = false`, `z8_qemu_v6_live_telemetry.json`, `docs/images/v7-z8-qemu-live-v6-compare.jpg`)**:
+    - Verified V6.2 integrated Z8 firmware `a545d5d3...` (`Build ID 0xbd3bc8c5`) across `hal_off`, `hal_v6_strict (style=3)`, `hal_v6_aura (style=4)`, `tainan_strict`, and `veggie_2383_strict` (`5/5` `lut_active=true`, `z8_unknown_io_count=0`, `panics=0`, `err_nz=false`, LiveView **`layer0_grades` `3–4` (V6.1) → `10–12`**, LCD `aura skirt_ge5_pct = 21.593%` vs `strict 18.534%`). Prior V6.1 (`0x491a4084`) was user-confirmed on physical Z8; V6.2 is emulation-verified (`physical_camera_verified = false`) pending re-flash.
+  - **Z8 Card & Binary Attribution Tools (`z8-firmware/tools/`)**: Added `verify_z8_card.py` + `test_verify_z8_card.py` and updated `audit_z8_full_attribution.py` for post-Stage-3 `--extra-layer` & `--min-filmsim-free` auditing.
+
 ## [`v3.2.4`] - 2026-12-13
 
 ### Fixed & Verified

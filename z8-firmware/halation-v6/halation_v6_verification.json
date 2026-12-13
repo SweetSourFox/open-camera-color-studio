@@ -1,0 +1,245 @@
+{
+  "schema_version": "6.2.0-verify",
+  "physical_camera_verified": false,
+  "liveview_1024x682_qemu_tcg_s": {
+    "v52_baseline": 0.221,
+    "v61_strict_neon": 0.087,
+    "v61_aura_neon": 0.107,
+    "v6_strict_neon": 0.036,
+    "v6_aura_neon": 0.039,
+    "v6_strict_inproc_ms": 31.25,
+    "v6_aura_inproc_ms": 35.01
+  },
+  "liveview_1280x856_evf_qemu_tcg_s": {
+    "v61_strict_neon": 0.129,
+    "v61_aura_neon": 0.16,
+    "v6_strict_neon": 0.052,
+    "v6_aura_neon": 0.057,
+    "v6_strict_inproc_ms": 50.96,
+    "v6_aura_inproc_ms": 58.35
+  },
+  "liveview_v62_vs_v61_fidelity": {
+    "1024x682_strict": {
+      "mean_abs_dY": 0.136,
+      "mean_abs_dUV": 0.115
+    },
+    "1024x682_aura": {
+      "mean_abs_dY": 0.214,
+      "mean_abs_dUV": 0.164
+    },
+    "1280x856_strict": {
+      "mean_abs_dY": 0.147,
+      "mean_abs_dUV": 0.117
+    },
+    "1280x856_aura": {
+      "mean_abs_dY": 0.227,
+      "mean_abs_dUV": 0.165
+    }
+  },
+  "smooth_gray_banding": {
+    "shadow_inversions": 0,
+    "max_step_adu": 1,
+    "flat_180_mean_abs_shift": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "radial_continuity_dark_night": {
+    "v6_strict": {
+      "max_step_dR": 3.5,
+      "max_step_dG": 1.75,
+      "max_step_dB": 2.0,
+      "raw_row_max_step_rgb": [
+        4,
+        2,
+        4
+      ]
+    },
+    "v6_aura": {
+      "max_step_dR": 3.25,
+      "max_step_dG": 2.0,
+      "max_step_dB": 2.0,
+      "raw_row_max_step_rgb": [
+        4,
+        2,
+        4
+      ]
+    }
+  },
+  "radial_continuity_blue_wall": {
+    "v6_strict": {
+      "max_step_dR": 3.5,
+      "max_step_dG": 1.5,
+      "max_step_dB": 2.5,
+      "raw_row_max_step_rgb": [
+        5,
+        2,
+        6
+      ]
+    },
+    "v6_aura": {
+      "max_step_dR": 3.25,
+      "max_step_dG": 1.5,
+      "max_step_dB": 3.25,
+      "raw_row_max_step_rgb": [
+        3,
+        2,
+        5
+      ]
+    }
+  },
+  "spectral_6bar_selectivity": {
+    "pure_blue": {
+      "ring_dR_strict": 0.0,
+      "ring_dR_aura": 0.0,
+      "interior_dB_strict": -1.0
+    },
+    "cobalt_tainan": {
+      "ring_dR_strict": 0.24,
+      "ring_dR_aura": 0.56,
+      "interior_dB_strict": -1.0
+    },
+    "cyan": {
+      "ring_dR_strict": 0.0,
+      "ring_dR_aura": 0.0,
+      "interior_dB_strict": -1.0
+    },
+    "pure_green": {
+      "ring_dR_strict": 0.46,
+      "ring_dR_aura": 3.09,
+      "interior_dB_strict": 0.0
+    },
+    "white_6000k": {
+      "ring_dR_strict": 96.12,
+      "ring_dR_aura": 103.39,
+      "interior_dB_strict": 0.0
+    },
+    "tungsten": {
+      "ring_dR_strict": 77.78,
+      "ring_dR_aura": 84.3,
+      "interior_dB_strict": 0.83
+    }
+  },
+  "psf_and_wall_selectivity": {
+    "v52_bulb": {
+      "peak_dR": 119.25,
+      "r50_pctW": 1.06,
+      "r10_pctW": 2.92,
+      "r06_pctW": 3.27,
+      "far6pctW_dR": 0.0
+    },
+    "v6_strict_bulb": {
+      "peak_dR": 68.0,
+      "r50_pctW": 1.64,
+      "r10_pctW": 3.4,
+      "r06_pctW": 3.74,
+      "far6pctW_dR": 1.0
+    },
+    "v6_aura_bulb": {
+      "peak_dR": 66.0,
+      "r50_pctW": 1.78,
+      "r10_pctW": 3.69,
+      "r06_pctW": 6.15,
+      "far6pctW_dR": 4.0
+    },
+    "flat_wall_interior_dR": {
+      "v52": 0.0,
+      "v6_strict": 0.0,
+      "v6_aura": 0.0
+    },
+    "knife_edge_strict_pctW": {
+      "peak_dR": 105.0,
+      "r50": 1.88,
+      "r10": 6.09
+    }
+  },
+  "veggie_45mp_4lights": {
+    "1_left_streetlamp": {
+      "v52": {
+        "max_dR": 151.0,
+        "p99_dark_dR": 122.0
+      },
+      "v6_strict": {
+        "max_dR": 98.0,
+        "p99_dark_dR": 81.0
+      },
+      "v6_aura": {
+        "max_dR": 102.0,
+        "p99_dark_dR": 86.0
+      }
+    },
+    "2_topright_fairy": {
+      "v52": {
+        "max_dR": 88.0,
+        "p99_dark_dR": 46.0
+      },
+      "v6_strict": {
+        "max_dR": 73.0,
+        "p99_dark_dR": 46.0
+      },
+      "v6_aura": {
+        "max_dR": 76.0,
+        "p99_dark_dR": 49.0
+      }
+    },
+    "3_mid_window_sign": {
+      "v52": {
+        "max_dR": 46.0,
+        "p99_dark_dR": 24.0
+      },
+      "v6_strict": {
+        "max_dR": 33.0,
+        "p99_dark_dR": 24.0
+      },
+      "v6_aura": {
+        "max_dR": 45.0,
+        "p99_dark_dR": 38.0
+      }
+    },
+    "4_right_win_lamp": {
+      "v52": {
+        "max_dR": 34.0,
+        "p99_dark_dR": 22.0
+      },
+      "v6_strict": {
+        "max_dR": 19.0,
+        "p99_dark_dR": 13.0
+      },
+      "v6_aura": {
+        "max_dR": 26.0,
+        "p99_dark_dR": 20.0
+      }
+    },
+    "5_ref_red_neon": {
+      "v52": {
+        "max_dR": 167.0,
+        "p99_dark_dR": 151.0
+      },
+      "v6_strict": {
+        "max_dR": 126.0,
+        "p99_dark_dR": 115.0
+      },
+      "v6_aura": {
+        "max_dR": 130.0,
+        "p99_dark_dR": 119.0
+      }
+    }
+  },
+  "veggie_night_sky": {
+    "v52_mean_abs_dR": 0.691,
+    "v6_strict_mean_abs_dR": 0.706,
+    "v6_aura_mean_abs_dR": 1.626
+  },
+  "tainan_cobalt_sign": {
+    "v52_blue_mean_dR": 61.81,
+    "v6_strict_blue_mean_dR": 36.02,
+    "v6_aura_blue_mean_dR": 39.52,
+    "v6_strict_blue_mean_abs_dB": 9.92
+  },
+  "tainan_streetlamp": {
+    "v52_r70_mean_R_minus_B": 10.0,
+    "v6_strict_r70_mean_R_minus_B": 13.5,
+    "v6_aura_r70_mean_R_minus_B": 16.0
+  }
+}

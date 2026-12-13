@@ -1,15 +1,15 @@
 # Open Camera Color Studio
 
-**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.2.4`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8 v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2)
+**English** | [简体中文](README.zh-CN.md) · [Changelog (`v3.3.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.2.4-brightgreen.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v3.3.0-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-Anti--Banding_%2B_Direct--Negative-orange.svg)](presets/spectral-film-v5/)
-[![Halation V5.2](https://img.shields.io/badge/Z8_Halation_V5.2-Real--Film_PSF_%2B_Veil_DIR-red.svg)](z8-firmware/halation-v5/)
+[![Halation V6](https://img.shields.io/badge/Z8_Halation_V6-Dual_CS800T_PSF_%2B_NEON_2.6x-red.svg)](z8-firmware/halation-v6/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-Shadow--Weighted_11.5x-blue.svg)](z8-firmware/film-grain-v2/)
 [![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-Zero_Firmware_Mod-purple.svg)](presets/spectral-film-v5/presets/)
 
-**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Clean-Room Real-Film PSF-Calibrated Halation V5.2 (`z8_halation_v5.h`), and Shadow-Weighted Negative Film Grain V2 (`z8_film_grain_v2.h`)**
+**100% Pure MIT Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Clean-Room Dual-Profile Optical Halation V6 (`z8_halation_v6.h`, NEON + 2-Core SMP), and Shadow-Weighted Negative Film Grain V2 (`z8_film_grain_v2.h`)**
 
 > **Physical Hardware Status (`physical_camera_verified = false`)**: Firmware halation/grain/LUT integration, 45.7 MP SOOC NV16 renders, and live-view sessions were verified under `qemu-aarch64` user-mode and `z8-qemu` full-system emulation (no physical Nikon Z8 camera is attached).
 >
@@ -17,9 +17,33 @@
 
 ---
 
-## Visual Showcase & Physical Verification (`v3.2.4`)
+## Visual Showcase & Physical Verification (`v3.3.0`)
 
-### 0. What's New in V6.2 / `v3.2.4`: Kodak 2383 Official LAD Fix, Halation V5.2, NegGrain V2 & `z8-qemu` Live Proof
+### 00. What's New in Halation V6.1 + V6.2 LivePerf (`v3.3.0`): Dual CS800T Profiles, $C^\infty$ Anti-Hard-Edge DIR & `3.5×` LiveView Acceleration
+
+0. **Dual Explicitly Labeled CS800T Optical Halation Profiles (`z8-firmware/halation-v6/z8_halation_v6.h`)**:
+   - **CS800T Strict Photoreal (`profile=0`, firmware `style=3` `"Halation Real"` / `"红晕·写实"`)**: Calibrated against our continuous HDR optical oracle ([`p0_halation_physics_oracle.py`](z8-firmware/halation-v6/p0_halation_physics_oracle.py)) using a 4-scale isotropic Sum-of-Gaussians pyramid (`{76, 108, 48, 24}`) + non-negative Fresnel TIR ring + local-contrast source limiter + exposure-domain H&D superposition (`4K bulb r50 = 1.64%W`, `r10 = 3.40%W`, `r06 = 3.74%W`, `far 6%W = 1.0 ADU`). Cuts *Tainan Night* cobalt-blue sign spill (`mean dR`: `61.81 → 36.02 ADU`) while recovering crimson halation around the 6000K streetlamp (`r70 R-B = +13.5 ADU`).
+   - **CS800T Cinematic Aura (`profile=2`, firmware `style=4` `"Halation Aura"` / `"红晕·电影"`)**: Monotonic exponential 4-scale tail (`{56, 88, 68, 44}`, `r2/r3 = 3/3` still) for glowing night-fixture skirts (`4K bulb r50 = 1.78%W`, `r10 = 3.69%W`, `r06 = 6.15%W`, `far 6%W = 4.00 ADU`; Tainan `r70 R-B = +16.0 ADU`; `veggie` mid-window sign `max_dR`: `33.0 → 45.0 ADU`) with clean dark skies (`1.626 ADU` vs `4.435` flat shelf), `flat_wall_interior_dR = 0.0`, and pure-blue rejection (`ring dR = 0.0`).
+   - **Harman Phoenix II Amber (`profile=1`)** preserved; **P3 Classic C-41 micro-halation** is explicitly **deferred** to a future cycle.
+1. **V6.1 $C^\infty$ Smooth DIR Continuity + V6.2 LiveView Fast Path (`3.31×–3.52×` Over V6.1)**:
+   - Replaced V6.0 binary DIR cutoffs (`add_r > 2*amb_r`, `dh_r > 256`), `ex_r < 32` truncation, `<< 2` 4-ADU step shifts, and Bayer underflow below source pixels with smooth rational quadratic multiplicative DIR (`dh2 / (dh2 + 1200)`) and noise-floor-regularized `veil_w` — eliminating all cookie-cutter contours on Tainan roads/walls/skies and Veggie jersey barriers (`radial_continuity dark_night max_step = (3.5, 1.75, 2.0)` Strict / `(3.25, 2.0, 2.0)` Aura; `blue_wall = (3.5, 1.5, 2.5)` / `(3.25, 1.5, 3.25)`).
+   - Fixed-point integer NEON kernels (`z8_halation_v6_kernels.h`: `0` FP arithmetic ops, `0` Q-spills, `0` `.data`/`.bss`, `<= 512 KiB` workspace, `0` UB via `bayer_val * 8`): Still NV16 stays **bit-exact (`0-diff`)** via Barrett `53000` multiply-shift & early skips, while LiveView (`is_nv12 && width <= 1280`) uses compact LUTs + direct row-pair S1 + chroma vertical lerp (`Host == ARM64 Scalar == ARM64 NEON` bit-exact, `dY <= 0.227` / `dUV <= 0.165` ADU vs V6.1):
+     - **`1024×682` LCD NV12 (`qemu-aarch64` TCG)**: Strict **`105.80 → 31.25 ms` (`3.39×`)**; Aura **`123.24 → 35.01 ms` (`3.52×`)** (CLI: `0.221 s` V5.2 → **`0.036 / 0.039 s`**).
+     - **`1280×856` EVF NV12 (`qemu-aarch64` TCG)**: Strict **`170.66 → 50.96 ms` (`3.35×`)**; Aura **`193.23 → 58.35 ms` (`3.31×`)** (CLI: `0.129 / 0.160 s` V6.1 → **`0.052 / 0.057 s`**).
+   - **5-Session Full-System `z8-qemu` Real-Machine Telemetry (`physical_camera_verified = false`, [`z8_qemu_v6_live_telemetry.json`](z8-firmware/halation-v6/z8_qemu_v6_live_telemetry.json))**: Verified on V6.2 firmware `a545d5d3...` (`Build ID 0xbd3bc8c5`, companion [`fenestra-z8` EVF Pre-LUT Aura `0x0FU` + XM6-skip fix](https://github.com/SweetSourFox/fenestra-z8)) across `hal_off`, `hal_v6_strict (style=3)`, `hal_v6_aura (style=4)`, `tainan_strict`, and `veggie_2383_strict` (`5/5` `lut_active=true`, `z8_unknown_io_count=0`, `panics=0`, `err_nz=false`, LiveView **`layer0_grades` `3–4` (V6.1) → `10–12`** (`2.5×–3.33×`), LCD `aura skirt_ge5_pct = 21.593%` vs `strict 18.534%`). Note: Prior V6.1 build (`0x491a4084`) was user-confirmed working on a physical Z8; V6.2 LivePerf is emulation-verified (`physical_camera_verified = false`) pending re-flash.
+   - **Firmware Integrity Tools Added**: Offline SD card layout/LUT validator ([`verify_z8_card.py`](z8-firmware/tools/verify_z8_card.py)) and whole-image 81.8 MB byte-attribution auditor ([`audit_z8_full_attribution.py`](z8-firmware/tools/audit_z8_full_attribution.py)).
+
+| Continuous HDR Physics Oracle Reference (`p0_halation_physics_oracle.py`) |
+| :---: |
+| ![V6 P0 Continuous HDR Optical Oracle](docs/images/v7-p0-hdr-oracle-reference.jpg) |
+| **45.7 MP ARM64 SOOC Comparison: V5.2 vs V6 `CS800T Strict Photoreal` vs V6 `CS800T Cinematic Aura`** |
+| ![V6 45.7MP Strict vs Aura vs V5.2](docs/images/v7-halation-v6-strict-vs-aura-vs-v52-45mp.jpg) |
+| **5-Session Full-System `z8-qemu` (QEMU 11.1.1) Real-Machine Live-View Proof (`z8_unk=0`, `panics=0`, `physical_camera_verified=false`)** |
+| ![z8-qemu V6 Dual-Profile Live Proof](docs/images/v7-z8-qemu-live-v6-compare.jpg) |
+
+---
+
+### 0. V6.2 / `v3.2.4`: Kodak 2383 Official LAD Fix, Halation V5.2, NegGrain V2 & `z8-qemu` Live Proof
 
 0. **Kodak `2383` Print Shadow-Crush Fix (`v3.2.4`, [`presets/spectral-film-v5/spectral_film_engine_v5.py`](presets/spectral-film-v5/spectral_film_engine_v5.py))**:
    - **Root Cause Found**: Prior V5 builds had `KODAK_2383_PRINT_AIM = [1.56, 1.52, 1.48]` (1.6 EV darker than official Kodak `H-1-2383t` **`LAD = [1.09, 1.06, 1.03]`**), compounded by `surround_gamma_comp = 1.74–1.78` on already display-referred sRGB input and missing theatrical projection flare — crushing `sRGB 0.00–0.20` shadows down into `ADU 10–15` (`Tainan Night` dark facade `11.8 ADU`).
@@ -218,14 +242,15 @@ python3 calibrator/calibrate_lut.py \
 python3 presets/spectral-film-v5/build_v5_spectral_presets.py --out-root presets/spectral-film-v5
 ```
 
-### 4. Compile Clean-Room Halation V5.2 (`z8-firmware/halation-v5/`) & Film Grain V2
+### 4. Compile Clean-Room Halation V6 (`z8-firmware/halation-v6/`) & Film Grain V2
 ```bash
-cd z8-firmware/halation-v5
-clang -O2 -Wall -Wextra -Werror z8_halation_v5.c -lm -o /tmp/z8_halation_v5_host
-/tmp/z8_halation_v5_host in.y in.uv out.y out.uv 8256 5504 0 2   # profile=0 (CS800T), level=2
+cd z8-firmware/halation-v6
+clang -O2 -Wall -Wextra -Werror -DHZ6_CLI_HOST=1 z8_halation_v6.c -o /tmp/z8_halation_v6_host
+/tmp/z8_halation_v6_host in.y in.uv out.y out.uv 8256 5504 0 2 0   # profile=0 (CS800T Strict)
+/tmp/z8_halation_v6_host in.y in.uv out.y out.uv 8256 5504 2 2 0   # profile=2 (CS800T Aura)
 ```
 
-### 5. Run Full Automated Verification Suite (`36` Tests, Zero Proprietary Inputs Needed)
+### 5. Run Full Automated Verification Suite (`39` Tests, Zero Proprietary Inputs Needed)
 ```bash
 PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider
 ```
@@ -249,12 +274,12 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v -p no:cacheprovider
 open-camera-color-studio/
 ├── README.md                                # English Homepage
 ├── README.zh-CN.md                          # Simplified Chinese Documentation
-├── CHANGELOG.md                             # Version history (v1.0.0 -> v3.2.4)
+├── CHANGELOG.md                             # Version history (v1.0.0 -> v3.3.0)
 ├── LICENSE                                  # 100% Pure MIT License
 ├── THIRD_PARTY_NOTICES.md                   # Open-source & CC BY 4.0 attributions
 ├── calibrator/                              # Camera-agnostic 3D LUT & Universal .NP3 (0310) Studio
 │   ├── color_math.py, np3_format.py, calibrate_lut.py, gui_server.py, web/
-│   └── tests/                               # 17 automated pytest verification cases
+│   └── tests/                               # 20 automated pytest verification cases (incl. Halation V6)
 ├── presets/
 │   ├── cinestill-800t/                      # V1 Clean-room MIT CineStill 800T Open Preset (8 tests)
 │   ├── spectral-film-v3/                    # V3 36-band Spectral Film Suite (7 Stocks / 15 Presets, 3 tests)
@@ -266,6 +291,7 @@ open-camera-color-studio/
 ├── z8-firmware/                             # Clean-room MIT companion C/Python tools & verification
 │   ├── halation-v3/, halation-v4/           # Historical clean-room integer halation kernels
 │   ├── halation-v5/                         # V5.2 Real-Film PSF kernel, SOOC runner & z8-qemu telemetry
+│   ├── halation-v6/                         # V6 Dual CS800T (Strict + Aura) NEON+SMP kernels & P0 oracle
 │   ├── film-grain-v2/                       # Shadow-weighted Negative Film Grain V2 + test_v6_optics_repo.py (3 tests)
 │   └── tools/                               # Empirical NPS ZFG1 builder, card verifier & attribution audit
 └── docs/                                    # Architecture manuals & curated visual proofs (v1..v6)
@@ -277,6 +303,6 @@ open-camera-color-studio/
 
 > **Strict License Separation**:  
 > This repository is **100% Pure MIT** and contains **zero** camera firmware binaries (`main.main`, `Z_8_*.bin`), zero `*.BIN` grain blobs, zero proprietary camera RAWs, and zero `CC BY-NC-SA 4.0` or `GPL-3.0-only` code.  
-> All Nikon Z8 C 3.11 firmware patches (Per-NP3 `hdf_style`, `832 B dma_buf` fix, compiled Halation V5.2 PSF `z8_hdf_v52_halation.h`, and Shadow-Weighted NegGrain V2 across LiveView / EVF / 45.7 MP JPEG) live exclusively in the separate native fork **[`SweetSourFox/fenestra-z8` (`v71.7-r31-halation-v5.2`)](https://github.com/SweetSourFox/fenestra-z8/releases/tag/v71.7-r31-halation-v5.2)**, which preserves upstream `CC BY-NC-SA 4.0 + EXCEPTIONS.md` and `GPL-3.0-only` licensing.
+> All Nikon Z8 C 3.11 firmware patches (Per-NP3 `hdf_style`, `832 B dma_buf` fix, compiled Halation V6 dual-profile NEON+SMP `z8_hdf_v6_halation.h`, and Shadow-Weighted NegGrain V2 across LiveView / EVF / 45.7 MP JPEG) live exclusively in the separate native fork **[`SweetSourFox/fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8)**, which preserves upstream `CC BY-NC-SA 4.0 + EXCEPTIONS.md` and `GPL-3.0-only` licensing.
 
 See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for full technical citations and **CC BY 4.0** Wikimedia Commons photo attributions (`4300streetcar`).

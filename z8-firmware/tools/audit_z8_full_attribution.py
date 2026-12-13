@@ -35,26 +35,32 @@ def diff_indices(a: bytes, b: bytes) -> set[int]:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Audit 100% byte attribution and zero section overlap across build stages.")
     ap.add_argument("--build-dir", type=Path, required=True, help="Output directory produced by build.py --variant nofenestra")
+    ap.add_argument("--final-main", type=Path, default=None, help="Optional final integrated main.main (defaults to <build-dir>/main.main)")
+    ap.add_argument("--extra-layer", action="append", default=[], metavar="NAME:MANIFEST_JSON",
+                    help="Repeatable post-Stage-3 layer manifest (e.g. spaf:spaf_manifest.json)")
+    ap.add_argument("--min-filmsim-free", type=int, default=4096, help="Minimum required free bytes in .filmsim RX bank")
+    ap.add_argument("--loader-copy-end", type=lambda x: int(x, 0), default=0x40C00000, help="Upper VA ceiling for loader-copied code caves")
     ap.add_argument("--base-va", type=lambda x: int(x, 0), default=0x40160000, help="Load base VA of main image")
     args = ap.parse_args()
 
     out_dir = args.build_dir.resolve()
     base_va = args.base_va
+    final_main_path = args.final_main.resolve() if args.final_main else (out_dir / "main.main")
 
     stock = (out_dir / "stage0/stock.main").read_bytes()
     s0 = (out_dir / "stage0/stage0-base.main").read_bytes()
     s1 = (out_dir / "stage1/stage1.main").read_bytes()
     s2 = (out_dir / "stage2/stage2.main").read_bytes()
     s3 = (out_dir / "main.main").read_bytes()
+    final_img = final_main_path.read_bytes()
 
     n = len(stock)
-    set_total = diff_indices(stock, s3)
+    set_total = diff_indices(stock, final_img)
     set_s0 = diff_indices(stock, s0)
     set_s1 = diff_indices(s0, s1)
     set_s2 = diff_indices(s1, s2)
     set_s3 = diff_indices(s2, s3)
-
-    unattributed = set_total - (set_s0 | set_s1 | set_s2 | set_s3)
+    set_post = diff_indices(s3, final_img)
 
     out_readelf = subprocess.check_output(
         ["readelf", "-SW", str(out_dir / "stage1/payload.elf")], text=True
@@ -125,22 +131,69 @@ def main() -> int:
         s3_caves_overlap += sum(1 for b in stock[va : va + ln] if b != 0)
         s3_caves_overlap += sum(1 for idx in range(va, va + ln) if (idx in set_s0 or idx in set_s1 or idx in set_s2))
 
+    build_id_off = 0x401FE060 - base_va
+    build_id_set = set(range(build_id_off, build_id_off + 4))
+
+    extra_layers: list[tuple[str, set[int], int, int]] = []
+    extra_union: set[int] = set()
+    extra_cross_overlaps = 0
+    extra_loader_ceiling_ok = True
+    extra_cave_stock_nz = 0
+    for item in args.extra_layer:
+        if ":" not in item:
+            raise ValueError(f"Expected NAME:MANIFEST_JSON, got {item!r}")
+        lname, mpath = item.split(":", 1)
+        mdata = json.loads(Path(mpath).read_text(encoding="utf-8"))
+        lset: set[int] = set()
+        for w in mdata.get("writes", []):
+            ws, we = int(w["start"]), int(w["end"])
+            rset = set(range(ws, we))
+            # Check pairwise mutual exclusion within this manifest too (except build_id)
+            intra_ov = (lset & rset) - build_id_set
+            extra_cross_overlaps += len(intra_ov)
+            lset.update(rset)
+            if w.get("kind") == "cave_code":
+                extra_cave_stock_nz += sum(1 for b in stock[ws:we] if b != 0)
+                if base_va + we > args.loader_copy_end:
+                    extra_loader_ceiling_ok = False
+        # Check mutual exclusion against Stage 0..3 (except build_id) and prior extra layers
+        stage_ov = (lset & (set_s0 | set_s1 | set_s2 | set_s3)) - build_id_set
+        prior_ov = (lset & extra_union) - build_id_set
+        extra_cross_overlaps += len(stage_ov) + len(prior_ov)
+        extra_union.update(lset)
+        extra_layers.append((lname, lset, len(mdata.get("writes", [])), len(stage_ov) + len(prior_ov)))
+
+    post_unattributed = len(set_post - extra_union)
+    unattributed = set_total - (set_s0 | set_s1 | set_s2 | set_s3 | extra_union)
+
+    filmsim_sz = elf_sections.get(".filmsim", (0, 0, 0))[2]
+    filmsim_free = 0x28000 - filmsim_sz if ".filmsim" in elf_sections else -1
+    filmsim_ok = filmsim_free >= args.min_filmsim_free
+
     s0_s1_outside_hooks = len((set_s0 & set_s1) - s1_hook_set)
 
     print("=== P1 (A4) FULL-IMAGE BYTE-ATTRIBUTION & ZERO-OVERLAP AUDIT ===")
     print(f"  Image size:                      {n:,} bytes")
     print(f"  Stock -> Final modified bytes:   {len(set_total):,} bytes")
     print(f"  Stage 0 / 1 / 2 / 3 deltas (B):  {len(set_s0):,} / {len(set_s1):,} / {len(set_s2):,} / {len(set_s3):,}")
+    if extra_layers:
+        print(f"  Post-Stage-3 delta (B):          {len(set_post):,} bytes (unattributed={post_unattributed})")
+        for lname, lset, nw, ov in extra_layers:
+            print(f"    layer {lname:16s}: {len(lset):9,d} B ({nw} writes) | unauthorized_overlap={ov}")
     print(f"  Unattributed Stock->Final bytes: {len(unattributed)} (REQUIRED: 0)")
     print(f"  Stage 1 extra non-declared:      {s1_extra} B (REQUIRED: <= 4 B build_id)")
     print(f"  Stage 2 extra non-declared:      {s2_extra} B (REQUIRED: <= 4 B build_id)")
     print(f"  S0∩S1 non-hook overlap:          {s0_s1_outside_hooks} B (REQUIRED: <= 4 B build_id)")
     print(f"  Stage 2/3 cave collisions:       S2={s2_cave_stock_nz + s2_cave_overlap}, S3={s3_caves_overlap} (REQUIRED: 0)")
+    if extra_layers:
+        print(f"  Extra layer overlaps / cave NZ:  overlaps={extra_cross_overlaps}, cave_nz={extra_cave_stock_nz}, below_0x40C00000={extra_loader_ceiling_ok}")
+    print(f"  .filmsim RX bank free headroom:  {filmsim_free:,} B (REQUIRED: >= {args.min_filmsim_free:,} B)")
     for name, sz, nz, h0, h2, h3 in sec_report:
         print(f"    {name:18s}: {sz:7,d} B | stock_nz={nz} S0={h0} S2={h2} S3={h3}")
 
     passed = (
         len(unattributed) == 0
+        and post_unattributed == 0
         and cave_ok
         and s1_extra <= 4
         and s2_extra <= 4
@@ -148,6 +201,10 @@ def main() -> int:
         and s2_cave_stock_nz == 0
         and s2_cave_overlap == 0
         and s3_caves_overlap == 0
+        and extra_cross_overlaps == 0
+        and extra_loader_ceiling_ok
+        and extra_cave_stock_nz == 0
+        and filmsim_ok
     )
     print(f"  AUDIT_VERDICT: {'PASS' if passed else 'FAIL'}")
     return 0 if passed else 1
