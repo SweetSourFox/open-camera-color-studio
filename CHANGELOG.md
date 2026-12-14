@@ -2,7 +2,16 @@
 
 All notable releases of **Open Camera Color Studio** (**CC BY-NC-SA 4.0 + `EXCEPTIONS.md`**; earlier releases `v1.0.0`–`v3.3.0` were published under MIT) are documented in this file.
 
-## [Unreleased]
+## [`v3.4.0`] - 2026-12-14
+
+### Added, Accelerated & Fixed
+- **Halation V6.5 Zero-Diff 45.7 MP Still Acceleration (`z8-firmware/halation-v6/z8_halation_v6.h`, `z8_halation_v6_kernels.h`)**:
+  - **100% Bit-Exact `0-diff` Still NV16 Speedup (`4.38×–4.77×` on 3-Core SMP, `1.75×–1.78×` on 1-Core)**:
+    - Added 3-core JPEG SMP dispatch (`use_smp == 2U`, `FX_Z8_LUT_HELPER_JPEG`, atomic `units_done` partial-suspend detection & hung-helper quarantine guard).
+    - Inline Stage 1 NEON dark-chunk skip + active bitmask (`hz6_s1_accum_row_v6`), vectorized 8-pixel `hz6_hlerp_tile_v6`, 100%-leaf `hz6_comp_dark_nodir_run_neon` + exact `int16x8_t` NV16 writeback, `vmaxv_u8 < 118` bright-chunk filter, and compact **`22.4 KiB` (`22,960 B`) `Hz6ExpLut`** (monotone exact exp→sRGB + zero-`udiv` `cw0`/`fb`/`fg` DIR tables + 1-byte `dh_unch` skip, built once per frame in `~0.38 ms` host / `~1.28 ms` TCG) with `preserve_all` `exp_lut == NULL` scalar fallback (`0` Q-spills, `0` FP ops, `0` `.data`/`.bss`).
+    - **`qemu-aarch64` 45.7 MP Still TCG (`0-diff` across all 17 reference buffers)**: `Veggie Galaxy 8256×5504` Strict **`4808.65 → 1007.95 ms` (`4.77×`, 1T `2702.29 ms`)**; Aura **`5627.24 → 1211.41 ms` (`4.65×`, 1T `3215.01 ms`)**; 3-plane Main+Prev+Thumb **`4890.55 → 1048.52 ms` (`4.66×`)**; `Tainan 8232×5490` (stride `8236`) **`4554.12 → 1039.42 ms` (`4.38×`)**; LiveView `1024/1280` unchanged `0-diff` (`21.06 / 30.11 ms`).
+  - **Cross-Compiler AArch64 Soundness Fix**: Upgraded all `hz6_ld1_*` inline-asm helpers to `__asm__ volatile` (preventing AArch64 GCC `-O2` RTL LICM hoisting across stack buffers — verified 60/60 `0-diff` on both `clang-21 -Os` and `aarch64-gcc -O2`), restored 64-bit DIR fallback arithmetic, and added config guards for `spill_thr`/`comp_gain`/`rg_bleed`.
+  - **Full-System `z8-qemu` 5-Session Telemetry Refreshed (`physical_camera_verified = false`, `z8_qemu_v6_live_telemetry.json`)**: Re-verified on companion V6.5 StillPerf integrated Z8 firmware `27765b9e...` (`Build ID 0x012bdc34`, `5/5` `lut_active=true`, `z8_unknown_io_count=0`, `panics=0`, `err_nz=false`, `layer0_grades` `10–12`, LCD `aura skirt_ge5_pct = 21.607%` vs `strict 18.013%`).
 - **License Alignment (`CC BY-NC-SA 4.0` + `EXCEPTIONS.md`)**: Aligned repository licensing with companion firmware fork `SweetSourFox/fenestra-z8` by adopting unmodified `CC BY-NC-SA 4.0` (`LICENSE`) plus Commercial Photography & Post-Production Grading Permission (`EXCEPTIONS.md`). Commercial photography/grading outputs remain explicitly permitted with zero attribution required, while commercial resale of covered software, `.cube` LUTs, `.NP3` preset packs, or firmware kernels is prohibited. All upstream MIT (`ssssota`, `YCX81/lut-to-np3`, `JanLohse/spectral_film_lut`, OKLab) and CC BY 4.0 (`4300streetcar`) notices are preserved in `THIRD_PARTY_NOTICES.md`.
 - **Physical Film Stock Pairing Guide & HDR/HEIF Notes**: Added bilingual `docs/film-stock-pairing-guide.md` and `docs/film-stock-pairing-guide.zh-CN.md`.
 

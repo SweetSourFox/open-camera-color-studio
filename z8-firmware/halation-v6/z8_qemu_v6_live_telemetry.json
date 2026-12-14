@@ -1,36 +1,37 @@
 {
-  "schema_version": "6.4.0",
+  "schema_version": "6.5.0",
   "physical_camera_verified": false,
-  "firmware_main_sha256": "a545d5d33f39e4043bc8c327a5fbc8f56ec966521449169c0712ec4ef2f27b7c",
+  "firmware_main_sha256": "27765b9e4282c462a9dc0efb75952e279e5a232686f38eb9d7ed7ae7ae84ad5a",
   "v52_baseline_grades_range": "3-4",
+  "v61_baseline_grades_range": "3-4",
   "live_v6_strict_vs_off_delta": {
-    "max_dR_adu": 95.0,
+    "max_dR_adu": 94.0,
     "p995_dR_adu": 38.0,
-    "p999_dR_adu": 57.0,
-    "mean_abs_dR_adu": 4.393,
-    "skirt_ge5_pct": 18.534,
-    "deep_sky_mean_abs_dR_adu": 3.48
+    "p999_dR_adu": 56.0,
+    "mean_abs_dR_adu": 4.037,
+    "skirt_ge5_pct": 18.013,
+    "deep_sky_mean_abs_dR_adu": 3.32
   },
   "live_v6_aura_vs_off_delta": {
-    "max_dR_adu": 101.0,
-    "p995_dR_adu": 43.0,
-    "p999_dR_adu": 62.0,
-    "mean_abs_dR_adu": 4.762,
-    "skirt_ge5_pct": 21.593,
-    "deep_sky_mean_abs_dR_adu": 4.0
+    "max_dR_adu": 224.0,
+    "p995_dR_adu": 49.0,
+    "p999_dR_adu": 147.0,
+    "mean_abs_dR_adu": 4.768,
+    "skirt_ge5_pct": 21.607,
+    "deep_sky_mean_abs_dR_adu": 4.64
   },
   "live_v6_aura_vs_strict_delta": {
-    "max_dR_adu": 38.0,
-    "p995_dR_adu": 18.0,
-    "p999_dR_adu": 24.0,
-    "mean_abs_dR_adu": 3.745,
-    "skirt_ge5_pct": 18.54,
-    "deep_sky_mean_abs_dR_adu": 3.16
+    "max_dR_adu": 224.0,
+    "p995_dR_adu": 20.0,
+    "p999_dR_adu": 147.0,
+    "mean_abs_dR_adu": 4.027,
+    "skirt_ge5_pct": 18.441,
+    "deep_sky_mean_abs_dR_adu": 3.91
   },
   "sessions": {
     "veggie_v63_hal_off": {
       "tag": "veggie_v63_hal_off",
-      "main_build_id": "0xbd3bc8c5",
+      "main_build_id": "0x12bdc34",
       "hdf_level": 0,
       "hdf_style": 0,
       "hdf_profile_label": "Halation OFF",
@@ -49,7 +50,7 @@
     },
     "veggie_v63_hal_v6_strict": {
       "tag": "veggie_v63_hal_v6_strict",
-      "main_build_id": "0xbd3bc8c5",
+      "main_build_id": "0x12bdc34",
       "hdf_level": 2,
       "hdf_style": 3,
       "hdf_profile_label": "CS800T Strict Photoreal (Halation Real)",
@@ -68,7 +69,7 @@
     },
     "veggie_v63_hal_v6_aura": {
       "tag": "veggie_v63_hal_v6_aura",
-      "main_build_id": "0xbd3bc8c5",
+      "main_build_id": "0x12bdc34",
       "hdf_level": 2,
       "hdf_style": 4,
       "hdf_profile_label": "CS800T Cinematic Aura (Halation Aura)",
@@ -77,7 +78,7 @@
       "booted": true,
       "ready": true,
       "lut_active": true,
-      "layer0_disp_sub": 8,
+      "layer0_disp_sub": 9,
       "layer0_grades": 10,
       "grades_delta_during_capture": 10,
       "z8_unknown_io_count": 0,
@@ -87,7 +88,7 @@
     },
     "tainan_v63_hal_v6_strict": {
       "tag": "tainan_v63_hal_v6_strict",
-      "main_build_id": "0xbd3bc8c5",
+      "main_build_id": "0x12bdc34",
       "hdf_level": 2,
       "hdf_style": 3,
       "hdf_profile_label": "CS800T Strict Photoreal (Halation Real)",
@@ -106,7 +107,7 @@
     },
     "veggie_v63_2383_hal_v6_strict": {
       "tag": "veggie_v63_2383_hal_v6_strict",
-      "main_build_id": "0xbd3bc8c5",
+      "main_build_id": "0x12bdc34",
       "hdf_level": 2,
       "hdf_style": 3,
       "hdf_profile_label": "CS800T Strict Photoreal (Halation Real)",
@@ -124,6 +125,5 @@
       "screenshot": "veggie_v63_2383_hal_v6_strict/capture.png"
     }
   },
-  "proof_sheet": "docs/images/v7-z8-qemu-live-v6-compare.jpg",
-  "v61_baseline_grades_range": "3-4"
+  "proof_sheet": "docs/images/v7-z8-qemu-live-v6-compare.jpg"
 }

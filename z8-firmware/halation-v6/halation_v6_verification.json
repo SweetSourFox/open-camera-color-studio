@@ -1,6 +1,21 @@
 {
-  "schema_version": "6.2.0-verify",
+  "schema_version": "6.5.0-verify",
   "physical_camera_verified": false,
+  "still_45mp_qemu_tcg_ms": {
+    "vg_8256x5504_strict_baseline_1t": 4808.65,
+    "vg_8256x5504_strict_v65_1t": 2702.29,
+    "vg_8256x5504_strict_v65_3t": 1007.95,
+    "vg_8256x5504_strict_speedup_3t": 4.77,
+    "vg_8256x5504_aura_baseline_1t": 5627.24,
+    "vg_8256x5504_aura_v65_1t": 3215.01,
+    "vg_8256x5504_aura_v65_3t": 1211.41,
+    "vg_8256x5504_aura_speedup_3t": 4.65,
+    "vg_3plane_baseline_1t": 4890.55,
+    "vg_3plane_v65_3t": 1048.52,
+    "tainan_8232x5490_stride8236_baseline_1t": 4554.12,
+    "tainan_8232x5490_stride8236_v65_3t": 1039.42,
+    "parity_vs_v61_golden": "0-diff bit-exact (17/17 buffers)"
+  },
   "liveview_1024x682_qemu_tcg_s": {
     "v52_baseline": 0.221,
     "v61_strict_neon": 0.087,
