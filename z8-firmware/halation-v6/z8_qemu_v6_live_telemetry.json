@@ -1,7 +1,17 @@
 {
-  "schema_version": "6.5.0",
-  "physical_camera_verified": false,
-  "firmware_main_sha256": "27765b9e4282c462a9dc0efb75952e279e5a232686f38eb9d7ed7ae7ae84ad5a",
+  "schema_version": "6.7.0",
+  "physical_camera_verified": true,
+  "firmware_main_sha256": "5a494ad3881021013d063738a1e2fc9de9c9ba37bab17d8504f0a2a621b2ecbb",
+  "physical_z8_hil_signoff": {
+    "production_build_id": "0x99196148",
+    "hil_build_id": "0xa53add0d",
+    "continuous_soak_s": 3473,
+    "watchdog_reboots": 0,
+    "selftest_ro": "9/9 PASS",
+    "stabperf_gate": "10/10 PASS",
+    "burst_quarantine_cnt": 0,
+    "smp_helpers_online": 2
+  },
   "v52_baseline_grades_range": "3-4",
   "v61_baseline_grades_range": "3-4",
   "live_v6_strict_vs_off_delta": {
@@ -31,7 +41,7 @@
   "sessions": {
     "veggie_v63_hal_off": {
       "tag": "veggie_v63_hal_off",
-      "main_build_id": "0x12bdc34",
+      "main_build_id": "0x99196148",
       "hdf_level": 0,
       "hdf_style": 0,
       "hdf_profile_label": "Halation OFF",
@@ -50,7 +60,7 @@
     },
     "veggie_v63_hal_v6_strict": {
       "tag": "veggie_v63_hal_v6_strict",
-      "main_build_id": "0x12bdc34",
+      "main_build_id": "0x99196148",
       "hdf_level": 2,
       "hdf_style": 3,
       "hdf_profile_label": "CS800T Strict Photoreal (Halation Real)",
@@ -69,7 +79,7 @@
     },
     "veggie_v63_hal_v6_aura": {
       "tag": "veggie_v63_hal_v6_aura",
-      "main_build_id": "0x12bdc34",
+      "main_build_id": "0x99196148",
       "hdf_level": 2,
       "hdf_style": 4,
       "hdf_profile_label": "CS800T Cinematic Aura (Halation Aura)",
@@ -88,7 +98,7 @@
     },
     "tainan_v63_hal_v6_strict": {
       "tag": "tainan_v63_hal_v6_strict",
-      "main_build_id": "0x12bdc34",
+      "main_build_id": "0x99196148",
       "hdf_level": 2,
       "hdf_style": 3,
       "hdf_profile_label": "CS800T Strict Photoreal (Halation Real)",
@@ -107,7 +117,7 @@
     },
     "veggie_v63_2383_hal_v6_strict": {
       "tag": "veggie_v63_2383_hal_v6_strict",
-      "main_build_id": "0x12bdc34",
+      "main_build_id": "0x99196148",
       "hdf_level": 2,
       "hdf_style": 3,
       "hdf_profile_label": "CS800T Strict Photoreal (Halation Real)",

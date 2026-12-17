@@ -39,10 +39,10 @@ typedef struct {
 } Hz6S1Worker;
 
 typedef struct {
-    hz6_u16 vrow_r[HDF_V6_GRID_STRIDE + HDF_V6_VROW_PAD];
-    hz6_u16 vrow_g[HDF_V6_GRID_STRIDE + HDF_V6_VROW_PAD];
-    hz6_u16 tile_sr[512];
-    hz6_u16 tile_sg[512];
+    hz6_u16 _Alignas(16) vrow_r[HDF_V6_GRID_STRIDE + HDF_V6_VROW_PAD];
+    hz6_u16 _Alignas(16) vrow_g[HDF_V6_GRID_STRIDE + HDF_V6_VROW_PAD];
+    hz6_u16 _Alignas(16) tile_sr[512];
+    hz6_u16 _Alignas(16) tile_sg[512];
     hz6_s8  dcb_stash[HDF_V6_MAX_WIDTH / 2U];
     hz6_s8  dcr_stash[HDF_V6_MAX_WIDTH / 2U];
 } Hz6S3Worker;
@@ -144,10 +144,15 @@ static void HZ6_FN hz6_build_upsample_map(hz6_u32 dst_n, hz6_u32 src_n, hz6_u16 
 
 typedef struct {
     HdfV6Workspace *ws;
+    hz6_u32 base_unit;
+    hz6_u32 pad_u32;
 } Hz6SmpJob;
 
 static void HZ6_NOINL hz6_s1_stripe_cb(void *opaque, hz6_u32 gy1_begin, hz6_u32 gy1_end, unsigned worker_idx) {
-    HdfV6Workspace *ws = ((const Hz6SmpJob *)opaque)->ws;
+    const Hz6SmpJob *job = (const Hz6SmpJob *)opaque;
+    HdfV6Workspace *ws = job->ws;
+    gy1_begin += job->base_unit;
+    gy1_end   += job->base_unit;
     hz6_u32 widx = (worker_idx < 3U) ? worker_idx : 0U;
     Hz6S1Worker *wk = &ws->u.s1.w[widx];
     hz6_u32 b = ws->block_size;
@@ -274,7 +279,10 @@ static void HZ6_NOINL hz6_s1_stripe_cb(void *opaque, hz6_u32 gy1_begin, hz6_u32 
 }
 
 static void HZ6_NOINL hz6_s3_stripe_cb(void *opaque, hz6_u32 unit_begin, hz6_u32 unit_end, unsigned worker_idx) {
-    HdfV6Workspace *ws = ((const Hz6SmpJob *)opaque)->ws;
+    const Hz6SmpJob *job = (const Hz6SmpJob *)opaque;
+    HdfV6Workspace *ws = job->ws;
+    unit_begin += job->base_unit;
+    unit_end   += job->base_unit;
     hz6_u32 widx = (worker_idx < 3U) ? worker_idx : 0U;
     Hz6S3Worker *wk = &ws->u.s3.w[widx];
     hz6_u32 gw = ws->gw, gh = ws->gh, gws = ws->gws;
@@ -393,7 +401,8 @@ static int HZ6_NOINL z8_halation_v6_apply_strided(
     hz6_u32 b = 1U;
     if (is_nv12 && width <= 1280U) {
         b = (width + 255U) / 256U;
-        if (b < 1U) b = 1U;
+        if (b < 2U) b = 2U;
+        if ((b & 1U) != 0U) ++b; /* Even block_size (LCD b=4, EVF b=6): zero split 2x2 quads & zero odd-row S1 fallbacks */
     }
     hz6_u32 gw, gh, gws, gw1, gh1, gws1;
     for (;;) {
@@ -424,16 +433,16 @@ static int HZ6_NOINL z8_halation_v6_apply_strided(
     __atomic_store_n(&ws->cancel_flag, 0U, __ATOMIC_RELAXED);
 
     /* Profile tables in .ext_menu.halv6_ro */
-    static const hz6_u32 s_slope_r[4]   HZ6_RO = { 0U,  8500U, 13800U, 19200U };
-    static const hz6_u32 s_bquad_r[4]   HZ6_RO = { 0U, 16500U, 26000U, 36000U };
-    static const hz6_u32 s_sup_r[4]     HZ6_RO = { 0U, 150000U, 245000U, 340000U };
-    static const hz6_u32 s_slope_g[4]   HZ6_RO = { 0U,  6200U,  9600U, 13200U };
-    static const hz6_u32 s_bquad_g[4]   HZ6_RO = { 0U, 11000U, 16500U, 22000U };
+    static const hz6_u32 s_slope_r[4]   HZ6_RO = { 0U,  8500U, 11000U, 13800U };
+    static const hz6_u32 s_bquad_r[4]   HZ6_RO = { 0U, 16500U, 21000U, 26000U };
+    static const hz6_u32 s_sup_r[4]     HZ6_RO = { 0U, 150000U, 195000U, 245000U };
+    static const hz6_u32 s_slope_g[4]   HZ6_RO = { 0U,  6200U,  7800U,  9600U };
+    static const hz6_u32 s_bquad_g[4]   HZ6_RO = { 0U, 11000U, 13600U, 16500U };
     /* k_lvl[profile][level] in Q12 */
     static const hz6_u32 s_klvl[3][4]   HZ6_RO = {
-        { 0U,  980U, 1820U, 2520U }, /* 0: CS800T Strict Photoreal */
-        { 0U, 1020U, 1880U, 2600U }, /* 1: Harman Phoenix II Amber */
-        { 0U, 1140U, 2080U, 2880U }, /* 2: CS800T Cinematic Aura */
+        { 0U,  980U, 1360U, 1820U }, /* 0: CS800T Strict Photoreal */
+        { 0U, 1020U, 1410U, 1880U }, /* 1: Harman Phoenix II Amber */
+        { 0U, 1140U, 1560U, 2080U }, /* 2: CS800T Cinematic Aura */
     };
     static const hz6_u8 s_w_r[3][4]     HZ6_RO = {
         { 76U, 108U, 48U,  24U },    /* Strict (P0 fitted, smooth decay) */
@@ -495,32 +504,49 @@ static int HZ6_NOINL z8_halation_v6_apply_strided(
     ws->comp_cfg.s1        = ws->s1_cfg;
 
     /* ---- Stage 1: Radiance Extraction + Luma Background Map ----
-     *   use_smp == 1U : LiveView Rear 2-Core SMP (FX_Z8_LUT_HELPER_REAR, hb=4)
-     *   use_smp == 2U : Still JPEG 3-Core SMP    (FX_Z8_LUT_HELPER_JPEG, hb=0)
+     *   use_smp == 1U : LiveView Rear 2-Core SMP (FX_Z8_LUT_HELPER_REAR, hb=99 caller-managed),
+     *                   sub-batched in <= 24-row chunks so CPU2+CPU1 release FX_Z8_LUT_HELPER_REAR
+     *                   every ~2-4 ms and can yield deterministically via SLEEP_MS(1U).
+     *   use_smp == 2U : Still JPEG 3-Core SMP    (FX_Z8_LUT_HELPER_JPEG, hb=0, full single-batch).
      *   On nonzero SMP return (helper quarantined), return 4 (Z8_HDF_HUNG_SMP)
      *   instead of running synchronously on a potentially aliased workspace. */
-    Hz6SmpJob sjob = { ws };
+    hz6_u32 is_lv = (is_nv12 && width <= 1280U) ? 1U : 0U;
+    Hz6SmpJob sjob = { ws, 0U, 0U };
     __atomic_store_n(&ws->units_done, 0U, __ATOMIC_RELAXED);
+    {
+        hz6_u32 s1_batch = (is_lv && use_smp == 1U && gh1 > 24U) ? 24U : gh1;
+        for (hz6_u32 b0 = 0U; b0 < gh1; b0 += s1_batch) {
+            if (b0 > 0U && hz6_is_cancelled(cancelled, cancel_ctx)) {
+                return 2;
+            }
+            hz6_u32 bn = (gh1 - b0 < s1_batch) ? (gh1 - b0) : s1_batch;
+            sjob.base_unit = b0;
 #ifdef HZ6_HAVE_SMP
-    if (use_smp) {
-        hz6_u64 smp_owner = (use_smp >= 2U) ? UINT64_C(0x01000000) : UINT64_C(0x02000000);
-        unsigned smp_hb   = (use_smp >= 2U) ? 0U : 4U;
-        hz6_u32 s1_stripe = (use_smp >= 2U) ? 2U : 8U;
-        (void)v71r7_smp_ensure_started();
-        if (v71r7_smp_run_stripes_copy(smp_owner, gh1, s1_stripe,
-                                       hz6_s1_stripe_cb, &sjob, sizeof(sjob), smp_hb) != 0) {
-            return 4;
-        }
-    } else {
-        hz6_s1_stripe_cb(&sjob, 0U, gh1, 0U);
-    }
+            if (use_smp) {
+                hz6_u64 smp_owner = (use_smp >= 2U) ? UINT64_C(0x01000000) : UINT64_C(0x02000000);
+                unsigned smp_hb   = (use_smp >= 2U) ? 0U : 99U;
+                hz6_u32 s1_stripe = (use_smp >= 2U) ? 2U : 8U;
+                if (b0 == 0U) {
+                    (void)v71r7_smp_ensure_started();
+                }
+                if (v71r7_smp_run_stripes_copy(smp_owner, bn, s1_stripe,
+                                               hz6_s1_stripe_cb, &sjob, sizeof(sjob), smp_hb) != 0) {
+                    return 4;
+                }
+            } else {
+                hz6_s1_stripe_cb(&sjob, 0U, bn, 0U);
+            }
 #else
-    (void)use_smp;
-    hz6_s1_stripe_cb(&sjob, 0U, gh1, 0U);
+            (void)use_smp;
+            hz6_s1_stripe_cb(&sjob, 0U, bn, 0U);
 #endif
-    if (__atomic_load_n(&ws->cancel_flag, __ATOMIC_ACQUIRE) != 0U ||
-        __atomic_load_n(&ws->units_done, __ATOMIC_ACQUIRE) < gh1 ||
-        hz6_is_cancelled(cancelled, cancel_ctx)) {
+            if (__atomic_load_n(&ws->cancel_flag, __ATOMIC_ACQUIRE) != 0U ||
+                __atomic_load_n(&ws->units_done, __ATOMIC_ACQUIRE) < b0 + bn) {
+                return 2;
+            }
+        }
+    }
+    if (hz6_is_cancelled(cancelled, cancel_ctx)) {
         return 2;
     }
 
@@ -626,34 +652,49 @@ static int HZ6_NOINL z8_halation_v6_apply_strided(
     hz6_u32 map_w = (is_nv12 && width <= 1280U) ? (width >> 1) : width;
     hz6_build_upsample_map(map_w, gw,  ws->u.s3.gx_arr_r, ws->u.s3.fx_arr_r);
     hz6_build_upsample_map(map_w, gw1, ws->u.s3.gx_arr_g, ws->u.s3.fx_arr_g);
-    if (!(is_nv12 && width <= 1280U)) {
+    if (!is_lv) {
         hz6_build_exp_lut_v6(&ws->bg_or_lut.exp_lut, ws->comp_cfg.dither_en,
                              ws->comp_cfg.dir_b_q8, ws->comp_cfg.dir_g_q8);
         ws->comp_cfg.exp_lut = &ws->bg_or_lut.exp_lut;
     } else {
         ws->comp_cfg.exp_lut = (const Hz6ExpLut *)0;
     }
+    if (is_lv && hz6_is_cancelled(cancelled, cancel_ctx)) {
+        return 2;
+    }
 
     hz6_u32 units = is_nv12 ? ((height + 1U) >> 1) : height;
     __atomic_store_n(&ws->units_done, 0U, __ATOMIC_RELAXED);
+    {
+        hz6_u32 s3_batch = (is_lv && use_smp == 1U && units > 64U) ? 64U : units;
+        for (hz6_u32 u0 = 0U; u0 < units; u0 += s3_batch) {
+            if (u0 > 0U && hz6_is_cancelled(cancelled, cancel_ctx)) {
+                return 3;
+            }
+            hz6_u32 un = (units - u0 < s3_batch) ? (units - u0) : s3_batch;
+            sjob.base_unit = u0;
 #ifdef HZ6_HAVE_SMP
-    if (use_smp) {
-        hz6_u64 smp_owner = (use_smp >= 2U) ? UINT64_C(0x01000000) : UINT64_C(0x02000000);
-        unsigned smp_hb   = (use_smp >= 2U) ? 0U : 4U;
-        hz6_u32 s3_stripe = (use_smp >= 2U) ? 32U : 16U;
-        if (v71r7_smp_run_stripes_copy(smp_owner, units, s3_stripe,
-                                       hz6_s3_stripe_cb, &sjob, sizeof(sjob), smp_hb) != 0) {
-            return 4;
-        }
-    } else {
-        hz6_s3_stripe_cb(&sjob, 0U, units, 0U);
-    }
+            if (use_smp) {
+                hz6_u64 smp_owner = (use_smp >= 2U) ? UINT64_C(0x01000000) : UINT64_C(0x02000000);
+                unsigned smp_hb   = (use_smp >= 2U) ? 0U : 99U;
+                hz6_u32 s3_stripe = (use_smp >= 2U) ? 32U : 16U;
+                if (v71r7_smp_run_stripes_copy(smp_owner, un, s3_stripe,
+                                               hz6_s3_stripe_cb, &sjob, sizeof(sjob), smp_hb) != 0) {
+                    return 4;
+                }
+            } else {
+                hz6_s3_stripe_cb(&sjob, 0U, un, 0U);
+            }
 #else
-    hz6_s3_stripe_cb(&sjob, 0U, units, 0U);
+            hz6_s3_stripe_cb(&sjob, 0U, un, 0U);
 #endif
-    if (__atomic_load_n(&ws->cancel_flag, __ATOMIC_ACQUIRE) != 0U ||
-        __atomic_load_n(&ws->units_done, __ATOMIC_ACQUIRE) < units ||
-        hz6_is_cancelled(cancelled, cancel_ctx)) {
+            if (__atomic_load_n(&ws->cancel_flag, __ATOMIC_ACQUIRE) != 0U ||
+                __atomic_load_n(&ws->units_done, __ATOMIC_ACQUIRE) < u0 + un) {
+                return 3;
+            }
+        }
+    }
+    if (hz6_is_cancelled(cancelled, cancel_ctx)) {
         return 3;
     }
 

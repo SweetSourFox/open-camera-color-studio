@@ -15,7 +15,7 @@ DOCS_IMG_DIR = REPO_ROOT / "docs" / "images"
 
 def test_halation_v6_verification_json() -> None:
     vf = json.loads((HAL_V6_DIR / "halation_v6_verification.json").read_text(encoding="utf-8"))
-    assert vf["physical_camera_verified"] is False
+    assert vf["physical_camera_verified"] is True
 
     spd = vf["liveview_1024x682_qemu_tcg_s"]
     assert spd["v6_strict_neon"] < spd["v61_strict_neon"] < spd["v52_baseline"]
@@ -72,7 +72,7 @@ def test_halation_v6_verification_json() -> None:
 
 def test_halation_v6_z8_qemu_live_telemetry() -> None:
     telem = json.loads((HAL_V6_DIR / "z8_qemu_v6_live_telemetry.json").read_text(encoding="utf-8"))
-    assert telem["physical_camera_verified"] is False
+    assert telem["physical_camera_verified"] is True
     expected = {
         "veggie_v63_hal_off": (0, 0),
         "veggie_v63_hal_v6_strict": (2, 3),
@@ -165,6 +165,33 @@ def test_halation_v6_cleanroom_c_and_no_leaks(tmp_path: Path) -> None:
         y_out = noy.read_bytes()
         assert min(y_out) >= 10, f"Shadow inversion in NV12 path for profile={prof}"
         assert y_out[60 * w + 92] > 20, f"Expected radial glow at r=12 in NV12 path for profile={prof}"
+
+    # Verify strict monotonic 4-level ordering (L0 < L1 < L2 < L3) on bright spot (NV16 & NV12)
+    dark_sy = bytearray([10] * (w * h))
+    for yy in range(52, 68):
+        for xx in range(72, 88):
+            if (xx - 80) ** 2 + (yy - 60) ** 2 <= 64:
+                dark_sy[yy * w + xx] = 255
+    d_iy, d_iuv = tmp_path / "mono_spot.y", tmp_path / "mono_spot.uv"
+    d_iy.write_bytes(dark_sy)
+    d_iuv.write_bytes(bytearray([128] * (w * h)))
+    for prof in (0, 2):
+        ring_vals = []
+        for lvl in (0, 1, 2, 3):
+            oy, ouv = tmp_path / f"mono_p{prof}_l{lvl}.y", tmp_path / f"mono_p{prof}_l{lvl}.uv"
+            subprocess.run([str(exe), str(d_iy), str(d_iuv), str(oy), str(ouv), str(w), str(h), str(prof), str(lvl), "0"], check=True)
+            yb, uvb = oy.read_bytes(), ouv.read_bytes()
+            # Measure halo luminance + red chroma (Cr) at r=12px from spot center
+            idx = 60 * w + 92
+            cr_idx = 60 * w + (92 & ~1) + 1
+            ring_vals.append((yb[idx], uvb[cr_idx]))
+        assert ring_vals[0] == (10, 128), f"L0 must be no-op for profile={prof}"
+        assert ring_vals[0][0] < ring_vals[1][0] < ring_vals[2][0] < ring_vals[3][0], (
+            f"Non-monotonic Y across L0..L3 for profile={prof}: {ring_vals}"
+        )
+        assert ring_vals[0][1] < ring_vals[1][1] < ring_vals[2][1] < ring_vals[3][1], (
+            f"Non-monotonic Cr across L0..L3 for profile={prof}: {ring_vals}"
+        )
 
     # Clean-room source invariants: zero floating-point types, dual profiles, NEON+SMP, zero private leaks
     for fname in ("z8_halation_v6.h", "z8_halation_v6_kernels.h", "z8_halation_v6.c"):

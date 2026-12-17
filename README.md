@@ -1,25 +1,25 @@
 # Open Camera Color Studio
 
-**English** | [简体中文](README.zh-CN.md) · [Physical Film Pairing Guide (`LUT ↔ Halation ↔ Grain`)](docs/film-stock-pairing-guide.md) · [Commercial Photography Permission (`EXCEPTIONS.md`)](EXCEPTIONS.md) · [Changelog (`v3.4.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
+**English** | [简体中文](README.zh-CN.md) · [Physical Film Pairing Guide (`LUT ↔ Halation ↔ Grain`)](docs/film-stock-pairing-guide.md) · [Commercial Photography Permission (`EXCEPTIONS.md`)](EXCEPTIONS.md) · [Changelog (`v3.5.0`)](CHANGELOG.md) · [Z8 Companion Fork (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
 
 [![License: CC BY-NC-SA 4.0 + EXCEPTIONS.md](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0_%2B_EXCEPTIONS.md-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.4.0-brightgreen.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v3.5.0-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-Anti--Banding_%2B_Direct--Negative-orange.svg)](presets/spectral-film-v5/)
-[![Halation V6](https://img.shields.io/badge/Z8_Halation_V6-4.77x_Still_%2B_3.5x_LiveView_0--Diff-red.svg)](z8-firmware/halation-v6/)
+[![Halation V6](https://img.shields.io/badge/Z8_Halation_V6.7-5.38x_Still_%2B_High--ISO_LV_%2B_Z8_HIL_Verified-red.svg)](z8-firmware/halation-v6/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-Shadow--Weighted_11.5x-blue.svg)](z8-firmware/film-grain-v2/)
 [![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-Zero_Firmware_Mod-purple.svg)](presets/spectral-film-v5/presets/)
 
-**Clean-Room Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Dual-Profile Optical Halation V6 (`z8_halation_v6.h`, NEON + 2-Core SMP), and Shadow-Weighted Negative Film Grain V2 (`z8_film_grain_v2.h`) — Licensed under `CC BY-NC-SA 4.0` + [`EXCEPTIONS.md`](EXCEPTIONS.md) (Commercial Photography & Color Grading Explicitly Permitted)**
+**Clean-Room Cross-Camera 3D LUT Color Calibrator, Universal Nikon Flexible Color `.NP3` (`0310`) Studio, V5 Anti-Banding 38-Band Spectral Film + Direct-Negative Suite (17 Presets), Dual-Profile Optical Halation V6.7 (`z8_halation_v6.h`, NEON + 2/3-Core SMP, Physical Z8 Verified), and Shadow-Weighted Negative Film Grain V2 (`z8_film_grain_v2.h`) — Licensed under `CC BY-NC-SA 4.0` + [`EXCEPTIONS.md`](EXCEPTIONS.md) (Commercial Photography & Color Grading Explicitly Permitted)**
 
-> **Physical Hardware Status (`physical_camera_verified = false`)**: Firmware halation/grain/LUT integration, 45.7 MP SOOC NV16 renders, and live-view sessions were verified under `qemu-aarch64` user-mode and `z8-qemu` full-system emulation (no physical Nikon Z8 camera is attached).
+> **Physical Hardware Status (`physical_camera_verified = true`)**: Companion Z8 firmware integration ([`SweetSourFox/fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8) `v71.7-r31-halation-v6.7`, `Build ID 0x99196148` production / `0xa53add0d` Mode 2 HIL overlay) passed full **physical Nikon Z8 Hardware-in-the-Loop verification** (58+ min continuous operation, `0` watchdog reboots, `selftest-ro` `9/9 PASS`, `v67-stabperf-gate` `10/10 PASS`, 9× 45.7 MP RAW+JPEG bursts with `quarantine_cnt = 0` & `smp_helpers_online = 2`, and post-burst dual-core `RedHalation L2 + 3D LUT + Grain 3` AF soak `8/8 PASS`), alongside all 6 automated `qemu-aarch64` / Unicorn / `z8-qemu` gates.
 >
 > **Zero Firmware Modification Required for Stock Cameras** — Copy any `.NP3` (`0310`) file directly onto an SD/CFexpress card (`NIKON/CUSTOMPC/`) for stock Nikon EXPEED 7 cameras (`Z6III`, `Z8 C3.00+`, `Z9 C5.10+`, `Zf C2.00+`, `Z50II`, `Z5II`, `ZR`) and **Nikon NX Studio 1.7.0+**, or load any `33³ .cube` 3D LUT into DaVinci Resolve, Lightroom, Capture One, or any camera LUT monitor. *(When copying `.cube` LUTs to a Z8 companion card, keep filename stems `<= 26` characters and verify card integrity via [`z8-firmware/tools/verify_z8_card.py`](z8-firmware/tools/verify_z8_card.py).)*
 
 ---
 
-## Visual Showcase & Physical Verification (`v3.4.0`)
+## Visual Showcase & Physical Verification (`v3.5.0`)
 
-### 00. What's New in V6.5 StillPerf + V6.2 LivePerf (`v3.4.0`): `4.77×` Zero-Diff 45.7 MP Still Acceleration, Dual CS800T Profiles & `3.5×` LiveView
+### 00. What's New in V6.7 StabPerf + V6.6 Recalibration (`v3.5.0`): `5.38×` Zero-Diff 45.7 MP Still, High-ISO LiveView (`EVF b=6`) & Physical Z8 HIL Sign-Off
 
 0. **Dual Explicitly Labeled CS800T Optical Halation Profiles (`z8-firmware/halation-v6/z8_halation_v6.h`)**:
    - **CS800T Strict Photoreal (`profile=0`, firmware `style=3` `"Halation Real"` / `"红晕·写实"`)**: Calibrated against our continuous HDR optical oracle ([`p0_halation_physics_oracle.py`](z8-firmware/halation-v6/p0_halation_physics_oracle.py)) using a 4-scale isotropic Sum-of-Gaussians pyramid (`{76, 108, 48, 24}`) + non-negative Fresnel TIR ring + local-contrast source limiter + exposure-domain H&D superposition (`4K bulb r50 = 1.64%W`, `r10 = 3.40%W`, `r06 = 3.74%W`, `far 6%W = 1.0 ADU`). Cuts *Tainan Night* cobalt-blue sign spill (`mean dR`: `61.81 → 36.02 ADU`) while recovering crimson halation around the 6000K streetlamp (`r70 R-B = +13.5 ADU`).
@@ -27,11 +27,11 @@
    - **Harman Phoenix II Amber (`profile=1`)** preserved; **P3 Classic C-41 micro-halation** is explicitly **deferred** to a future cycle.
 1. **V6.1 $C^\infty$ Smooth DIR Continuity + V6.2 LiveView Fast Path (`3.31×–3.52×` Over V6.1)**:
    - Replaced V6.0 binary DIR cutoffs (`add_r > 2*amb_r`, `dh_r > 256`), `ex_r < 32` truncation, `<< 2` 4-ADU step shifts, and Bayer underflow below source pixels with smooth rational quadratic multiplicative DIR (`dh2 / (dh2 + 1200)`) and noise-floor-regularized `veil_w` — eliminating all cookie-cutter contours on Tainan roads/walls/skies and Veggie jersey barriers (`radial_continuity dark_night max_step = (3.5, 1.75, 2.0)` Strict / `(3.25, 2.0, 2.0)` Aura; `blue_wall = (3.5, 1.5, 2.5)` / `(3.25, 1.5, 3.25)`).
-   - Fixed-point integer NEON kernels (`z8_halation_v6_kernels.h`: `0` FP arithmetic ops, `0` Q-spills, `0` `.data`/`.bss`, `<= 512 KiB` workspace, `0` UB via `bayer_val * 8`, `__asm__ volatile` `ld1` passing 60/60 `0-diff` on both `clang-21 -Os` and `aarch64-gcc -O2`):
-     - **V6.5 45.7 MP Still NV16 (`0-diff` bit-exact across all 17 reference buffers, `qemu-aarch64` TCG)**: 3-core JPEG SMP + Stage 1 NEON dark-chunk skip + vectorized `hz6_hlerp_tile_v6` + 100%-leaf `hz6_comp_dark_nodir_run_neon` + `22.4 KiB` `Hz6ExpLut` (zero-`udiv` DIR & exact exp→sRGB LUTs) cut `Veggie Galaxy 8256×5504` Strict **`4808.65 → 1007.95 ms` (`4.77×`, 1T `2702.29 ms`)**, Aura **`5627.24 → 1211.41 ms` (`4.65×`, 1T `3215.01 ms`)**, 3-plane **`4890.55 → 1048.52 ms` (`4.66×`)**, and Tainan `8232×5490` **`4554.12 → 1039.42 ms` (`4.38×`)**.
-     - **`1024×682` LCD NV12 (`qemu-aarch64` TCG)**: Strict **`105.80 → 31.25 ms` (`3.39×`)**; Aura **`123.24 → 35.01 ms` (`3.52×`)** (CLI: `0.221 s` V5.2 → **`0.036 / 0.039 s`**).
-     - **`1280×856` EVF NV12 (`qemu-aarch64` TCG)**: Strict **`170.66 → 50.96 ms` (`3.35×`)**; Aura **`193.23 → 58.35 ms` (`3.31×`)** (CLI: `0.129 / 0.160 s` V6.1 → **`0.052 / 0.057 s`**).
-   - **5-Session Full-System `z8-qemu` Real-Machine Telemetry (`physical_camera_verified = false`, [`z8_qemu_v6_live_telemetry.json`](z8-firmware/halation-v6/z8_qemu_v6_live_telemetry.json))**: Re-verified on V6.5 StillPerf integrated firmware `27765b9e...` (`Build ID 0x012bdc34`, companion [`fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8)) across `hal_off`, `hal_v6_strict (style=3)`, `hal_v6_aura (style=4)`, `tainan_strict`, and `veggie_2383_strict` (`5/5` `lut_active=true`, `z8_unknown_io_count=0`, `panics=0`, `err_nz=false`, LiveView **`layer0_grades` `10–12`** vs V6.1 `3–4`, LCD `aura skirt_ge5_pct = 21.607%` vs `strict 18.013%`). Note: Prior V6.1 build (`0x491a4084`) was user-confirmed working on a physical Z8; V6.5 StillPerf is emulation-verified (`physical_camera_verified = false`) pending re-flash.
+   - Fixed-point integer NEON kernels (`z8_halation_v6_kernels.h`: `0` FP arithmetic ops, `0` Q-spills including `stur`/`ldur` & `[x29]` via `HZ6_COLD_PA`, `0` `.data`/`.bss`, `500,336 B` workspace, `0` UB via `bayer_val * 8`, `__asm__ volatile` `ld1` passing 60/60 `0-diff` on both `clang-21 -Os` and `aarch64-gcc -O2`):
+     - **V6.6 Physical 3-Tier Recalibration + V6.7 45.7 MP Still NV16 (`100% 0-diff` across all 11 golden still planes vs V6.6, `qemu-aarch64` TCG)**: 3-core JPEG SMP + Stage 1 dark pruning & RGB memo + Stage 2 NEON `hz6_mix_2scale_g_row_v6` + Stage 3 8-wide NEON `dark + dir` (dual cyan-shadow `B > G` & `B > R + 60` `veil_tab` guard) + linear midtones cut *Veggie Galaxy* `8256×5504` Strict to **`893.78 ms` (`5.38×` vs V6.1, 1T `2321.09 ms`)**, Aura to **`1008.44 ms` (`5.58×` vs V6.1, 1T `2728.67 ms`)**, and *Tainan* `8232×5490` to **`872.38 ms` (1T `2320.28 ms`)**.
+     - **`1024×682` LCD NV12 (`qemu-aarch64` TCG)**: Compile-time `1.6 KiB` `g_v6_lv_dhu_dark` (`0.00 ms` `S3prep`) + high-ISO `y_span <= 56` fast path + odd-height tail-row guard cut Strict to **`26.40 ms` (`4.01×` vs V6.1)** and Aura to **`24.63 ms` (`5.00×` vs V6.1)** (`32%–42%` speedup on ISO 12800 noisy scenes, `PSNR 55.5–57.5 dB`).
+     - **`1280×856` EVF NV12 (`qemu-aarch64` TCG)**: Even block alignment **`b = 6`** (`214×143`, `-30%` grid, zero split quads / odd-row fallbacks) cuts Strict to **`32.21 ms` (`5.30×` vs V6.1)** and Aura to **`37.87 ms` (`5.10×` vs V6.1)** (`PSNR 51.3–53.0 dB`).
+   - **Physical Nikon Z8 HIL Sign-Off + Full-System `z8-qemu` Telemetry (`physical_camera_verified = true`, [`z8_qemu_v6_live_telemetry.json`](z8-firmware/halation-v6/z8_qemu_v6_live_telemetry.json))**: Verified on companion V6.7 StabPerf firmware `5a494ad3...` (`Build ID 0x99196148` production / `0xa53add0d` Mode 2 HIL overlay, [`fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8)) on physical Nikon Z8 hardware (`58+ min` continuous soak `0` watchdog reboots, `selftest-ro` `9/9 PASS`, `v67-stabperf-gate` `10/10 PASS`, 9× 45.7 MP RAW+JPEG bursts `quarantine_cnt = 0`, `smp_helpers_online = 2`, `err_nz = false`) as well as all 6 automated `z8-qemu` / Unicorn / host gates (`45,705,600` 14-bit NEF Bayer samples `0-diff`).
    - **Firmware Integrity Tools Added**: Offline SD card layout/LUT validator ([`verify_z8_card.py`](z8-firmware/tools/verify_z8_card.py)) and whole-image 81.8 MB byte-attribution auditor ([`audit_z8_full_attribution.py`](z8-firmware/tools/audit_z8_full_attribution.py)).
 
 | Continuous HDR Physics Oracle Reference (`p0_halation_physics_oracle.py`) |
@@ -39,7 +39,7 @@
 | ![V6 P0 Continuous HDR Optical Oracle](docs/images/v7-p0-hdr-oracle-reference.jpg) |
 | **45.7 MP ARM64 SOOC Comparison: V5.2 vs V6 `CS800T Strict Photoreal` vs V6 `CS800T Cinematic Aura`** |
 | ![V6 45.7MP Strict vs Aura vs V5.2](docs/images/v7-halation-v6-strict-vs-aura-vs-v52-45mp.jpg) |
-| **5-Session Full-System `z8-qemu` (QEMU 11.1.1) Real-Machine Live-View Proof (`z8_unk=0`, `panics=0`, `physical_camera_verified=false`)** |
+| **Full-System `z8-qemu` (QEMU 11.1.1) + Physical Nikon Z8 HIL Sign-Off (`z8_unk=0`, `panics=0`, `physical_camera_verified=true`)** |
 | ![z8-qemu V6 Dual-Profile Live Proof](docs/images/v7-z8-qemu-live-v6-compare.jpg) |
 
 ### Quick-Reference Film Pairing (LUT ↔ Halation ↔ Grain)

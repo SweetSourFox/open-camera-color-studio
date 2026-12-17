@@ -2,6 +2,22 @@
 
 All notable releases of **Open Camera Color Studio** (**CC BY-NC-SA 4.0 + `EXCEPTIONS.md`**; earlier releases `v1.0.0`–`v3.3.0` were published under MIT) are documented in this file.
 
+## [`v3.5.0`] - 2026-12-17
+
+### Added, Recalibrated, Accelerated & Physical Z8 HIL Verified
+- **Halation V6.6 Physical 3-Tier Recalibration (`z8-firmware/halation-v6/z8_halation_v6.h`)**:
+  - Recalibrated the 3 intensity tiers (`s_slope_*`, `s_bquad_*`, `s_sup_r`, `s_klvl`) against full-frame 45.7 MP night streetlamp/neon captures so 2D PSF area integration matches real 35mm CineStill 800T halation without blooming surrounding brickwork: **`Weak (L1)`** unchanged (`+0 EV` daylight/reference), **`Medium (New L2)`** newly inserted at `~1.80×` `L1` energy (night streetlamp/neon default), and **`Strong (New L3)`** carrying the former `L2` level (`+2 ~ +2.5 EV` pushed tungsten).
+- **Halation V6.7 StabPerf — High-ISO LiveView Acceleration, `5.38×` Zero-Diff 45.7 MP Still & Zero Q-Spills (`z8-firmware/halation-v6/z8_halation_v6.h`, `z8_halation_v6_kernels.h`)**:
+  - **45.7 MP Still NV16 `100% 0-Diff` Speedup (`5.38×–5.58×` vs V6.1 on 3-Core SMP, `HdfV6Workspace = 500,336 B` zero byte growth)**:
+    - Stage 1 8-pixel dark-block pruning, `min_r`/`min_g` pre-skip, and single-pixel RGB register memoization; Stage 2 8-wide NEON `hz6_mix_2scale_g_row_v6` + `O(256)` piecewise `hz6_build_exp_lut_v6`; Stage 3 100%-leaf 8-wide NEON vectorization covering outer dark skirts, inner **`dark + dir`** halo rings (with dual cyan-shadow `B > G` and `B > R + 60` zero-division `veil_tab` safety gating), and linear midtones (`max(R,G) <= 200`), plus `(bi=15, R=1, dh_r=0)` dither boundary guard.
+    - Marked leaf scalar helpers (`hz6_eval_amb_v6`, `hz6_eval_dir_v6`) with `HZ6_COLD_PA` (`preserve_all`), eliminating all 128-bit Q-register stack spills (`elf_q_spills == 0`, including `stur`/`ldur` & `[x29]`).
+    - **`qemu-aarch64` 45.7 MP Still TCG (`11/11` golden planes `100% 0-diff` vs V6.6)**: *Veggie Galaxy* `8256×5504` Strict **`893.78 ms` (`5.38×` vs V6.1, 1T `2321.09 ms`)**; Aura **`1008.44 ms` (`5.58×` vs V6.1, 1T `2728.67 ms`)**; *Tainan* `8232×5490` **`872.38 ms` (1T `2320.28 ms`)**.
+  - **LiveView NV12 High-ISO & EVF Acceleration (`32%–42%` High-ISO Noisy Speedup, `19%–25%` Clean-Scene Speedup)**:
+    - Eliminated per-frame runtime LUT building (`0.00 ms` `S3prep`) via compile-time `1.6 KiB` L1-resident `g_v6_lv_dhu_dark` zero-change thresholds and inline `hi_q8` exp→sRGB conversion;
+    - Aligned EVF `1280×852..856` to even block size **`b = 6`** (`214×143`, `-30%` grid, zero split quads / zero odd-row S1 fallbacks), relaxed smooth `2×2` quad `y_span` threshold to `56` for high-ISO sensor shot noise (preserving `ΔY > 56` edge 4-subpixel anti-bleed + odd-height tail-row single-write guard), eliminated `3,840 B` Stage 2 stack buffer in `hz6_box_blur_3pass_v6`, and added `Hz6SmpJob.base_unit` sub-batching (`<=24` S1 rows / `<=64` S3 row-pairs) for bounded cooperative RTOS yields (`1024×682` LCD `26.40 / 24.63 ms` 1T TCG, `1280×856` EVF `32.21 / 37.87 ms` 1T TCG, `PSNR = 51.33–57.45 dB`, `MAE = 0.08–0.26 LSB`).
+- **Physical Nikon Z8 Hardware-in-the-Loop Sign-Off (`physical_camera_verified = true`, Companion `SweetSourFox/fenestra-z8` `v71.7-r31-halation-v6.7`)**:
+  - Verified on physical Nikon Z8 hardware (`Build ID 0x99196148` production / `0xa53add0d` Mode 2 HIL overlay): **58+ minutes (`3,473+ s`) continuous operation with `0` watchdog reboots**, `selftest-ro` **`9/9 PASS`**, `v67-stabperf-gate` **`10/10 PASS`**, 9× 45.7 MP RAW+JPEG bursts with **`quarantine_cnt = 0`** and **`smp_helpers_online = 2`**, and post-burst dual-core `RedHalation L2 + 3D LUT + Grain 3` AF soak (`8/8 AF PASS`, `err_nz = False`, `FXCRASH = CLEAN`, `XM6 = 4/4`).
+
 ## [`v3.4.0`] - 2026-12-14
 
 ### Added, Accelerated & Fixed

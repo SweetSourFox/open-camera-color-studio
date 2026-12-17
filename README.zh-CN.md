@@ -1,25 +1,25 @@
 # Open Camera Color Studio
 
-[English](README.md) | **简体中文** · [物理胶片配方对照指南 (`LUT ↔ 红晕 ↔ 颗粒`)](docs/film-stock-pairing-guide.zh-CN.md) · [商业摄影例外许可 (`EXCEPTIONS.md`)](EXCEPTIONS.md) · [更新日志 (`v3.4.0`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
+[English](README.md) | **简体中文** · [物理胶片配方对照指南 (`LUT ↔ 红晕 ↔ 颗粒`)](docs/film-stock-pairing-guide.zh-CN.md) · [商业摄影例外许可 (`EXCEPTIONS.md`)](EXCEPTIONS.md) · [更新日志 (`v3.5.0`)](CHANGELOG.md) · [配套 Z8 固件分支 (`fenestra-z8`)](https://github.com/SweetSourFox/fenestra-z8)
 
 [![License: CC BY-NC-SA 4.0 + EXCEPTIONS.md](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0_%2B_EXCEPTIONS.md-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v3.4.0-brightgreen.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v3.5.0-brightgreen.svg)](CHANGELOG.md)
 [![Spectral Film V5](https://img.shields.io/badge/Spectral_Film_V5-去色彩断层_%2B_直出原片负片-orange.svg)](presets/spectral-film-v5/)
-[![Halation V6](https://img.shields.io/badge/Z8_Halation_V6-4.77倍静图_%2B_3.5倍取景_零色差-red.svg)](z8-firmware/halation-v6/)
+[![Halation V6](https://img.shields.io/badge/Z8_Halation_V6.7-5.38倍静图_%2B_高ISO加速_%2B_Z8真机全通-red.svg)](z8-firmware/halation-v6/)
 [![Grain V2](https://img.shields.io/badge/Z8_Film_Grain_V2-暗部加权11.5倍物理颗粒-blue.svg)](z8-firmware/film-grain-v2/)
 [![Stock Nikon EXPEED 7](https://img.shields.io/badge/Nikon_.NP3_(0310)-原厂固件免改直用-purple.svg)](presets/spectral-film-v5/presets/)
 
-**`CC BY-NC-SA 4.0` + [`EXCEPTIONS.md`](EXCEPTIONS.md)（商业摄影与调色明确豁免）· 跨品牌相机 3D LUT 色彩校准器 · 通用尼康灵活优化校准 `.NP3` (`0310`) 工作台 · V5 抗色彩断层胶片与直出原片套件（17 预设）· Halation V6 双版光晕引擎（`z8_halation_v6.h`，ARM64 NEON + 双核 SMP）· 暗部加权物理负片颗粒内核（`z8_film_grain_v2.h`）**
+**`CC BY-NC-SA 4.0` + [`EXCEPTIONS.md`](EXCEPTIONS.md)（商业摄影与调色明确豁免）· 跨品牌相机 3D LUT 色彩校准器 · 通用尼康灵活优化校准 `.NP3` (`0310`) 工作台 · V5 抗色彩断层胶片与直出原片套件（17 预设）· Halation V6.7 双版光晕引擎（`z8_halation_v6.h`，ARM64 NEON + 2/3 核 SMP，Z8 真机验证通过）· 暗部加权物理负片颗粒内核（`z8_film_grain_v2.h`）**
 
-> **真机验证说明（`physical_camera_verified = false`）**：所有固件光晕/颗粒/LUT 执行、45.7 MP 机内 SOOC NV16 渲染与取景模拟均在 `qemu-aarch64` 用户态及 `z8-qemu` 全系统仿真环境中完成，当前未连接物理尼康 Z8 机身实测。
+> **真机验证说明（`physical_camera_verified = true`）**：配套 Z8 固件集成（[`SweetSourFox/fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8) `v71.7-r31-halation-v6.7`，生产版 `Build ID 0x99196148` / HIL 测试包 `0xa53add0d`）已在**物理尼康 Z8 真机完成全量 HIL 实测签收**（连续运行 58+ 分钟 `0` 看门狗重启、`selftest-ro` `9/9 PASS`、`v67-stabperf-gate` `10/10 PASS`、累计 9 次 45.7 MP RAW+JPEG 连拍 `quarantine_cnt = 0` 且 `smp_helpers_online = 2`、连拍后双核红晕 L2+LUT+颗粒 AF 烤机 `8/8 PASS`），同时通过全部 6 道 `qemu-aarch64` / Unicorn / `z8-qemu` 自动化门禁。
 >
 > **原厂固件零修改直用**：直接把任意 `.NP3`（`0310`）文件复制进存储卡 `NIKON/CUSTOMPC/` 目录，即可用于**尼康 EXPEED 7 原厂固件机身**（`Z6III`、`Z8 C3.00+`、`Z9 C5.10+`、`Zf C2.00+`、`Z50II`、`Z5II`、`ZR`）及 **Nikon NX Studio 1.7.0+**；也可将任意 `33³ .cube` 3D LUT 导入达芬奇、Lightroom、Capture One 等工具。*（若往 Z8 扩展存储卡复制 `.cube`，请保持文件名主干 `<= 26` 字符并通过 [`z8-firmware/tools/verify_z8_card.py`](z8-firmware/tools/verify_z8_card.py) 校验卡结构。）*
 
 ---
 
-## 可视化效果实拍与物理验证展示（`v3.4.0`）
+## 可视化效果实拍与物理验证展示（`v3.5.0`）
 
-### 00. V6.5 StillPerf + V6.2 LivePerf（`v3.4.0`）重大升级：45.7 MP 静图 `4.77×` 零画质损失加速、双版本 CS800T 与 `3.5×` 实时取景
+### 00. V6.7 StabPerf + V6.6 物理重标定（`v3.5.0`）重大升级：45.7 MP 静图 `5.38×` 零损加速、高 ISO 实时预览提速与物理 Z8 真机 HIL 全通签收
 
 0. **明确区分并同时提供两版 CS800T 光晕模式（`z8-firmware/halation-v6/z8_halation_v6.h`）**：
    - **CS800T 写实直出版（Strict Photoreal，`profile=0`，固件 `style=3` 菜单项 `"红晕·写实"` / `"Halation Real"`）**：围绕 P0 连续 HDR 物理真值模型（[`p0_halation_physics_oracle.py`](z8-firmware/halation-v6/p0_halation_physics_oracle.py)）标定，采用四尺度各向同性高斯基（`{76, 108, 48, 24}`）+ 非负菲涅尔全反射（TIR）亮环 + 局部反差限流器 + 曝光域 H&D 负片特性叠加（4K 点光源实测 `r50 = 1.64%W`、`r10 = 3.40%W`、`r06 = 3.74%W`、`6%W = 1.0 ADU`）；*台南夜市* 钴蓝招牌红偏均值由 `61.81 → 36.02 ADU` 显著收敛，同时 `6000K` 白灯 `r70` 呈自然绯红晕（`r70 R-B = +13.5 ADU`）。
@@ -27,11 +27,11 @@
    - **Harman Phoenix II 琥珀暖晕（`profile=1`）** 完整保留；**P3 传统 C-41 微光晕** 按规划暂缓至后续周期实现。
 1. **V6.1 $C^\infty$ 连续防硬边 DIR + V6.2 实时取景极速路径（较 V6.1 再提速 `3.31×–3.52×`）**：
    - 彻底移除 V6.0 中导致路面/墙体/夜空“饼干模具”锐利硬边的二值开关截止（`add_r > 2*amb_r`、`dh_r > 256`）、`ex_r < 32` 截断、`<< 2` 四级阶跃量化以及正向叠加抖动下溢：改用有理二次零斜率起步的纯乘法 DIR（`dh2 / (dh2 + 1200)`）与噪声基底正则化 `veil_w`，`radial_continuity` 达 `dark_night (3.5, 1.75, 2.0)` 写实 / `(3.25, 2.0, 2.0)` 电影、`blue_wall (3.5, 1.5, 2.5)` / `(3.25, 1.5, 3.25)`。
-   - 全定点整数 NEON（`z8_halation_v6_kernels.h`：0 条浮点运算指令、0 处 Q 寄存器溢出、0 `.data`/`.bss`、`<= 512 KiB` 工作区、`bayer_val * 8` 零 UB、`__asm__ volatile` `ld1` 通过 `clang-21 -Os` 与 `aarch64-gcc -O2` 60/60 双编译器 0-diff 验证）：
-     - **V6.5 45.7 MP 静图 NV16 极速路径（17/17 缓冲逐比特 `0-diff` 零差异，`qemu-aarch64` 纯 TCG 实测）**：3 核 JPEG SMP + Stage 1 NEON 暗块快跳 + 8 像素向量化 `hz6_hlerp_tile_v6` + 零溢出叶函数 `hz6_comp_dark_nodir_run_neon` + `22.4 KiB` 单调 `Hz6ExpLut`（零 `udiv` DIR 与精确指数查表），将 *Veggie Galaxy* `8256×5504` 写实由 **`4808.65 → 1007.95 ms`（`4.77×`，单核 `2702.29 ms`）**、电影由 **`5627.24 → 1211.41 ms`（`4.65×`，单核 `3215.01 ms`）**、三平面由 **`4890.55 → 1048.52 ms`（`4.66×`）**、*台南夜市* `8232×5490` 由 **`4554.12 → 1039.42 ms`（`4.38×`）**。
-     - **`1024×682` LCD NV12（`qemu-aarch64` 纯 TCG 耗时）**：写实 **`105.80 → 31.25 ms`（`3.39×`）**、电影 **`123.24 → 35.01 ms`（`3.52×`）**（CLI 总耗时由 V5.2 `0.221 s` 降至 **`0.036 / 0.039 s`**）。
-     - **`1280×856` EVF NV12（`qemu-aarch64` 纯 TCG 耗时）**：写实 **`170.66 → 50.96 ms`（`3.35×`）**、电影 **`193.23 → 58.35 ms`（`3.31×`）**（CLI 总耗时由 V6.1 `0.129 / 0.160 s` 降至 **`0.052 / 0.057 s`**）。
-   - **5 会话全系统 `z8-qemu` 实机仿真遥测（`physical_camera_verified = false`，[`z8_qemu_v6_live_telemetry.json`](z8-firmware/halation-v6/z8_qemu_v6_live_telemetry.json)）**：已在 V6.5 StillPerf 整合固件 `27765b9e...`（`Build ID 0x012bdc34`，配套 [`fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8)）上复验通过全部 5 组实机测试（`hal_off`、`hal_v6_strict style=3`、`hal_v6_aura style=4`、`tainan_strict`、`veggie_2383_strict`，均达成 `lut_active=true`、`z8_unknown_io_count=0`、`panics=0`、`err_nz=false`，实时取景 **`layer0_grades` 保持 `10–12`**（对比 V6.1 `3–4`），电影版红晕边缘覆盖率 `skirt_ge5_pct = 21.607%` 对比写实版 `18.013%`）。*注：前版 V6.1（`0x491a4084`）已由用户在物理 Z8 上实测确认可用；本版 V6.5 StillPerf 当前仅完成全仿真验证（`physical_camera_verified = false`），待重刷实机验证。*
+   - 全定点整数 NEON（`z8_halation_v6_kernels.h`：0 条浮点运算指令、经 `HZ6_COLD_PA` 达成全 ELF 0 处 Q 寄存器溢出含 `stur`/`ldur` 与 `[x29]`、0 `.data`/`.bss`、`500,336 B` 工作区零增长、`bayer_val * 8` 零 UB、`__asm__ volatile` `ld1` 通过 `clang-21 -Os` 与 `aarch64-gcc -O2` 60/60 双编译器 0-diff 验证）：
+     - **V6.6 三档物理重标定 + V6.7 45.7 MP 静图 NV16 极速路径（11/11 静图黄金平面逐比特 `100% 0-diff`，`qemu-aarch64` TCG）**：3 核 JPEG SMP + Stage 1 暗块剪枝与单像素 RGB 备忘 + Stage 2 NEON `hz6_mix_2scale_g_row_v6` + Stage 3 8-wide NEON `dark + dir`（青蓝暗部 `B > G` 与 `B > R + 60` 双重门控 `veil_tab`）与中灰线性区向量化，将 *Veggie Galaxy* `8256×5504` 写实压至 **`893.78 ms`（较 V6.1 `5.38×`，单核 `2321.09 ms`）**、电影压至 **`1008.44 ms`（较 V6.1 `5.58×`，单核 `2728.67 ms`）**、*台南夜市* `8232×5490` 压至 **`872.38 ms`（单核 `2320.28 ms`）**。
+     - **`1024×682` LCD NV12（`qemu-aarch64` 纯 TCG 耗时）**：编译期 `1.6 KiB` `g_v6_lv_dhu_dark`（`0.00 ms` `S3prep`）+ 高 ISO `y_span <= 56` 平滑放宽 + 奇数高尾行保护，写实降至 **`26.40 ms`（较 V6.1 `4.01×`）**、电影降至 **`24.63 ms`（较 V6.1 `5.00×`）**（ISO 12800 含噪实拍提速 **`32%–42%`**，`PSNR 55.5–57.5 dB`）。
+     - **`1280×856` EVF NV12（`qemu-aarch64` 纯 TCG 耗时）**：偶数步长 **`b = 6`**（`214×143`，网格减少 30%，零跨格拆块/零奇数行回退）将写实降至 **`32.21 ms`（较 V6.1 `5.30×`）**、电影降至 **`37.87 ms`（较 V6.1 `5.10×`）**（`PSNR 51.3–53.0 dB`）。
+   - **物理尼康 Z8 真机 HIL 签收 + 全系统 `z8-qemu` 遥测（`physical_camera_verified = true`，[`z8_qemu_v6_live_telemetry.json`](z8-firmware/halation-v6/z8_qemu_v6_live_telemetry.json)）**：已在配套 V6.7 StabPerf 固件 `5a494ad3...`（生产 `Build ID 0x99196148` / HIL `0xa53add0d`，[`fenestra-z8`](https://github.com/SweetSourFox/fenestra-z8)）上完成物理 Z8 真机连续 58+ 分钟 `0` 重启、`selftest-ro` `9/9 PASS`、`v67-stabperf-gate` `10/10 PASS`、9 次 45.7 MP RAW+JPEG 连拍 `quarantine_cnt = 0` & `smp_helpers_online = 2` 以及全套 6 项仿真门禁（45,705,600 点 14-bit NEF Bayer `0-diff`）。
    - **新增存储卡与固件一致性工具**：离线拍摄卡检验脚本 [`verify_z8_card.py`](z8-firmware/tools/verify_z8_card.py) 与 81.8 MB 全镜字节归因审计脚本 [`audit_z8_full_attribution.py`](z8-firmware/tools/audit_z8_full_attribution.py)。
 
 | P0 连续 HDR 物理真值仿真参照（`p0_halation_physics_oracle.py`） |
@@ -39,7 +39,7 @@
 | ![V6 P0 连续 HDR 物理真值模型](docs/images/v7-p0-hdr-oracle-reference.jpg) |
 | **45.7 MP ARM64 SOOC 对照：V5.2 vs V6 `写实直出版 (Strict Photoreal)` vs V6 `电影氛围远尾版 (Cinematic Aura)`** |
 | ![V6 45.7MP 写实 vs 电影 vs V5.2 对照](docs/images/v7-halation-v6-strict-vs-aura-vs-v52-45mp.jpg) |
-| **5 会话全系统 `z8-qemu`（QEMU 11.1.1）双模式实时取景整机验证（`z8_unk=0`，`panics=0`，`physical_camera_verified=false`）** |
+| **全系统 `z8-qemu`（QEMU 11.1.1）+ 物理尼康 Z8 真机 HIL 全通签收（`z8_unk=0`，`panics=0`，`physical_camera_verified=true`）** |
 | ![z8-qemu V6 双模式实时取景验证图](docs/images/v7-z8-qemu-live-v6-compare.jpg) |
 
 ### 物理胶片直出配方速查表（LUT ↔ 红晕 ↔ 颗粒）

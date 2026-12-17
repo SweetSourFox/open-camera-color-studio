@@ -1,37 +1,56 @@
 {
-  "schema_version": "6.5.0-verify",
-  "physical_camera_verified": false,
+  "schema_version": "6.7.0-verify",
+  "physical_camera_verified": true,
+  "physical_z8_hil_signoff": {
+    "production_build_id": "0x99196148",
+    "hil_build_id": "0xa53add0d",
+    "continuous_soak_s": 3473,
+    "watchdog_reboots": 0,
+    "selftest_ro": "9/9 PASS",
+    "stabperf_gate": "10/10 PASS",
+    "burst_quarantine_cnt": 0,
+    "smp_helpers_online": 2
+  },
   "still_45mp_qemu_tcg_ms": {
     "vg_8256x5504_strict_baseline_1t": 4808.65,
     "vg_8256x5504_strict_v65_1t": 2702.29,
     "vg_8256x5504_strict_v65_3t": 1007.95,
     "vg_8256x5504_strict_speedup_3t": 4.77,
+    "vg_8256x5504_strict_v67_1t": 2321.09,
+    "vg_8256x5504_strict_v67_3t": 893.78,
+    "vg_8256x5504_strict_v67_speedup_3t": 5.38,
     "vg_8256x5504_aura_baseline_1t": 5627.24,
     "vg_8256x5504_aura_v65_1t": 3215.01,
     "vg_8256x5504_aura_v65_3t": 1211.41,
     "vg_8256x5504_aura_speedup_3t": 4.65,
+    "vg_8256x5504_aura_v67_1t": 2728.67,
+    "vg_8256x5504_aura_v67_3t": 1008.44,
+    "vg_8256x5504_aura_v67_speedup_3t": 5.58,
     "vg_3plane_baseline_1t": 4890.55,
     "vg_3plane_v65_3t": 1048.52,
     "tainan_8232x5490_stride8236_baseline_1t": 4554.12,
     "tainan_8232x5490_stride8236_v65_3t": 1039.42,
-    "parity_vs_v61_golden": "0-diff bit-exact (17/17 buffers)"
+    "tainan_8232x5490_stride8236_v67_1t": 2320.28,
+    "tainan_8232x5490_stride8236_v67_3t": 872.38,
+    "parity_vs_v61_golden": "0-diff bit-exact (17/17 buffers)",
+    "parity_vs_v66_golden": "0-diff bit-exact (11/11 still planes)"
   },
   "liveview_1024x682_qemu_tcg_s": {
     "v52_baseline": 0.221,
     "v61_strict_neon": 0.087,
     "v61_aura_neon": 0.107,
-    "v6_strict_neon": 0.036,
-    "v6_aura_neon": 0.039,
-    "v6_strict_inproc_ms": 31.25,
-    "v6_aura_inproc_ms": 35.01
+    "v6_strict_neon": 0.027,
+    "v6_aura_neon": 0.025,
+    "v6_strict_inproc_ms": 26.4,
+    "v6_aura_inproc_ms": 24.63
   },
   "liveview_1280x856_evf_qemu_tcg_s": {
     "v61_strict_neon": 0.129,
     "v61_aura_neon": 0.16,
-    "v6_strict_neon": 0.052,
-    "v6_aura_neon": 0.057,
-    "v6_strict_inproc_ms": 50.96,
-    "v6_aura_inproc_ms": 58.35
+    "v6_strict_neon": 0.033,
+    "v6_aura_neon": 0.038,
+    "v6_strict_inproc_ms": 32.21,
+    "v6_aura_inproc_ms": 37.87
   },
   "liveview_v62_vs_v61_fidelity": {
     "1024x682_strict": {
